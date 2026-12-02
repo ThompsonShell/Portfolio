@@ -167,7 +167,7 @@ export default function BlogPostPage() {
               Asilbek Rajabov
             </div>
             <div className="text-[12px] font-medium text-ink-subtle">
-              Developer · asilbek.dev
+              Developer · asilbek
             </div>
           </div>
         </div>

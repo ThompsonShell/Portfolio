@@ -168,7 +168,7 @@ export const dictionaries = {
       topicChatDesc: "Hayot, texnologiya, kelajak haqida",
     },
     footer: {
-      rights: "asilbek.dev",
+      rights: "asilbek",
     },
     notFound: {
       title: "Sahifa topilmadi",
@@ -340,7 +340,7 @@ export const dictionaries = {
       topicChatDesc: "Life, technology, the future",
     },
     footer: {
-      rights: "asilbek.dev",
+      rights: "asilbek",
     },
     notFound: {
       title: "Page not found",

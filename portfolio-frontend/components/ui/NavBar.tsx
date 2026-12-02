@@ -31,7 +31,7 @@ export default function NavBar() {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-canvas/85 backdrop-blur-xl border-b border-line/70">
       <div className="max-w-[1400px] mx-auto px-5 md:px-7 h-[60px] flex items-center justify-between gap-4">
         {/* Logo */}
-        <Link href="/" aria-label="asilbek.dev" className="flex items-center shrink-0 group">
+        <Link href="/" aria-label="asilbek" className="flex items-center shrink-0 group">
           <span className="w-7 h-7 rounded-lg bg-accent text-white grid place-items-center text-[13px] font-black shadow-sm transition-transform group-hover:scale-105">
             A
           </span>

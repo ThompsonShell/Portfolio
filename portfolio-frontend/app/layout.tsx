@@ -6,14 +6,14 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "asilbek.dev — Developer & Engineer",
-    template: "%s | asilbek.dev",
+    default: "👾 asilbek — Developer & Engineer",
+    template: "%s | asilbek",
   },
   description:
     "Developer va engineer. Loyihalar, video darsliklar, maqolalar va ustozlar haqida.",
   openGraph: {
     type: "website",
-    siteName: "asilbek.dev",
+    siteName: "asilbek",
   },
 };
 
