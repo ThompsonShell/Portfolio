@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>60 SOL: DevOps yo'li</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=Manrope:wght@400;600;800&amp;family=Plus+Jakarta+Sans:wght@400;600;800&amp;family=DM+Sans:wght@400;600;800&amp;family=Outfit:wght@400;600;800&amp;family=Sora:wght@400;600;800&amp;family=Space+Grotesk:wght@400;600;700&amp;family=Onest:wght@400;600;800&amp;family=Unbounded:wght@400;600;800&amp;family=Geologica:wght@400;600;800&amp;family=Rubik:wght@400;600;800&amp;family=Montserrat:wght@400;600;800&amp;family=Figtree:wght@400;600;800&amp;family=Lexend:wght@400;600;800&amp;family=Bricolage+Grotesque:wght@400;600;800&amp;family=Syne:wght@400;600;800&amp;family=Nunito:wght@400;600;800&amp;family=Fraunces:wght@400;600;800&amp;family=Playfair+Display:wght@400;600;800&amp;family=JetBrains+Mono:wght@400;600;800&amp;display=swap">
+<style>
+body{margin:0;background:#F5F5F4}
+a{color:#6D28D9}a:hover{color:#4C1D95}
+button{font:inherit}
+h1,h2,h3{letter-spacing:-0.03em}
+.pg{container-type:inline-size}
+.nav-links{scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.navlink:hover{color:#0A0A0A !important;background:#EAE8E6}
+.lift{transition:border-color .15s,box-shadow .15s,transform .15s}
+.lift:hover{border-color:#C4B5FD !important;box-shadow:0 8px 24px rgba(10,10,10,.06);transform:translateY(-2px)}
+.btn-dark:hover{background:#27272A !important;color:#FFFFFF !important}
+.btn-acc:hover{background:#6D28D9 !important;color:#FFFFFF !important}
+.btn-out:hover{border-color:#0A0A0A !important;color:#0A0A0A !important}
+.btn-ghost:hover{background:#27272A !important}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #7C3AED;outline-offset:2px}
+.col{position:relative}
+.col .tip{display:none;position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);white-space:nowrap;padding:4px 8px;border-radius:8px;background:#0A0A0A;color:#FFFFFF;font-size:12px;font-weight:600;z-index:6;pointer-events:none}
+.col:hover .tip{display:block}
+.col:hover .barx{outline:2px solid #0A0A0A;outline-offset:1px}
+.band{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sim-range{width:100%;height:44px;margin:0;accent-color:#A78BFA;cursor:pointer;background:transparent}
+.fill{transition:width .18s linear}
+.marker{transition:left .18s linear}
+@container (max-width: 860px){.nav-links{order:3;flex-basis:100%;overflow-x:auto}.hide-sm{display:none !important}}
+@media (prefers-reduced-motion: reduce){.lift,.fill,.marker{transition:none}.lift:hover{transform:none}}
+</style>
+</helmet>
+<div class="pg" style="font-family: {{fontStack}}; color: #0A0A0A; background: #F5F5F4; min-height: 100%; font-size: 16px; line-height: 1.6">
+
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(245,245,244,0.92); border-bottom: 1px solid #E7E5E4">
+<nav aria-label="Asosiy menyu" style="max-width: 1400px; margin: 0 auto; padding: 8px 20px; box-sizing: border-box; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px">
+<a href="Main.dc.html" aria-label="asilbek — bosh sahifa" style="width: 36px; height: 36px; border-radius: 10px; background: #7C3AED; color: #FFFFFF; display: grid; place-items: center; font-weight: 800; font-size: 15px; text-decoration: none">A</a>
+<div class="nav-links" style="display: flex; align-items: center; gap: 4px">
+<a class="navlink" href="Main.dc.html" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Home</a>
+<a class="navlink" href="https://asilbek.me/blog" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Blog</a>
+<a class="navlink" href="https://asilbek.me/lectures" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Lessons</a>
+<a class="navlink" href="https://asilbek.me/works" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Works</a>
+<a class="navlink" href="https://asilbek.me/mentors" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Mentors</a>
+<a class="navlink" href="DevOps.dc.html" aria-current="page" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; background: #EDE9FE; color: #6D28D9">DevOps</a>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<div role="group" aria-label="Til" style="display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid #E7E5E4; background: #FFFFFF">
+<button type="button" aria-pressed="true" style="min-height: 38px; min-width: 42px; padding: 0 10px; border: 0; border-radius: 999px; background: #7C3AED; color: #FFFFFF; font-size: 12px; font-weight: 800; cursor: pointer">UZ</button>
+<button type="button" aria-pressed="false" style="min-height: 38px; min-width: 42px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: #5F5F67; font-size: 12px; font-weight: 800; cursor: pointer">EN</button>
+</div>
+<a class="btn-dark" href="https://asilbek.me/coffee" style="min-height: 44px; padding: 0 18px; border-radius: 12px; background: #0A0A0A; color: #FFFFFF; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none">Coffee</a>
+</div>
+</nav>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 40px 20px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
+
+<section aria-labelledby="page-title" style="display: flex; flex-direction: column; gap: 18px">
+<span style="align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: #EDE9FE; color: #6D28D9; font-size: 13px; font-weight: 700">DevOps kursi · 2 oy</span>
+<h1 id="page-title" style="margin: 0; font-size: clamp(40px, 6cqi, 68px); line-height: 1.02; font-weight: 800">60 SOL: DevOps yo'li</h1>
+<p style="margin: 0; max-width: 62ch; font-size: 18px; line-height: 1.6; color: #3F3F46">2 oylik DevOps kursidagi 60 kunlik yo'lim. "Marsda yolg'iz" filmidagidek har kunni bitta SOL deb sanayman va har kuni o'rganganlarim, tana holatim va kayfiyatimni hisobot qilaman.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px">
+<a class="btn-acc" href="Sol2.dc.html" style="min-height: 48px; padding: 0 22px; border-radius: 14px; background: #7C3AED; color: #FFFFFF; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; text-decoration: none">Oxirgi hisobot: SOL 2</a>
+<a class="btn-out" href="Holat.dc.html" style="min-height: 48px; padding: 0 22px; border-radius: 14px; border: 1px solid #D6D3D1; background: #FFFFFF; color: #0A0A0A; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; text-decoration: none">Tana holati jurnali</a>
+</div>
+</section>
+
+<section aria-label="Ko'rsatkichlar" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; color: #5F5F67">Joriy sol</span>
+<span style="font-size: 36px; font-weight: 800; line-height: 1.05">3<span style="font-size: 20px; color: #5F5F67">/60</span></span>
+<div role="progressbar" aria-label="Joriy sol" aria-valuemin="0" aria-valuemax="60" aria-valuenow="3" style="margin-top: 6px; height: 8px; border-radius: 999px; background: #EEEDEB; overflow: hidden"><div style="width: 5%; height: 100%; border-radius: 999px; background: #7C3AED"></div></div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; color: #5F5F67">O'qilgan vaqt</span>
+<span style="font-size: 36px; font-weight: 800; line-height: 1.05">7.5<span style="font-size: 20px; color: #5F5F67"> soat</span></span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; color: #5F5F67">Hisobotlar</span>
+<span style="font-size: 36px; font-weight: 800; line-height: 1.05">4</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; color: #5F5F67">Bosqichlar</span>
+<span style="font-size: 36px; font-weight: 800; line-height: 1.05">0<span style="font-size: 20px; color: #5F5F67">/8</span></span>
+</div>
+</section>
+
+<section aria-label="SOL skyline va oxirgi hisobot" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<div style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 28px; padding: clamp(20px, 3cqi, 32px); display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 24px">
+<div style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 260px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6D28D9">Missiya jurnali</span>
+<h2 style="margin: 0; font-size: 24px; font-weight: 800">SOL skyline</h2>
+<p style="margin: 0; font-size: 14px; color: #5F5F67">Har ustun — bitta sol. Ustun qancha baland va to'q bo'lsa, o'sha kuni shuncha ko'p o'qilgan.</p>
+</div>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px">
+<div style="padding: 8px 12px; border-radius: 14px; background: #F5F5F4; min-width: 92px"><dt style="font-size: 12px; color: #5F5F67">Faol sollar</dt><dd style="margin: 0; font-size: 18px; font-weight: 800">2 / 4</dd></div>
+<div style="padding: 8px 12px; border-radius: 14px; background: #F5F5F4; min-width: 92px"><dt style="font-size: 12px; color: #5F5F67">Eng uzun seriya</dt><dd style="margin: 0; font-size: 18px; font-weight: 800">2 sol</dd></div>
+<div style="padding: 8px 12px; border-radius: 14px; background: #F5F5F4; min-width: 92px"><dt style="font-size: 12px; color: #5F5F67">Faol kunda o'rtacha</dt><dd style="margin: 0; font-size: 18px; font-weight: 800">3.75 soat</dd></div>
+</dl>
+</div>
+
+<div role="progressbar" aria-label="60 SOL yo'li" aria-valuemin="0" aria-valuemax="60" aria-valuenow="3" style="position: relative; height: 36px; border-radius: 12px; background: #0A0A0A; overflow: hidden">
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 5%; background: #7C3AED"></div>
+<div style="position: relative; height: 100%; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 600; color: #FFFFFF"><span>SOL 3 / 60 · 5%</span><span style="color: #D4D4D8">57 sol qoldi</span></div>
+</div>
+
+<div style="overflow-x: auto; margin: 0 -4px; padding: 0 4px">
+<div style="min-width: 560px; display: flex; flex-direction: column; gap: 8px">
+<div style="position: relative; height: 186px; padding-top: 34px; box-sizing: border-box">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 34px; border-top: 1px dashed #E7E5E4"><span style="position: absolute; right: 0; top: -18px; font-size: 11px; color: #5F5F67">8 soat</span></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: calc(34px + 50% - 17px); border-top: 1px dashed #E7E5E4"><span style="position: absolute; right: 0; top: -18px; font-size: 11px; color: #5F5F67">4 soat</span></div>
+<div role="list" aria-label="61 sol, o'qilgan soat" style="position: relative; height: 100%; display: grid; grid-template-columns: repeat(61, minmax(0, 1fr)); gap: 2px; align-items: end">
+<sc-for list="{{sols}}" as="s" hint-placeholder-count="61">
+<div class="col" role="listitem" aria-label="{{s.label}}" style="height: 100%; display: flex; flex-direction: column; justify-content: flex-end">
+<span class="tip">{{s.label}}</span>
+<sc-if value="{{s.today}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: -24px; bottom: 6px; border-left: 2px dashed #0A0A0A"></div>
+<span aria-hidden="true" style="position: absolute; left: 50%; top: -28px; transform: translateX(-50%); padding: 1px 8px; border-radius: 999px; background: #0A0A0A; color: #FFFFFF; font-size: 11px; font-weight: 700; white-space: nowrap">Bugun</span>
+</sc-if>
+<sc-if value="{{s.hasVal}}" hint-placeholder-val="{{ false }}">
+<span aria-hidden="true" style="position: absolute; left: 50%; bottom: {{s.lb}}; transform: translateX(-50%); font-size: 11px; font-weight: 800; color: #0A0A0A; white-space: nowrap">{{s.val}}</span>
+</sc-if>
+<div class="barx" style="height: {{s.h}}; border-radius: 3px 3px 1px 1px; background: {{s.bg}}"></div>
+</div>
+</sc-for>
+</div>
+</div>
+<div aria-label="Bosqichlar" role="list" style="display: grid; grid-template-columns: repeat(61, minmax(0, 1fr)); gap: 2px">
+<sc-for list="{{bands}}" as="b" hint-placeholder-count="9">
+<div class="band" role="listitem" title="{{b.title}}" style="grid-column: span {{b.span}}; padding: 5px 6px; border-radius: 8px; font-size: 11px; font-weight: 700; background: {{b.bg}}; color: {{b.fg}}">{{b.label}}</div>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #5F5F67"><span>SOL 0</span><span>SOL 30</span><span>SOL 60</span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; font-size: 12px; color: #3F3F46">
+<span style="display: inline-flex; align-items: center; gap: 6px">Kam
+<span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: #DDD6FE"></span>
+<span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: #A78BFA"></span>
+<span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: #7C3AED"></span>
+<span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: #4C1D95"></span>
+Ko'p</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 12px; height: 3px; border-radius: 2px; background: #A8A29E"></span>0 soat</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 12px; height: 3px; border-radius: 2px; background: #E7E5E4"></span>Hali kelmagan</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 0; height: 14px; border-left: 2px dashed #0A0A0A"></span>Bugun</span>
+</div>
+</div>
+
+<a class="lift" href="Sol2.dc.html" style="flex: 1 1 360px; background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 28px; padding: clamp(20px, 3cqi, 28px); display: flex; gap: 20px; text-decoration: none; color: #0A0A0A; box-sizing: border-box">
+<div data-picture-slot style="width: 120px; flex-shrink: 0; aspect-ratio: 9 / 16; border-radius: 16px; background: #18181B; color: #D4D4D8; display: grid; place-items: center; text-align: center; font-size: 12px; padding: 8px; box-sizing: border-box; overflow: hidden">Storis rasmi (9:16)</div>
+<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0; flex: 1">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6D28D9">Oxirgi hisobot</span>
+<div>
+<h2 style="margin: 0; font-size: 26px; line-height: 1.1; font-weight: 800">SOL 2</h2>
+<span style="font-size: 14px; color: #5F5F67">2026-12-07</span>
+</div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 12px; background: #F5F5F4"><dt style="font-size: 14px; color: #5F5F67">Uyqu</dt><dd style="margin: 0; font-size: 15px; font-weight: 700">6 soat</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 12px; background: #F5F5F4"><dt style="font-size: 14px; color: #5F5F67">O'qish</dt><dd style="margin: 0; font-size: 15px; font-weight: 700">2 soat</dd></div>
+</dl>
+<span style="margin-top: auto; font-size: 15px; font-weight: 700; color: #6D28D9">Hisobotni ochish →</span>
+</div>
+</a>
+</section>
+
+<section aria-labelledby="road-title" style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 28px; padding: clamp(20px, 3cqi, 32px); display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6D28D9">Reja va haqiqat</span>
+<h2 id="road-title" style="margin: 0; font-size: 28px; font-weight: 800">Yo'l xaritasi: 8 bosqich</h2>
+<p style="margin: 0; max-width: 70ch; font-size: 15px; color: #5F5F67">Har bosqich o'z sollarida. Simulyator bilan istalgan solga o'ting: reja bo'yicha shu kungacha qaysi bosqichlar tugashi va nechta dars o'tilishi kerakligini ko'rasiz.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px">
+<div style="border-radius: 18px; background: #F5F5F4; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #5F5F67">Bugun reja bo'yicha</span><span style="font-size: 22px; font-weight: 800">1-bosqich · 25%</span><span style="font-size: 13px; color: #5F5F67">SOL 3 — Poydevorning 3/12 kuni</span></div>
+<div style="border-radius: 18px; background: #F5F5F4; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #5F5F67">Haqiqatda</span><span style="font-size: 22px; font-weight: 800">0 / 3 dars</span><span style="font-size: 13px; color: #5F5F67">Poydevor: 0%</span></div>
+<div style="border-radius: 18px; background: #EDE9FE; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #5B21B6">Farq</span><span style="font-size: 22px; font-weight: 800; color: #4C1D95">−0.75 dars</span><span style="font-size: 13px; color: #5B21B6">rejadan orqada</span></div>
+<div style="border-radius: 18px; background: #F5F5F4; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #5F5F67">Oldinda</span><span style="font-size: 22px; font-weight: 800">57 sol · 31 dars</span><span style="font-size: 13px; color: #5F5F67">8 bosqich bo'yicha jami</span></div>
+</div>
+
+<div style="border-radius: 22px; background: #0A0A0A; color: #FFFFFF; padding: clamp(18px, 2.6cqi, 28px); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #C4B5FD">Simulyatsiya</span>
+<span aria-live="polite" style="font-size: clamp(32px, 4cqi, 44px); font-weight: 800; line-height: 1.05">SOL {{sim}}</span>
+<span style="font-size: 15px; color: #D4D4D8">{{simStage}}</span>
+</div>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 10px">
+<div style="padding: 10px 14px; border-radius: 14px; border: 1px solid #3F3F46; min-width: 110px"><dt style="font-size: 12px; color: #D4D4D8">Reja: o'tilgan darslar</dt><dd style="margin: 0; font-size: 20px; font-weight: 800">{{simLessons}} / 31</dd></div>
+<div style="padding: 10px 14px; border-radius: 14px; border: 1px solid #3F3F46; min-width: 110px"><dt style="font-size: 12px; color: #D4D4D8">Tugagan bosqichlar</dt><dd style="margin: 0; font-size: 20px; font-weight: 800">{{simDone}} / 8</dd></div>
+<div style="padding: 10px 14px; border-radius: 14px; border: 1px solid #3F3F46; min-width: 110px"><dt style="font-size: 12px; color: #D4D4D8">Qolgan</dt><dd style="margin: 0; font-size: 20px; font-weight: 800">{{simLeft}} sol</dd></div>
+</dl>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px">
+<button type="button" onClick="{{onPlay}}" aria-label="{{playLabel}}" style="min-height: 44px; min-width: 112px; padding: 0 16px; border: 0; border-radius: 12px; background: #7C3AED; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px">
+<sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"></rect><rect x="14" y="4" width="5" height="16" rx="1"></rect></svg></sc-if>
+<sc-if value="{{notPlaying}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8Z"></path></svg></sc-if>
+{{playText}}</button>
+<label style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 0; min-width: 0">
+<input class="sim-range" aria-label="Simulyatsiya soli" type="range" min="0" max="60" step="1" value="{{sim}}" onChange="{{onSim}}">
+</label>
+<button type="button" class="btn-ghost" onClick="{{onToday}}" style="min-height: 44px; padding: 0 16px; border: 1px solid #3F3F46; border-radius: 12px; background: transparent; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">Bugunga qaytish</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div aria-hidden="true" style="display: flex; flex-wrap: wrap; gap: 4px 16px">
+<div style="flex: 0 0 240px"></div>
+<div style="flex: 1 1 300px; min-width: 0; position: relative; height: 18px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: #5F5F67">
+<span style="position: absolute; left: 0.8%; transform: translateX(-50%)">0</span>
+<span style="position: absolute; left: 17.2%; transform: translateX(-50%)">10</span>
+<span style="position: absolute; left: 33.6%; transform: translateX(-50%)">20</span>
+<span style="position: absolute; left: 50%; transform: translateX(-50%)">30</span>
+<span style="position: absolute; left: 66.4%; transform: translateX(-50%)">40</span>
+<span style="position: absolute; left: 82.8%; transform: translateX(-50%)">50</span>
+<span style="position: absolute; left: 99.2%; transform: translateX(-50%)">60</span>
+</div>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 8px 0; border-top: 1px solid #F0EFED">
+<div style="flex: 0 0 240px; display: flex; align-items: center; gap: 10px; min-width: 0">
+<span style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 8px; background: #F5F5F4; display: grid; place-items: center; font-size: 13px; font-weight: 800">{{r.num}}</span>
+<div style="display: flex; flex-direction: column; min-width: 0">
+<sc-if value="{{r.link}}" hint-placeholder-val="{{ false }}"><a href="Poydevor.dc.html" style="font-size: 15px; font-weight: 800; line-height: 1.3">{{r.name}} →</a></sc-if>
+<sc-if value="{{r.noLink}}" hint-placeholder-val="{{ true }}"><span style="font-size: 15px; font-weight: 800; line-height: 1.3; color: #0A0A0A">{{r.name}}</span></sc-if>
+<span style="font-size: 12px; color: #5F5F67">SOL {{r.range}} · {{r.lessons}} dars · haqiqiy 0%</span>
+</div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; align-items: center; gap: 10px">
+<div style="flex: 1; min-width: 0; position: relative; height: 34px; border-radius: 10px; background: #F5F5F4">
+<div style="position: absolute; top: 4px; bottom: 4px; left: {{r.left}}; width: {{r.width}}; border-radius: 7px; background: #EDE9FE; border: 1px solid #C4B5FD; box-sizing: border-box; overflow: hidden">
+<div class="fill" style="height: 100%; width: {{r.fillW}}; background: #7C3AED"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; top: -4px; bottom: -4px; left: 5.74%; border-left: 2px dashed #0A0A0A"></div>
+<div class="marker" aria-hidden="true" style="position: absolute; top: -6px; bottom: -6px; left: {{simLeftPct}}; border-left: 2px solid #7C3AED"></div>
+</div>
+<span style="flex: 0 0 auto; min-width: 92px; text-align: center; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: {{r.chipBg}}; color: {{r.chipFg}}">{{r.status}} · {{r.pct}}%</span>
+</div>
+</li>
+</sc-for>
+</ol>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 12px; color: #3F3F46; padding-top: 4px">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 18px; height: 10px; border-radius: 3px; background: #EDE9FE; border: 1px solid #C4B5FD"></span>Bosqich sollari</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 18px; height: 10px; border-radius: 3px; background: #7C3AED"></span>Reja bo'yicha bajarilgan qism</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 0; height: 14px; border-left: 2px dashed #0A0A0A"></span>Bugun (SOL 3)</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 0; height: 14px; border-left: 2px solid #7C3AED"></span>Simulyatsiya soli</span>
+</div>
+</div>
+</section>
+
+<a class="lift" href="Holat.dc.html" style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 28px; padding: clamp(22px, 3.5cqi, 36px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; text-decoration: none; color: #0A0A0A">
+<div style="display: flex; align-items: center; gap: 18px; flex: 1 1 320px">
+<span aria-hidden="true" style="width: 56px; height: 56px; flex-shrink: 0; border-radius: 16px; background: #EDE9FE; color: #6D28D9; display: grid; place-items: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></span>
+<div>
+<h2 style="margin: 0; font-size: 22px; font-weight: 800">Tana holati jurnali</h2>
+<p style="margin: 2px 0 0; font-size: 15px; color: #5F5F67">Uyqu, energiya va o'qish soatlari har sol bo'yicha yonma-yon.</p>
+</div>
+</div>
+<span style="min-height: 48px; padding: 0 22px; border-radius: 14px; background: #0A0A0A; color: #FFFFFF; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600">Jurnalni ochish →</span>
+</a>
+</main>
+
+<footer style="border-top: 1px solid #E7E5E4">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 20px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #5F5F67">
+<span>© 2026 asilbek.me</span>
+<span>60 SOL · DevOps</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"font":{"editor":"enum","default":"Inter","section":"Tipografiya","options":["Inter","Manrope","Plus Jakarta Sans","DM Sans","Outfit","Sora","Space Grotesk","Onest","Unbounded","Geologica","Rubik","Montserrat","Figtree","Lexend","Bricolage Grotesque","Syne","Nunito","Fraunces","Playfair Display","JetBrains Mono"]},"$preview":{"width":1440,"height":2800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sim: 3, playing: false };
+    this.timer = null;
+  }
+  componentWillUnmount() {
+    if (this.timer) clearInterval(this.timer);
+  }
+  stop() {
+    if (this.timer) { clearInterval(this.timer); this.timer = null; }
+  }
+  renderVals() {
+    const f = this.props.font ?? 'Inter';
+    const serif = f === 'Fraunces' || f === 'Playfair Display';
+    const mono = f === 'JetBrains Mono';
+    const fallback = mono ? 'ui-monospace, monospace' : (serif ? 'Georgia, serif' : 'system-ui, sans-serif');
+
+    const today = 3;
+    const hours = { 0: 0, 1: 5.5, 2: 2, 3: 0 };
+    const shade = (h) => h < 2 ? '#DDD6FE' : h < 4 ? '#A78BFA' : h < 6 ? '#7C3AED' : '#4C1D95';
+    const sols = [];
+    for (let i = 0; i <= 60; i++) {
+      const past = i <= today;
+      const h = hours[i] ?? 0;
+      const pct = Math.min(h, 8) / 8 * 100;
+      sols.push({
+        label: past ? ('SOL ' + i + ' · ' + h + ' soat' + (i === today ? ' · bugun' : '')) : ('SOL ' + i + ' · hali kelmagan'),
+        h: past && h > 0 ? pct + '%' : '3px',
+        bg: !past ? '#E7E5E4' : (h > 0 ? shade(h) : '#A8A29E'),
+        today: i === today,
+        hasVal: past && h > 0,
+        val: String(h),
+        lb: 'calc(' + pct + '% + 4px)'
+      });
+    }
+
+    const stages = [
+      { from: 1, to: 12, name: 'Poydevor', lessons: 3 },
+      { from: 13, to: 24, name: 'VM ijaraga olish', lessons: 7 },
+      { from: 25, to: 33, name: 'Konteynerlar', lessons: 6 },
+      { from: 34, to: 42, name: 'Kubernetes', lessons: 3 },
+      { from: 43, to: 48, name: 'CI/CD', lessons: 4 },
+      { from: 49, to: 53, name: 'AWS va GCP', lessons: 3 },
+      { from: 54, to: 56, name: 'Kuzatuv', lessons: 2 },
+      { from: 57, to: 60, name: 'Xavfsizlik', lessons: 3 }
+    ];
+    const bands = [{ span: 1, label: '', title: 'SOL 0 · start', bg: '#F5F5F4', fg: '#3F3F46' }];
+    stages.forEach((s, i) => {
+      const cur = today >= s.from && today <= s.to;
+      bands.push({
+        span: s.to - s.from + 1,
+        label: (i + 1) + ' ' + s.name,
+        title: (i + 1) + '. ' + s.name + ' · SOL ' + s.from + '–' + s.to,
+        bg: cur ? '#EDE9FE' : (i % 2 ? '#F5F5F4' : '#EEEDEB'),
+        fg: cur ? '#5B21B6' : '#3F3F46'
+      });
+    });
+
+    const sim = this.state.sim;
+    let lessonsDone = 0;
+    let done = 0;
+    let simStage = 'Start — kurs hali boshlanmagan';
+    const rows = stages.map((s, i) => {
+      const len = s.to - s.from + 1;
+      const frac = sim < s.from ? 0 : (sim >= s.to ? 1 : (sim - s.from + 1) / len);
+      lessonsDone += s.lessons * frac;
+      if (frac === 1) done += 1;
+      if (sim >= s.from && sim <= s.to) simStage = (i + 1) + '-bosqich: ' + s.name + ' (' + (sim - s.from + 1) + '/' + len + '-kun)';
+      const status = frac === 1 ? 'Tugagan' : (frac > 0 ? 'Jarayonda' : 'Kutilmoqda');
+      return {
+        num: i + 1,
+        name: s.name,
+        range: s.from + '–' + s.to,
+        lessons: s.lessons,
+        link: i === 0,
+        noLink: i !== 0,
+        left: (s.from / 61 * 100) + '%',
+        width: (len / 61 * 100) + '%',
+        fillW: (frac * 100) + '%',
+        pct: Math.round(frac * 100),
+        status,
+        chipBg: frac === 1 ? '#0A0A0A' : (frac > 0 ? '#EDE9FE' : '#F5F5F4'),
+        chipFg: frac === 1 ? '#FFFFFF' : (frac > 0 ? '#5B21B6' : '#5F5F67')
+      };
+    });
+    if (sim === 0) simStage = 'Start — SOL 0, tayyorgarlik kuni';
+
+    const playing = this.state.playing;
+    return {
+      fontStack: '"' + f + '", ' + fallback,
+      sols, bands, rows, sim, simStage,
+      simLessons: (Math.round(lessonsDone * 10) / 10).toString(),
+      simDone: done,
+      simLeft: 60 - sim,
+      simLeftPct: ((sim + 0.5) / 61 * 100) + '%',
+      playing, notPlaying: !playing,
+      playText: playing ? 'To’xtatish' : 'Ijro',
+      playLabel: playing ? 'Simulyatsiyani to’xtatish' : 'Simulyatsiyani ijro etish',
+      onSim: (e) => { this.stop(); this.setState({ sim: Number(e.target.value), playing: false }); },
+      onToday: () => { this.stop(); this.setState({ sim: today, playing: false }); },
+      onPlay: () => {
+        if (this.state.playing) { this.stop(); this.setState({ playing: false }); return; }
+        const start = this.state.sim >= 60 ? 0 : this.state.sim;
+        this.setState({ sim: start, playing: true });
+        this.timer = setInterval(() => {
+          const next = this.state.sim + 1;
+          if (next >= 60) { this.stop(); this.setState({ sim: 60, playing: false }); }
+          else this.setState({ sim: next });
+        }, 160);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

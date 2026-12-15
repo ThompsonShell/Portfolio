@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>20 xil shrift</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=Manrope:wght@400;600;800&amp;family=Plus+Jakarta+Sans:wght@400;600;800&amp;family=DM+Sans:wght@400;600;800&amp;family=Outfit:wght@400;600;800&amp;family=Sora:wght@400;600;800&amp;family=Space+Grotesk:wght@400;600;700&amp;family=Onest:wght@400;600;800&amp;family=Unbounded:wght@400;600;800&amp;family=Geologica:wght@400;600;800&amp;family=Rubik:wght@400;600;800&amp;family=Montserrat:wght@400;600;800&amp;family=Figtree:wght@400;600;800&amp;family=Lexend:wght@400;600;800&amp;family=Bricolage+Grotesque:wght@400;600;800&amp;family=Syne:wght@400;600;800&amp;family=Nunito:wght@400;600;800&amp;family=Fraunces:wght@400;600;800&amp;family=Playfair+Display:wght@400;600;800&amp;family=JetBrains+Mono:wght@400;600;800&amp;display=swap">
+<style>
+body{margin:0;background:#F5F5F4}
+a{color:#6D28D9}a:hover{color:#4C1D95}
+h1,h2,h3{letter-spacing:-0.03em}
+</style>
+</helmet>
+<div style="width: 2656px; height: 2900px; box-sizing: border-box; padding: 80px; background: #F5F5F4; color: #0A0A0A; font-family: 'Inter', system-ui, sans-serif; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-size: 72px; line-height: 1; font-weight: 800">20 xil shrift</h1>
+<p style="margin: 0; max-width: 70ch; font-size: 22px; line-height: 1.5; color: #3F3F46">Har bir kartada DevOps sahifasining bir bo'lagi — sarlavha, matn, raqamlar va tugmalar — bitta shriftda. Yoqqanini istalgan sahifada Tweaks › Shrift menyusidan tanlab, butun sahifada ko'rish mumkin.</p>
+</div>
+<div style="display: flex; gap: 10px; flex-shrink: 0">
+<span style="padding: 8px 16px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E7E5E4; font-size: 15px; font-weight: 600">Sans · 14</span>
+<span style="padding: 8px 16px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E7E5E4; font-size: 15px; font-weight: 600">Display · 3</span>
+<span style="padding: 8px 16px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E7E5E4; font-size: 15px; font-weight: 600">Serif · 2</span>
+<span style="padding: 8px 16px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E7E5E4; font-size: 15px; font-weight: 600">Mono · 1</span>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
+<sc-for list="{{fonts}}" as="f" hint-placeholder-count="20">
+<article style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 28px; padding: 28px; min-height: 440px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; font-family: {{f.stack}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: 'Inter', system-ui, sans-serif">
+<span style="font-size: 14px; font-weight: 700; color: #0A0A0A"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; color: #6D28D9">{{f.num}}</span> · {{f.name}}</span>
+<span style="padding: 3px 10px; border-radius: 999px; background: #F5F5F4; font-size: 12px; font-weight: 600; color: #3F3F46">{{f.kind}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 36px; line-height: 1.08; font-weight: 800">60 SOL: DevOps yo'li</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F3F46">Har kuni o'rganganlarim, tana holatim va kayfiyatimni hisobot qilaman. Bugun: bash, systemd va SSH.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="background: #F5F5F4; border-radius: 14px; padding: 10px 12px"><div style="font-size: 24px; font-weight: 800; line-height: 1.15">3/60</div><div style="font-size: 12px; color: #5F5F67">Joriy sol</div></div>
+<div style="background: #F5F5F4; border-radius: 14px; padding: 10px 12px"><div style="font-size: 24px; font-weight: 800; line-height: 1.15">7.5</div><div style="font-size: 12px; color: #5F5F67">soat o'qildi</div></div>
+<div style="background: #F5F5F4; border-radius: 14px; padding: 10px 12px"><div style="font-size: 24px; font-weight: 800; line-height: 1.15">0/8</div><div style="font-size: 12px; color: #5F5F67">Bosqich</div></div>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<span style="min-height: 44px; padding: 0 18px; border-radius: 12px; background: #7C3AED; color: #FFFFFF; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600">Oxirgi hisobot</span>
+<span style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid #D6D3D1; color: #0A0A0A; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600">Tana holati</span>
+</div>
+<p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #EEEDEB; font-size: 13px; color: #5F5F67">{{f.note}} · O'o' G'g' Sh Ch · 0123456789</p>
+</article>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2656,"height":2900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const list = [
+      ['Inter', 'Sans', 'Hozirgi shrift, neytral'],
+      ['Manrope', 'Sans', 'Geometrik, yumshoq'],
+      ['Plus Jakarta Sans', 'Sans', 'Zamonaviy, keng'],
+      ['DM Sans', 'Sans', 'Ixcham va toza'],
+      ['Outfit', 'Sans', 'Geometrik, do’stona'],
+      ['Sora', 'Sans', 'Texnologik, keng'],
+      ['Space Grotesk', 'Sans', 'Texnik xarakterli'],
+      ['Onest', 'Sans', 'Neytral, o’qishga qulay'],
+      ['Unbounded', 'Display', 'Juda keng, baland ovozli'],
+      ['Geologica', 'Sans', 'Qat’iy grotesk'],
+      ['Rubik', 'Sans', 'Yumaloq burchakli'],
+      ['Montserrat', 'Sans', 'Klassik geometrik'],
+      ['Figtree', 'Sans', 'Yengil va ochiq'],
+      ['Lexend', 'Sans', 'O’qish uchun moslangan'],
+      ['Bricolage Grotesque', 'Display', 'Xarakterli grotesk'],
+      ['Syne', 'Display', 'Ekspressiv'],
+      ['Nunito', 'Sans', 'Yumaloq, iliq'],
+      ['Fraunces', 'Serif', 'Iliq serif'],
+      ['Playfair Display', 'Serif', 'Kontrastli serif'],
+      ['JetBrains Mono', 'Mono', 'Terminal ruhi']
+    ];
+    const fonts = list.map((x, i) => {
+      const fallback = x[1] === 'Mono' ? 'ui-monospace, monospace' : (x[1] === 'Serif' ? 'Georgia, serif' : 'system-ui, sans-serif');
+      return { num: String(i + 1).padStart(2, '0'), name: x[0], kind: x[1], note: x[2], stack: '"' + x[0] + '", ' + fallback };
+    });
+    return { fonts };
+  }
+}
+</script>
+</body>
+</html>

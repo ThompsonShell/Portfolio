@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Bosqichlar — 1: Metro yo'li</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+body{margin:0;background:#F5F5F4}
+a{color:#6D28D9}a:hover{color:#4C1D95}
+button{font:inherit}
+h1,h2,h3{letter-spacing:-0.03em}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #7C3AED;outline-offset:2px}
+.mv{transition:left .18s linear,width .18s linear}
+.rng{width:100%;height:44px;margin:0;accent-color:#7C3AED;cursor:pointer}
+@media (prefers-reduced-motion: reduce){.mv{transition:none}}
+</style>
+</helmet>
+<div style="width: 1240px; height: 760px; box-sizing: border-box; padding: 40px; background: #F5F5F4; font-family: 'Inter', system-ui, sans-serif; color: #0A0A0A">
+<section aria-labelledby="t" style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6D28D9">Bosqichlar · metro yo'li</span>
+<h2 id="t" style="margin: 0; font-size: 30px; font-weight: 800">8 bekat — 60 sol</h2>
+<p style="margin: 0; font-size: 15px; color: #5F5F67">Har bekat — bitta bosqich. Simulyatsiyani yoqing: reja bo'yicha har solda qayerda bo'lishingizni ko'rasiz.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0">
+<button type="button" onClick="{{onPlay}}" aria-label="{{playLabel}}" style="min-height: 44px; min-width: 110px; padding: 0 16px; border: 0; border-radius: 12px; background: #7C3AED; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer">{{playText}}</button>
+<button type="button" onClick="{{onToday}}" style="min-height: 44px; padding: 0 16px; border: 1px solid #D6D3D1; border-radius: 12px; background: #FFFFFF; color: #0A0A0A; font-size: 14px; font-weight: 600; cursor: pointer">Bugunga qaytish</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="position: relative; height: 92px">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 58px; height: 8px; border-radius: 999px; background: #EEEDEB"></div>
+<div class="mv" aria-hidden="true" style="position: absolute; left: 0; top: 58px; height: 8px; border-radius: 999px; background: #7C3AED; width: {{xPct}}"></div>
+<div class="mv" aria-hidden="true" style="position: absolute; left: 0; top: 58px; height: 8px; border-radius: 999px; background: #0A0A0A; width: 3.125%"></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<span aria-hidden="true" style="position: absolute; top: 46px; left: {{r.cx}}; width: 32px; height: 32px; margin-left: -16px; border-radius: 999px; box-sizing: border-box; display: grid; place-items: center; font-size: 13px; font-weight: 800; background: {{r.dotBg}}; color: {{r.dotFg}}; border: {{r.dotBd}}; box-shadow: {{r.dotRing}}">{{r.n}}</span>
+</sc-for>
+<div class="mv" aria-live="polite" style="position: absolute; top: 0; left: {{xPct}}; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center">
+<span style="padding: 4px 10px; border-radius: 999px; background: #0A0A0A; color: #FFFFFF; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 700; white-space: nowrap">SOL {{sim}}</span>
+<span aria-hidden="true" style="width: 2px; height: 22px; background: #0A0A0A"></span>
+</div>
+</div>
+<label style="display: block">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Simulyatsiya soli</span>
+<input class="rng" type="range" min="0" max="60" step="1" value="{{sim}}" onChange="{{onSim}}">
+</label>
+</div>
+
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<li style="border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 6px; background: {{r.cardBg}}; border: 1px solid {{r.cardBd}}">
+<span style="font-size: 12px; font-weight: 700; color: {{r.statusFg}}">{{r.status}}</span>
+<span style="font-size: 15px; font-weight: 800; line-height: 1.25; min-height: 38px">{{r.name}}</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: #5F5F67">SOL {{r.range}}</span>
+<span style="font-size: 12px; color: #5F5F67">{{r.lessons}} dars</span>
+<div style="height: 6px; border-radius: 999px; background: #EEEDEB; overflow: hidden"><div class="mv" style="height: 100%; border-radius: 999px; background: #7C3AED; width: {{r.fillW}}"></div></div>
+<span style="font-size: 12px; font-weight: 700; color: #3F3F46">reja {{r.pct}}% · haqiqiy 0%</span>
+</li>
+</sc-for>
+</ol>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div style="border-radius: 16px; background: #F5F5F4; padding: 14px 16px"><div style="font-size: 13px; color: #5F5F67">Reja: o'tilgan darslar</div><div style="font-size: 24px; font-weight: 800">{{simLessons}} / 31</div></div>
+<div style="border-radius: 16px; background: #F5F5F4; padding: 14px 16px"><div style="font-size: 13px; color: #5F5F67">Tugagan bosqichlar</div><div style="font-size: 24px; font-weight: 800">{{simDone}} / 8</div></div>
+<div style="border-radius: 16px; background: #F5F5F4; padding: 14px 16px"><div style="font-size: 13px; color: #5F5F67">Haqiqatda (bugun)</div><div style="font-size: 24px; font-weight: 800">0 / 31</div></div>
+<div style="border-radius: 16px; background: #F5F5F4; padding: 14px 16px"><div style="font-size: 13px; color: #5F5F67">Qolgan</div><div style="font-size: 24px; font-weight: 800">{{simLeft}} sol</div></div>
+</div>
+<div style="display: flex; gap: 20px; font-size: 12px; color: #3F3F46">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 18px; height: 6px; border-radius: 999px; background: #0A0A0A"></span>Haqiqiy yo'l (SOL 0–3)</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 18px; height: 6px; border-radius: 999px; background: #7C3AED"></span>Simulyatsiya</span>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":760}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sim: 3, playing: false };
+    this.timer = null;
+  }
+  componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
+  stop() { if (this.timer) { clearInterval(this.timer); this.timer = null; } }
+  renderVals() {
+    const today = 3;
+    const st = [[1, 12, 'Poydevor', 3], [13, 24, 'VM ijaraga olish', 7], [25, 33, 'Konteynerlar', 6], [34, 42, 'Kubernetes', 3], [43, 48, 'CI/CD', 4], [49, 53, 'AWS va GCP', 3], [54, 56, 'Kuzatuv', 2], [57, 60, 'Xavfsizlik', 3]];
+    const sim = this.state.sim;
+    let x = 0, lessons = 0, done = 0;
+    const rows = st.map((s, i) => {
+      const len = s[1] - s[0] + 1;
+      const frac = sim < s[0] ? 0 : (sim >= s[1] ? 1 : (sim - s[0] + 1) / len);
+      if (sim >= s[0] && sim <= s[1]) x = (i + frac) / 8;
+      lessons += s[3] * frac;
+      if (frac === 1) done += 1;
+      const cur = frac > 0 && frac < 1;
+      return {
+        n: i + 1, name: s[2], range: s[0] + '–' + s[1], lessons: s[3],
+        cx: ((i + 0.5) / 8 * 100) + '%',
+        fillW: (frac * 100) + '%', pct: Math.round(frac * 100),
+        status: frac === 1 ? 'Tugagan' : (cur ? 'Hozir shu yerda' : 'Kutilmoqda'),
+        statusFg: frac === 1 ? '#0A0A0A' : (cur ? '#6D28D9' : '#5F5F67'),
+        dotBg: frac === 1 ? '#0A0A0A' : (cur ? '#7C3AED' : '#FFFFFF'),
+        dotFg: frac === 1 || cur ? '#FFFFFF' : '#3F3F46',
+        dotBd: frac === 1 || cur ? '0' : '2px solid #D6D3D1',
+        dotRing: cur ? '0 0 0 5px #EDE9FE' : 'none',
+        cardBg: cur ? '#F5F3FF' : '#FFFFFF', cardBd: cur ? '#C4B5FD' : '#E7E5E4'
+      };
+    });
+    if (sim === 60) x = 1;
+    const playing = this.state.playing;
+    return {
+      rows, sim,
+      xPct: (x * 100) + '%',
+      simLessons: (Math.round(lessons * 10) / 10).toString(), simDone: done, simLeft: 60 - sim,
+      playText: playing ? 'To’xtatish' : 'Ijro',
+      playLabel: playing ? 'Simulyatsiyani to’xtatish' : 'Simulyatsiyani ijro etish',
+      onSim: (e) => { this.stop(); this.setState({ sim: Number(e.target.value), playing: false }); },
+      onToday: () => { this.stop(); this.setState({ sim: today, playing: false }); },
+      onPlay: () => {
+        if (this.state.playing) { this.stop(); this.setState({ playing: false }); return; }
+        this.setState({ sim: this.state.sim >= 60 ? 0 : this.state.sim, playing: true });
+        this.timer = setInterval(() => {
+          const next = this.state.sim + 1;
+          if (next >= 60) { this.stop(); this.setState({ sim: 60, playing: false }); }
+          else this.setState({ sim: next });
+        }, 160);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

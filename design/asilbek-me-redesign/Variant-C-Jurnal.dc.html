@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Faollik — C: Iliq jurnal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=JetBrains+Mono:wght@400;600&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;display=swap">
+<style>
+body{margin:0;background:#F5F5F4}
+a{color:#9A3412}a:hover{color:#7C2D12}
+.dot{position:relative}
+.dot .tip{display:none;position:absolute;left:50%;top:-4px;transform:translate(-50%,-100%);white-space:nowrap;padding:4px 8px;border-radius:8px;background:#1F1E1D;color:#FAF9F5;font-size:12px;font-weight:600;z-index:5;pointer-events:none}
+.dot:hover .tip{display:block}
+</style>
+</helmet>
+<div style="width: 1240px; height: 900px; box-sizing: border-box; padding: 40px; background: #F5F5F4; font-family: 'Inter', system-ui, sans-serif; color: #1F1E1D">
+<section aria-label="Faollik jurnali" style="background: #FAF9F5; border: 1px solid #E8E4DA; border-radius: 28px; padding: 40px; display: flex; gap: 48px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9A3412">Faollik · Claude ruhida</span>
+<h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 36px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">Har kun — bitta nuqta</h2>
+<p style="margin: 0; font-size: 15px; color: #6B6760">Nuqta qancha katta va to'q bo'lsa, o'sha sol shuncha ko'p o'qilgan. Har qator — o'nta sol.</p>
+</div>
+<div role="list" aria-label="61 sol" style="display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+<div role="listitem" style="display: flex; align-items: center; gap: 12px">
+<span style="width: 52px; flex-shrink: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #6B6760">{{r.label}}</span>
+<div style="display: grid; grid-template-columns: repeat(10, 56px); gap: 4px">
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="10">
+<div class="dot" role="img" aria-label="{{c.title}}" style="height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+<span class="tip">{{c.title}}</span>
+<span aria-hidden="true" style="width: {{c.size}}; height: {{c.size}}; border-radius: 999px; box-sizing: border-box; background: {{c.bg}}; border: {{c.border}}; box-shadow: {{c.ring}}"></span>
+<span aria-hidden="true" style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; line-height: 1; color: {{c.numColor}}">{{c.num}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: #4A4641">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 24px; height: 24px; border-radius: 999px; background: #E8A98F"></span>2 soat</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 40px; height: 40px; border-radius: 999px; background: #C96442"></span>5.5 soat</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 999px; box-sizing: border-box; border: 2px solid #B8B2A7"></span>0 soat</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 6px; height: 6px; border-radius: 999px; background: #D9D4CA"></span>Hali kelmagan</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 999px; box-sizing: border-box; border: 2px solid #B8B2A7; box-shadow: 0 0 0 4px #FAF9F5, 0 0 0 6px #C96442"></span>Bugun</span>
+</div>
+</div>
+
+<aside style="width: 320px; flex-shrink: 0; border-left: 1px solid #E8E4DA; padding-left: 40px; display: flex; flex-direction: column; gap: 22px">
+<div>
+<span style="font-size: 14px; color: #6B6760">Shu paytgacha</span>
+<div style="font-family: 'Fraunces', Georgia, serif; font-size: 76px; line-height: 1; font-weight: 600; letter-spacing: -0.03em">7.5<span style="font-size: 28px; color: #6B6760"> soat</span></div>
+</div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 14px; font-size: 15px">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #E8E4DA"><dt style="color: #6B6760">Faol kunlar</dt><dd style="margin: 0; font-weight: 700">2 / 4</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #E8E4DA"><dt style="color: #6B6760">Eng uzun seriya</dt><dd style="margin: 0; font-weight: 700">2 sol</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #E8E4DA"><dt style="color: #6B6760">Eng samarali kun</dt><dd style="margin: 0; font-weight: 700">SOL 1 · 5.5 soat</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #6B6760">Faol kunda o'rtacha</dt><dd style="margin: 0; font-weight: 700">3.75 soat</dd></div>
+</dl>
+<div style="border-radius: 18px; background: #F0EEE6; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Fraunces', Georgia, serif; font-size: 18px; font-weight: 600">SOL 2 · oxirgi hisobot</span>
+<span style="font-size: 14px; color: #4A4641">Uyqu 6 soat · O'qish 2 soat · Energiya 10/100</span>
+<a href="Sol2.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 700; text-decoration: none">Hisobotni o'qish →</a>
+</div>
+</aside>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const today = 3;
+    const hours = { 0: 0, 1: 5.5, 2: 2, 3: 0 };
+    const cell = (n) => {
+      const past = n <= today;
+      const h = hours[n] ?? 0;
+      let size = '6px', bg = '#D9D4CA', border = '0', numColor = '#B8B2A7';
+      if (past && h > 0) { size = Math.round(14 + h * 5) + 'px'; bg = h >= 4 ? '#C96442' : '#E8A98F'; numColor = '#4A4641'; }
+      else if (past) { size = '12px'; bg = 'transparent'; border = '2px solid #B8B2A7'; numColor = '#4A4641'; }
+      return {
+        size, bg, border, numColor, num: String(n),
+        ring: n === today ? '0 0 0 4px #FAF9F5, 0 0 0 6px #C96442' : 'none',
+        title: past ? ('SOL ' + n + ' · ' + h + ' soat' + (n === today ? ' · bugun' : '')) : ('SOL ' + n + ' · hali kelmagan')
+      };
+    };
+    const rows = [];
+    for (let r = 0; r < 7; r++) {
+      const cells = [];
+      for (let n = r * 10; n < r * 10 + 10 && n <= 60; n++) cells.push(cell(n));
+      rows.push({ label: r < 6 ? (r * 10) + '–' + (r * 10 + 9) : '60', cells });
+    }
+    return { rows };
+  }
+}
+</script>
+</body>
+</html>
