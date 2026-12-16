@@ -10,6 +10,7 @@ import MentorsStrip from "@/components/sections/MentorsStrip";
 import CoffeeBanner from "@/components/sections/CoffeeBanner";
 import Container from "@/components/ui/Container";
 import { getSiteStats } from "@/lib/api";
+import { SOL_TOTAL, currentSol } from "@/lib/sol";
 import type { SiteStats } from "@/lib/types";
 
 export default function HomePage() {
@@ -87,6 +88,13 @@ export default function HomePage() {
                 title: t.nav.works,
                 description: t.home.worksDesc,
                 linkLabel: `${counts.works} ${t.home.countWorks}`,
+              },
+              {
+                href: "/devops",
+                accent: "#7C3AED",
+                title: t.nav.devops,
+                description: t.home.devopsDesc,
+                linkLabel: `SOL ${currentSol()} / ${SOL_TOTAL}`,
               },
             ]}
           />
