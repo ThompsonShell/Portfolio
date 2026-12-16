@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Faollik — D: Orbita</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+body{margin:0;background:#F5F5F4}
+h1,h2,h3{letter-spacing:-0.03em}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}70%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.rover{animation:pulse 2s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.rover{animation:none}}
+</style>
+</helmet>
+<div style="width: 1240px; height: 700px; box-sizing: border-box; padding: 40px; background: #F5F5F4; font-family: 'Inter', system-ui, sans-serif">
+<section aria-label="Faollik orbitasi" style="background: #0A0A0A; color: #FFFFFF; border-radius: 28px; padding: 40px; display: flex; gap: 56px; align-items: center">
+<div role="img" aria-label="61 sol aylanasi: SOL 1 da 5.5 soat, SOL 2 da 2 soat, bugun SOL 3" style="position: relative; width: 540px; height: 540px; flex-shrink: 0">
+<sc-for list="{{segs}}" as="s" hint-placeholder-count="61">
+<span title="{{s.title}}" style="position: absolute; left: calc(50% - 6px); top: calc(50% - 22px); width: 12px; height: 44px; border-radius: 6px; box-sizing: border-box; background: {{s.bg}}; border: {{s.border}}; transform: {{s.tf}}"></span>
+</sc-for>
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="8">
+<span aria-hidden="true" style="position: absolute; left: calc(50% - 1px); top: calc(50% - 7px); width: 2px; height: 14px; background: #52525B; transform: {{t.tf}}"></span>
+<span aria-hidden="true" style="position: absolute; left: calc(50% - 14px); top: calc(50% - 14px); width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 700; background: {{t.bg}}; color: {{t.fg}}; transform: {{t.ltf}}">{{t.n}}</span>
+</sc-for>
+<span class="rover" aria-hidden="true" style="position: absolute; left: calc(50% - 7px); top: calc(50% - 7px); width: 14px; height: 14px; border-radius: 999px; background: #FFFFFF; transform: {{roverTf}}"></span>
+<div style="position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.16em; color: #A1A1AA">SOL</span>
+<span style="font-size: 104px; font-weight: 800; line-height: 0.95; letter-spacing: -0.05em">3</span>
+<span style="font-size: 16px; color: #A1A1AA">/ 60 · 5%</span>
+<span style="margin-top: 10px; padding: 4px 12px; border-radius: 999px; background: #1C1C22; font-size: 13px; font-weight: 600; color: #DDD6FE">7.5 soat o'qildi</span>
+</div>
+</div>
+</div>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #C4B5FD">Faollik · Mars orbitasi</span>
+<h2 style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 800">60 SOL — bitta aylana</h2>
+<p style="margin: 0; font-size: 15px; color: #A1A1AA">Har bo'lak — bitta sol, soat yo'nalishida. Yorqinroq bo'lak — ko'proq o'qilgan kun. Oq nuqta — bugungi joyingiz.</p>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{stages}}" as="st" hint-placeholder-count="8">
+<li style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: {{st.bg}}; border: 1px solid {{st.bd}}">
+<span style="width: 26px; height: 26px; flex-shrink: 0; border-radius: 999px; display: grid; place-items: center; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 700; background: {{st.nbg}}; color: {{st.nfg}}">{{st.n}}</span>
+<span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 14px; font-weight: 700">{{st.name}}</span><span style="font-size: 12px; color: #A1A1AA">SOL {{st.range}} · {{st.lessons}} dars</span></span>
+</li>
+</sc-for>
+</ol>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #D4D4D8">
+<span style="display: inline-flex; align-items: center; gap: 6px">Kam
+<span style="width: 10px; height: 18px; border-radius: 5px; background: #5B4A8B"></span>
+<span style="width: 10px; height: 18px; border-radius: 5px; background: #8B5CF6"></span>
+<span style="width: 10px; height: 18px; border-radius: 5px; background: #C4B5FD"></span>
+<span style="width: 10px; height: 18px; border-radius: 5px; background: #EDE9FE"></span>Ko'p</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 18px; border-radius: 5px; background: #3F3F46"></span>0 soat</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 18px; border-radius: 5px; box-sizing: border-box; background: #16161B; border: 1px solid #2E2E36"></span>Kelmagan</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 999px; background: #FFFFFF"></span>Bugun</span>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const today = 3;
+    const hours = { 0: 0, 1: 5.5, 2: 2, 3: 0 };
+    const step = 360 / 61;
+    const shade = (h) => h <= 0 ? '#3F3F46' : h < 2 ? '#5B4A8B' : h < 4 ? '#8B5CF6' : h < 6 ? '#C4B5FD' : '#EDE9FE';
+    const segs = [];
+    for (let n = 0; n <= 60; n++) {
+      const past = n <= today;
+      const h = hours[n] ?? 0;
+      segs.push({
+        bg: past ? shade(h) : '#16161B',
+        border: past ? '0' : '1px solid #2E2E36',
+        tf: 'rotate(' + (n * step) + 'deg) translateY(-196px)',
+        title: past ? ('SOL ' + n + ' · ' + h + ' soat') : ('SOL ' + n + ' · kutilmoqda')
+      });
+    }
+    const st = [[1, 12, 'Poydevor', 3], [13, 24, 'VM ijaraga olish', 7], [25, 33, 'Konteynerlar', 6], [34, 42, 'Kubernetes', 3], [43, 48, 'CI/CD', 4], [49, 53, 'AWS va GCP', 3], [54, 56, 'Kuzatuv', 2], [57, 60, 'Xavfsizlik', 3]];
+    const ticks = st.map((s, i) => {
+      const a = (s[0] - 0.5) * step;
+      const cur = today >= s[0] && today <= s[1];
+      const mid = ((s[0] + s[1]) / 2) * step;
+      return {
+        n: i + 1,
+        tf: 'rotate(' + a + 'deg) translateY(-232px)',
+        ltf: 'rotate(' + mid + 'deg) translateY(-252px) rotate(' + (-mid) + 'deg)',
+        bg: cur ? '#7C3AED' : '#1C1C22', fg: cur ? '#FFFFFF' : '#D4D4D8'
+      };
+    });
+    const stages = st.map((s, i) => {
+      const cur = today >= s[0] && today <= s[1];
+      return {
+        n: i + 1, name: s[2], range: s[0] + '–' + s[1], lessons: s[3],
+        bg: cur ? '#1E1636' : '#121216', bd: cur ? '#7C3AED' : '#1F1F25',
+        nbg: cur ? '#7C3AED' : '#1C1C22', nfg: cur ? '#FFFFFF' : '#D4D4D8'
+      };
+    });
+    return { segs, ticks, stages, roverTf: 'rotate(' + (today * step) + 'deg) translateY(-238px)' };
+  }
+}
+</script>
+</body>
+</html>

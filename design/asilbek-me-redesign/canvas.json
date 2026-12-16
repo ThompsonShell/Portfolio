@@ -1,0 +1,241 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-14T20:31:24Z"
+  },
+  "title": "asilbek.me — yangi dizayn va DevOps",
+  "launch": {
+    "view": "canvas",
+    "page": "variantlar"
+  },
+  "pages": [
+    {
+      "id": "dizayn",
+      "name": "1 · Yangi dizayn"
+    },
+    {
+      "id": "shrift",
+      "name": "2 · 20 shrift"
+    },
+    {
+      "id": "devops",
+      "name": "3 · DevOps sahifalari"
+    },
+    {
+      "id": "variantlar",
+      "name": "4 · Variantlar"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 2200,
+      "title": "Bosh sahifa — yangi variant",
+      "page": "dizayn",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Shriftlar.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 2656,
+      "h": 2900,
+      "title": "20 xil shrift",
+      "page": "shrift"
+    },
+    "DevOps.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 2800,
+      "title": "/devops — bosh sahifa",
+      "page": "devops",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Sol2.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1400,
+      "title": "/devops/sol/2 — kunlik hisobot",
+      "page": "devops",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Poydevor.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 2150,
+      "title": "/devops/poydevor — 1-bosqich",
+      "page": "devops",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Holat.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 1600,
+      "title": "/devops/holat — tana holati",
+      "page": "devops",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Mobil-DevOps.dc.html": {
+      "x": 0,
+      "y": 3120,
+      "w": 390,
+      "h": 4700,
+      "title": "Mobil · /devops",
+      "page": "devops"
+    },
+    "Mobil-Sol2.dc.html": {
+      "x": 470,
+      "y": 3120,
+      "w": 390,
+      "h": 2600,
+      "title": "Mobil · /devops/sol/2",
+      "page": "devops"
+    },
+    "Mobil-Poydevor.dc.html": {
+      "x": 940,
+      "y": 3120,
+      "w": 390,
+      "h": 3600,
+      "title": "Mobil · /devops/poydevor",
+      "page": "devops"
+    },
+    "Mobil-Holat.dc.html": {
+      "x": 1410,
+      "y": 3120,
+      "w": 390,
+      "h": 2500,
+      "title": "Mobil · /devops/holat",
+      "page": "devops"
+    },
+    "Variant-A-Grid.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1240,
+      "h": 970,
+      "title": "Faollik A · Bosqich grid (GitHub ruhida)",
+      "page": "variantlar"
+    },
+    "Variant-B-Terminal.dc.html": {
+      "x": 1320,
+      "y": 0,
+      "w": 1240,
+      "h": 820,
+      "title": "Faollik B · Terminal (42 ruhida)",
+      "page": "variantlar"
+    },
+    "Variant-C-Jurnal.dc.html": {
+      "x": 2640,
+      "y": 0,
+      "w": 1240,
+      "h": 900,
+      "title": "Faollik C · Iliq jurnal (Claude ruhida)",
+      "page": "variantlar"
+    },
+    "Variant-D-Orbita.dc.html": {
+      "x": 3960,
+      "y": 0,
+      "w": 1240,
+      "h": 700,
+      "title": "Faollik D · Orbita (Mars)",
+      "page": "variantlar"
+    },
+    "Variant-S1-Metro.dc.html": {
+      "x": 0,
+      "y": 1320,
+      "w": 1240,
+      "h": 760,
+      "title": "Bosqichlar 1 · Metro yo'li + simulyator",
+      "page": "variantlar",
+      "is_interactive": true
+    },
+    "Variant-S2-Analitika.dc.html": {
+      "x": 1320,
+      "y": 1320,
+      "w": 1240,
+      "h": 860,
+      "title": "Bosqichlar 2 · Burn-up analitika + simulyator",
+      "page": "variantlar",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Shriftlar.dc.html",
+    "DevOps.dc.html",
+    "Sol2.dc.html",
+    "Poydevor.dc.html",
+    "Holat.dc.html",
+    "Mobil-DevOps.dc.html",
+    "Mobil-Sol2.dc.html",
+    "Mobil-Poydevor.dc.html",
+    "Mobil-Holat.dc.html",
+    "Variant-A-Grid.dc.html",
+    "Variant-B-Terminal.dc.html",
+    "Variant-C-Jurnal.dc.html",
+    "Variant-D-Orbita.dc.html",
+    "Variant-S1-Metro.dc.html",
+    "Variant-S2-Analitika.dc.html"
+  ],
+  "notes": {
+    "dizaynTitle": {
+      "x": 0,
+      "y": -300,
+      "text": "Bosh sahifa: yangi dizayn varianti",
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "dizayn"
+    },
+    "shriftTitle": {
+      "x": 0,
+      "y": -300,
+      "text": "20 xil shrift: bitta sahifa bo'lagi",
+      "kind": "title1",
+      "maxW": 2656,
+      "page": "shrift"
+    },
+    "devopsTitle": {
+      "x": 0,
+      "y": -300,
+      "text": "DevOps bo'limi: 4 sahifa (desktop)",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "devops"
+    },
+    "mobilTitle": {
+      "x": 0,
+      "y": 2820,
+      "text": "Mobil ko'rinish (390 px)",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "devops"
+    },
+    "varTitle1": {
+      "x": 0,
+      "y": -300,
+      "text": "Faollik xaritasi: 4 variant",
+      "kind": "title1",
+      "maxW": 5200,
+      "page": "variantlar"
+    },
+    "varTitle2": {
+      "x": 0,
+      "y": 1020,
+      "text": "Bosqichlar: 2 variant (3-si — DevOps sahifasidagi Gantt)",
+      "kind": "title1",
+      "maxW": 2560,
+      "page": "variantlar"
+    }
+  },
+  "designSystems": []
+}

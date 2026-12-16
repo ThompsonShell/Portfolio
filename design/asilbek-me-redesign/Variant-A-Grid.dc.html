@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Faollik — A: Bosqich grid</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=JetBrains+Mono:wght@400;600;800&amp;display=swap">
+<style>
+body{margin:0;background:#F5F5F4}
+h1,h2,h3{letter-spacing:-0.03em}
+.tile{position:relative;transition:transform .12s}
+.tile:hover{transform:translateY(-2px)}
+.tile .tip{display:none;position:absolute;left:50%;top:-8px;transform:translate(-50%,-100%);white-space:nowrap;padding:4px 8px;border-radius:8px;background:#0A0A0A;color:#FFFFFF;font-size:12px;font-weight:600;z-index:5;pointer-events:none}
+.tile:hover .tip{display:block}
+</style>
+</helmet>
+<div style="width: 1240px; height: 970px; box-sizing: border-box; padding: 40px; background: #F5F5F4; font-family: 'Inter', system-ui, sans-serif; color: #0A0A0A">
+<section style="background: #FFFFFF; border: 1px solid #E7E5E4; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6D28D9">Faollik · GitHub ruhida</span>
+<h2 style="margin: 0; font-size: 28px; font-weight: 800">Har bosqich — bitta qator, har sol — bitta katak</h2>
+<p style="margin: 0; font-size: 15px; color: #5F5F67">Katak ichida sol raqami va o'qilgan soat. Qancha to'q bo'lsa, shuncha ko'p o'qilgan.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #3F3F46; flex-shrink: 0">Kam
+<span style="width: 18px; height: 18px; border-radius: 5px; background: #E7E5E4"></span>
+<span style="width: 18px; height: 18px; border-radius: 5px; background: #DDD6FE"></span>
+<span style="width: 18px; height: 18px; border-radius: 5px; background: #A78BFA"></span>
+<span style="width: 18px; height: 18px; border-radius: 5px; background: #7C3AED"></span>
+<span style="width: 18px; height: 18px; border-radius: 5px; background: #4C1D95"></span>Ko'p
+<span style="width: 18px; height: 18px; border-radius: 5px; box-sizing: border-box; border: 1.5px dashed #D6D3D1; margin-left: 12px"></span>Kelmagan</div>
+</div>
+<div role="list" aria-label="Bosqichlar bo'yicha sollar" style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="9">
+<div role="listitem" style="display: flex; align-items: center; gap: 20px; padding: 6px 0">
+<div style="width: 190px; flex-shrink: 0; display: flex; flex-direction: column">
+<span style="font-size: 15px; font-weight: 800; color: {{r.nameColor}}">{{r.name}}</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #5F5F67">{{r.range}}</span>
+</div>
+<div style="flex: 1; display: flex; gap: 8px">
+<sc-for list="{{r.tiles}}" as="t" hint-placeholder-count="12">
+<div class="tile" role="img" aria-label="{{t.title}}" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 12px; box-sizing: border-box; padding: 6px 7px; display: flex; flex-direction: column; justify-content: space-between; background: {{t.bg}}; border: {{t.border}}; box-shadow: {{t.ring}}; color: {{t.fg}}">
+<span class="tip">{{t.title}}</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; line-height: 1">{{t.n}}</span>
+<span style="font-size: 14px; font-weight: 800; line-height: 1; text-align: right">{{t.hrs}}</span>
+</div>
+</sc-for>
+</div>
+<div style="width: 110px; flex-shrink: 0; text-align: right; display: flex; flex-direction: column">
+<span style="font-size: 16px; font-weight: 800">{{r.total}}</span>
+<span style="font-size: 12px; color: #5F5F67">{{r.sub}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 12px; padding-top: 8px; border-top: 1px solid #EEEDEB; font-size: 14px; color: #3F3F46">
+<span style="padding: 6px 12px; border-radius: 999px; background: #F5F5F4"><strong style="color: #0A0A0A">7.5 soat</strong> jami</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #F5F5F4"><strong style="color: #0A0A0A">2 / 4</strong> faol sol</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #F5F5F4">Eng uzun seriya <strong style="color: #0A0A0A">2 sol</strong></span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #0A0A0A; color: #FFFFFF">Bugun: SOL 3</span>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":970}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const today = 3;
+    const hours = { 0: 0, 1: 5.5, 2: 2, 3: 0 };
+    const tile = (n) => {
+      const past = n <= today;
+      const h = hours[n] ?? 0;
+      let bg = '#FFFFFF', fg = '#78716C', border = '1.5px dashed #D6D3D1';
+      if (past) {
+        border = '0';
+        if (h <= 0) { bg = '#E7E5E4'; fg = '#3F3F46'; }
+        else if (h < 2) { bg = '#DDD6FE'; fg = '#3F3F46'; }
+        else if (h < 4) { bg = '#A78BFA'; fg = '#0A0A0A'; }
+        else if (h < 6) { bg = '#7C3AED'; fg = '#FFFFFF'; }
+        else { bg = '#4C1D95'; fg = '#FFFFFF'; }
+      }
+      return {
+        n: String(n).padStart(2, '0'), bg, fg, border,
+        hrs: past && h > 0 ? String(h) : '',
+        ring: n === today ? '0 0 0 3px #FFFFFF, 0 0 0 5px #0A0A0A' : 'none',
+        title: past ? ('SOL ' + n + ' · ' + h + ' soat' + (n === today ? ' · bugun' : '')) : ('SOL ' + n + ' · hali kelmagan')
+      };
+    };
+    const stages = [
+      [1, 12, 'Poydevor'], [13, 24, 'VM ijaraga olish'], [25, 33, 'Konteynerlar'], [34, 42, 'Kubernetes'],
+      [43, 48, 'CI/CD'], [49, 53, 'AWS va GCP'], [54, 56, 'Kuzatuv'], [57, 60, 'Xavfsizlik']
+    ];
+    const rows = [{ name: 'Start', range: 'SOL 0', nameColor: '#0A0A0A', tiles: [tile(0)], total: '0 soat', sub: 'tayyorgarlik' }];
+    stages.forEach((s, i) => {
+      const tiles = [];
+      let sum = 0;
+      for (let n = s[0]; n <= s[1]; n++) { tiles.push(tile(n)); if (n <= today) sum += hours[n] ?? 0; }
+      const cur = today >= s[0] && today <= s[1];
+      rows.push({
+        name: (i + 1) + '. ' + s[2], range: 'SOL ' + s[0] + '–' + s[1], nameColor: cur ? '#6D28D9' : '#0A0A0A', tiles,
+        total: s[0] <= today ? sum + ' soat' : '—', sub: cur ? 'joriy bosqich' : (s[0] > today ? (s[1] - s[0] + 1) + ' sol' : '')
+      });
+    });
+    return { rows };
+  }
+}
+</script>
+</body>
+</html>

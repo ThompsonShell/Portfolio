@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Faollik — B: Terminal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=JetBrains+Mono:wght@400;600;800&amp;display=swap">
+<style>
+body{margin:0;background:#F5F5F4}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.cursor{animation:blink 1.1s step-end infinite}
+.cell{position:relative}
+.cell .tip{display:none;position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);white-space:nowrap;padding:3px 8px;border-radius:6px;background:#FFFFFF;color:#0A0A0A;font-size:11px;font-weight:600;z-index:5;pointer-events:none}
+.cell:hover .tip{display:block}
+.band{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (prefers-reduced-motion: reduce){.cursor{animation:none}}
+</style>
+</helmet>
+<div style="width: 1240px; height: 820px; box-sizing: border-box; padding: 40px; background: #F5F5F4; font-family: 'JetBrains Mono', ui-monospace, monospace">
+<section aria-label="Faollik terminali" style="background: #0C0C10; border: 1px solid #26262B; border-radius: 24px; overflow: hidden; color: #E4E4E7; font-size: 14px; line-height: 1.7">
+<div style="display: flex; align-items: center; gap: 8px; padding: 14px 20px; border-bottom: 1px solid #26262B">
+<span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 999px; background: #3F3F46"></span>
+<span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 999px; background: #3F3F46"></span>
+<span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 999px; background: #3F3F46"></span>
+<span style="margin-left: 10px; font-size: 12px; color: #A1A1AA">mission_log.sh — asilbek@mars</span>
+<span style="margin-left: auto; font-size: 12px; color: #A1A1AA">Faollik · 42 ruhida</span>
+</div>
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 18px">
+
+<div><span style="color: #A78BFA">asilbek@mars</span><span style="color: #A1A1AA">:~$</span> sol --status</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #A1A1AA"><span>cursus: devops-60</span><span>SOL 3 / 60</span></div>
+<div role="progressbar" aria-label="60 SOL yo'li" aria-valuemin="0" aria-valuemax="60" aria-valuenow="3" style="position: relative; height: 30px; border-radius: 8px; background: #1C1C22; overflow: hidden">
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 5%; background: #7C3AED"></div>
+<div style="position: relative; height: 100%; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #FFFFFF">level 0 — 5%</div>
+</div>
+<div style="display: flex; gap: 28px; font-size: 13px; color: #A1A1AA"><span>jami <strong style="color: #FFFFFF">7.5h</strong></span><span>faol <strong style="color: #FFFFFF">2/4</strong></span><span>seriya <strong style="color: #FFFFFF">2</strong></span><span>o'rtacha <strong style="color: #FFFFFF">3.75h</strong>/faol kun</span></div>
+</div>
+
+<div style="margin-top: 6px"><span style="color: #A78BFA">asilbek@mars</span><span style="color: #A1A1AA">:~$</span> sol --log</div>
+<div role="table" aria-label="Sollar jurnali" style="display: flex; flex-direction: column; gap: 6px">
+<div role="row" style="display: grid; grid-template-columns: 90px 120px 300px 70px 1fr; gap: 16px; font-size: 12px; color: #A1A1AA; text-transform: uppercase; letter-spacing: 0.06em"><span role="columnheader">sol</span><span role="columnheader">sana</span><span role="columnheader">o'qish (16 = 8 soat)</span><span role="columnheader">soat</span><span role="columnheader">izoh</span></div>
+<sc-for list="{{log}}" as="l" hint-placeholder-count="4">
+<div role="row" style="display: grid; grid-template-columns: 90px 120px 300px 70px 1fr; gap: 16px; align-items: center; padding: 4px 0">
+<span role="cell" style="color: {{l.solColor}}; font-weight: 700">{{l.sol}}</span>
+<span role="cell" style="color: #A1A1AA">{{l.date}}</span>
+<span role="cell" aria-label="{{l.hrs}} soat" style="display: flex; gap: 3px">
+<sc-for list="{{l.cells}}" as="c" hint-placeholder-count="16"><span aria-hidden="true" style="width: 15px; height: 15px; border-radius: 3px; background: {{c.bg}}"></span></sc-for>
+</span>
+<span role="cell" style="font-weight: 700">{{l.hrs}}h</span>
+<span role="cell" style="color: {{l.noteColor}}">{{l.note}}</span>
+</div>
+</sc-for>
+<div style="display: grid; grid-template-columns: 90px 1fr; gap: 16px; padding: 4px 0; color: #A1A1AA"><span>04–60</span><span>· · · 57 sol kutilmoqda</span></div>
+</div>
+
+<div style="margin-top: 6px"><span style="color: #A78BFA">asilbek@mars</span><span style="color: #A1A1AA">:~$</span> sol --map</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div role="list" aria-label="61 sol xaritasi" style="display: grid; grid-template-columns: repeat(61, minmax(0, 1fr)); gap: 3px">
+<sc-for list="{{map}}" as="m" hint-placeholder-count="61">
+<span class="cell" role="listitem" aria-label="{{m.title}}" style="height: 26px; border-radius: 4px; box-sizing: border-box; background: {{m.bg}}; border: {{m.border}}"><span class="tip">{{m.title}}</span></span>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(61, minmax(0, 1fr)); gap: 3px">
+<sc-for list="{{bands}}" as="b" hint-placeholder-count="9">
+<span class="band" title="{{b.title}}" style="grid-column: span {{b.span}}; border-top: 2px solid {{b.line}}; padding-top: 4px; font-size: 11px; color: {{b.fg}}">{{b.label}}</span>
+</sc-for>
+</div>
+</div>
+
+<div style="margin-top: 4px"><span style="color: #A78BFA">asilbek@mars</span><span style="color: #A1A1AA">:~$</span> <span class="cursor" aria-hidden="true" style="display: inline-block; width: 9px; height: 17px; vertical-align: -3px; background: #A78BFA"></span></div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const today = 3;
+    const hours = { 0: 0, 1: 5.5, 2: 2, 3: 0 };
+    const date = (n) => new Date(Date.UTC(2026, 11, 5 + n)).toISOString().slice(0, 10);
+    const notes = { 0: 'start', 1: '', 2: 'hisobot bor', 3: '◂ bugun' };
+    const log = [0, 1, 2, 3].map((n) => {
+      const h = hours[n];
+      const filled = Math.round(h * 2);
+      const cells = [];
+      for (let i = 0; i < 16; i++) cells.push({ bg: i < filled ? '#7C3AED' : '#26262B' });
+      return {
+        sol: 'SOL ' + String(n).padStart(2, '0'), date: date(n), cells, hrs: h.toFixed(1), note: notes[n],
+        solColor: n === today ? '#FFFFFF' : '#E4E4E7', noteColor: n === today ? '#A78BFA' : '#A1A1AA'
+      };
+    });
+    const shade = (h) => h <= 0 ? '#3F3F46' : h < 2 ? '#5B4A8B' : h < 4 ? '#8B5CF6' : h < 6 ? '#A78BFA' : '#DDD6FE';
+    const map = [];
+    for (let n = 0; n <= 60; n++) {
+      const past = n <= today;
+      const h = hours[n] ?? 0;
+      map.push({
+        bg: past ? shade(h) : '#16161B',
+        border: n === today ? '2px solid #FFFFFF' : (past ? '0' : '1px solid #26262B'),
+        title: past ? ('SOL ' + n + ' · ' + h + ' soat') : ('SOL ' + n + ' · kutilmoqda')
+      });
+    }
+    const st = [[1, 12, 'Poydevor'], [13, 24, 'VM ijaraga olish'], [25, 33, 'Konteynerlar'], [34, 42, 'Kubernetes'], [43, 48, 'CI/CD'], [49, 53, 'AWS va GCP'], [54, 56, 'Kuzatuv'], [57, 60, 'Xavfsizlik']];
+    const bands = [{ span: 1, label: '', title: 'SOL 0', line: '#3F3F46', fg: '#A1A1AA' }];
+    st.forEach((s, i) => {
+      const cur = today >= s[0] && today <= s[1];
+      bands.push({ span: s[1] - s[0] + 1, label: (i + 1) + ' ' + s[2], title: (i + 1) + '. ' + s[2] + ' · SOL ' + s[0] + '–' + s[1], line: cur ? '#A78BFA' : '#3F3F46', fg: cur ? '#DDD6FE' : '#A1A1AA' });
+    });
+    return { log, map, bands };
+  }
+}
+</script>
+</body>
+</html>
