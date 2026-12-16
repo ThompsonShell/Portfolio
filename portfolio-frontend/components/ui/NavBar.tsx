@@ -22,6 +22,7 @@ export default function NavBar() {
     { href: "/lectures", label: t.nav.lectures },
     { href: "/works", label: t.nav.works },
     { href: "/mentors", label: t.nav.mentors },
+    { href: "/devops", label: t.nav.devops },
   ];
 
   const isActive = (href: string) =>
