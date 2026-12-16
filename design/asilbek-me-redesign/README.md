@@ -1,20 +1,20 @@
-# asilbek.me — yangi dizayn va DevOps bo'limi (dizayn fayllari)
+# asilbek.me — redesign and DevOps section (design files)
 
-Claude Design kanvasidan olingan prototiplar. Bular Next.js kodi emas, dizayn maketlari.
+Prototypes exported from a Claude Design canvas. These are design mockups, not Next.js code.
 
-Jonli kanvas: https://claude.ai/code/artifact/778dc449-f973-42e7-b42d-c2bf0aab550d
+Live canvas: https://claude.ai/code/artifact/778dc449-f973-42e7-b42d-c2bf0aab550d
 
-| Fayl | Nima |
+| File | What it is |
 |---|---|
-| `Main.dc.html` | Bosh sahifa — yangi variant |
-| `Shriftlar.dc.html` | 20 xil shrift taqqoslash |
-| `DevOps.dc.html` | `/devops` — 60 SOL bosh sahifa |
-| `Sol2.dc.html` | `/devops/sol/2` — kunlik hisobot |
-| `Poydevor.dc.html` | `/devops/poydevor` — 1-bosqich |
-| `Holat.dc.html` | `/devops/holat` — tana holati |
-| `Mobil-*.dc.html` | Yuqoridagilarning 390 px mobil ko'rinishi |
-| `Variant-A…D` | Faollik xaritasi variantlari (Grid, Terminal, Jurnal, Orbita) |
-| `Variant-S1`, `Variant-S2` | Bosqichlar variantlari (Metro, Burn-up analitika) |
-| `canvas.json` | Kanvas indeksi (sahifalar, joylashuv) |
+| `Main.dc.html` | Home page — new variant |
+| `Shriftlar.dc.html` | 20-font comparison |
+| `DevOps.dc.html` | `/devops` — 60 SOL overview page |
+| `Sol2.dc.html` | `/devops/sol/2` — daily report |
+| `Poydevor.dc.html` | `/devops/poydevor` — stage 1 |
+| `Holat.dc.html` | `/devops/holat` — body state log |
+| `Mobil-*.dc.html` | 390 px mobile views of the pages above |
+| `Variant-A…D` | Activity map variants (Grid, Terminal, Journal, Orbit) |
+| `Variant-S1`, `Variant-S2` | Stage roadmap variants (Metro line, Burn-up analytics) |
+| `canvas.json` | Canvas index (pages, board positions) |
 
-`.dc.html` fayllar kanvas runtime'i (`support.js`) bilan ochiladi, shuning uchun brauzerda to'g'ridan-to'g'ri ochilganda to'liq ko'rinmaydi.
+The `.dc.html` files rely on the canvas runtime (`support.js`), so opening them directly in a browser will not render them fully.
