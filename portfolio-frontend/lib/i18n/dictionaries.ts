@@ -63,6 +63,9 @@ export const dictionaries = {
       devopsReports: "hisobot",
       devopsStages: "bosqich",
       devopsCta: "DevOps sahifasiga o'tish",
+      mascotLabel: "Asilbekning piksel personaji — bosing",
+      mascotHi: "Salom! 👋",
+      mascotHide: "Personajni yashirish",
     },
     works: {
       title: "Ishlar.",
@@ -246,6 +249,9 @@ export const dictionaries = {
       devopsReports: "reports",
       devopsStages: "stages",
       devopsCta: "Go to DevOps",
+      mascotLabel: "Asilbek's pixel character — click it",
+      mascotHi: "Hi! 👋",
+      mascotHide: "Hide the character",
     },
     works: {
       title: "Works.",
