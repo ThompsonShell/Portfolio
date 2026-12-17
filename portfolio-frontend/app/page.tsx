@@ -8,6 +8,7 @@ import SectionCards from "@/components/sections/SectionCards";
 import RecentWriting from "@/components/sections/RecentWriting";
 import MentorsStrip from "@/components/sections/MentorsStrip";
 import CoffeeBanner from "@/components/sections/CoffeeBanner";
+import Mascot from "@/components/sections/Mascot";
 import Container from "@/components/ui/Container";
 import { getSiteStats } from "@/lib/api";
 import { SOL_TOTAL, currentSol } from "@/lib/sol";
@@ -104,6 +105,8 @@ export default function HomePage() {
         <MentorsStrip />
         <CoffeeBanner />
       </Container>
+
+      <Mascot />
     </>
   );
 }
