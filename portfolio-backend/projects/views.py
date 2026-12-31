@@ -5,10 +5,13 @@ from .serializers import ProjectSerializer
 
 
 class ProjectViewSet(viewsets.ReadOnlyModelViewSet):
+    """/api/projects/ — deprecated, use /api/works/ instead."""
+
     serializer_class = ProjectSerializer
     permission_classes = [AllowAny]
 
     def get_queryset(self):
+        """Apply the `?tag=` and `?featured` filters."""
         qs = Project.objects.all()
         tag = self.request.query_params.get("tag")
         featured = self.request.query_params.get("featured")

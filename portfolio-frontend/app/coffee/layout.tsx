@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   description: "Bir piyola qahva ustida suhbat — online yoki Toshkentda.",
 };
 
+/** Supplies the page metadata, which the client-side page cannot export. */
 export default function CoffeeLayout({ children }: { children: React.ReactNode }) {
   return children;
 }

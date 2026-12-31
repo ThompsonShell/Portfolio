@@ -4,6 +4,7 @@ import Link from "next/link";
 
 export const panel = "bg-surface border border-line rounded-[28px] p-6 md:p-8";
 
+/** Link back to the parent page. */
 export function BackLink({ href = "/devops", label = "60 SOL: DevOps yo'li" }: { href?: string; label?: string }) {
   return (
     <Link
@@ -18,6 +19,7 @@ export function BackLink({ href = "/devops", label = "60 SOL: DevOps yo'li" }: {
   );
 }
 
+/** Small label above a heading. */
 export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <span className="font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-[#6D28D9]">
@@ -26,6 +28,7 @@ export function Eyebrow({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** Rounded tag. */
 export function Pill({ children, tone = "soft" }: { children: React.ReactNode; tone?: "soft" | "plain" | "dark" }) {
   const tones = {
     soft: "bg-accent-soft text-[#6D28D9]",
@@ -39,6 +42,7 @@ export function Pill({ children, tone = "soft" }: { children: React.ReactNode; t
   );
 }
 
+/** Accessible progress bar; the fill is clamped to 0–100%. */
 export function Bar({ value, max, label }: { value: number; max: number; label: string }) {
   const pct = Math.max(0, Math.min(100, (value / max) * 100));
   return (
@@ -55,6 +59,7 @@ export function Bar({ value, max, label }: { value: number; max: number; label: 
   );
 }
 
+/** Tile with a label, a large number and optional extra content. */
 export function StatTile({
   label,
   value,

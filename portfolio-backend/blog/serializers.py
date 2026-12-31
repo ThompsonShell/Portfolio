@@ -18,9 +18,12 @@ class PostListSerializer(serializers.ModelSerializer):
         ]
 
     def get_cover_image_url(self, obj: Post) -> str:
+        """Absolute cover URL, or "" when there is no cover."""
         return absolute_url(self, obj.cover_image)
 
 
 class PostDetailSerializer(PostListSerializer):
+    """A full post: the card fields plus the Markdown body."""
+
     class Meta(PostListSerializer.Meta):
         fields = PostListSerializer.Meta.fields + ["content"]

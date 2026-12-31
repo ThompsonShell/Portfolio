@@ -5,6 +5,7 @@ import { getAbout } from "@/lib/api";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { About } from "@/lib/types";
 
+/** Copyright line and the social links set in the admin. */
 export default function Footer() {
   const { t, locale } = useLanguage();
   const [about, setAbout] = useState<About | null>(null);

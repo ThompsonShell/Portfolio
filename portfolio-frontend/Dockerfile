@@ -3,7 +3,10 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
-RUN npm run build
+# Inlined into the browser bundle. An empty value must be unset, otherwise it
+# would override the one from .env.local.
+ARG NEXT_PUBLIC_API_URL
+RUN if [ -z "$NEXT_PUBLIC_API_URL" ]; then unset NEXT_PUBLIC_API_URL; fi; npm run build
 
 FROM node:18-alpine AS runner
 WORKDIR /app

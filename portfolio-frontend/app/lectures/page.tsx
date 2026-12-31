@@ -30,6 +30,7 @@ const GRADIENTS = [
   "linear-gradient(140deg,#1D4ED8,#60A5FA)",
 ];
 
+/** /lectures — courses by category and the latest lessons. */
 export default function LecturesPage() {
   const { t, locale } = useLanguage();
   const { ready, percentFor } = useProgress();
@@ -50,7 +51,12 @@ export default function LecturesPage() {
       .then(([courseData, lectureData]) => {
         if (!active) return;
         setCourses(courseData);
-        setRecent(lectureData.slice(0, 4));
+        // The API orders lessons by their place in a course, not by date.
+        setRecent(
+          [...lectureData]
+            .sort((a, b) => b.created_at.localeCompare(a.created_at))
+            .slice(0, 4)
+        );
       })
       .finally(() => active && setLoading(false));
     return () => {

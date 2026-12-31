@@ -7,14 +7,17 @@ import { SOL_LOG, dateOf, fmt, loggedSols } from "@/lib/sol";
 
 export const dynamicParams = false;
 
+/** Prerenders a page for every logged sol; any other number is a 404. */
 export function generateStaticParams() {
   return loggedSols().map((n) => ({ n: String(n) }));
 }
 
+/** Puts the sol number in the page title. */
 export function generateMetadata({ params }: { params: { n: string } }): Metadata {
   return { title: `SOL ${params.n} hisoboti` };
 }
 
+/** Tile with one large number. */
 function Metric({ label, value, unit, children }: { label: string; value: React.ReactNode; unit?: string; children?: React.ReactNode }) {
   return (
     <div className="bg-surface border border-line rounded-3xl p-5 flex flex-col gap-1.5">
@@ -28,6 +31,7 @@ function Metric({ label, value, unit, children }: { label: string; value: React.
   );
 }
 
+/** Link to the previous or next logged sol. */
 function NavCard({ sol, dir }: { sol: number; dir: "prev" | "next" }) {
   const arrow =
     dir === "prev" ? <path d="m15 18-6-6 6-6" /> : <path d="m9 18 6-6-6-6" />;
@@ -46,6 +50,7 @@ function NavCard({ sol, dir }: { sol: number; dir: "prev" | "next" }) {
   );
 }
 
+/** /devops/sol/<n> — the report of a single day. */
 export default function SolReportPage({ params }: { params: { n: string } }) {
   const n = Number(params.n);
   const d = SOL_LOG[n];

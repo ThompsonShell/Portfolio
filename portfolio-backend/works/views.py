@@ -6,10 +6,13 @@ from .serializers import WorkDetailSerializer, WorkListSerializer
 
 
 class WorkViewSet(viewsets.ReadOnlyModelViewSet):
+    """/api/works/ — read-only list and detail by slug."""
+
     permission_classes = [AllowAny]
     lookup_field = "slug"
 
     def get_queryset(self):
+        """Apply the `?type=`, `?tag=` and `?featured` filters."""
         # Cards render `stats` only; `features` and `challenges` belong to the
         # detail page, so prefetching them for a list was two extra queries
         # fetching rows nothing serialized.
@@ -31,4 +34,5 @@ class WorkViewSet(viewsets.ReadOnlyModelViewSet):
         return qs
 
     def get_serializer_class(self):
+        """Send the heavy fields only on the detail endpoint."""
         return WorkDetailSerializer if self.action == "retrieve" else WorkListSerializer

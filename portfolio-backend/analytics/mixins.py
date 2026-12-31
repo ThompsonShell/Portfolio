@@ -18,6 +18,7 @@ class ViewCountMixin:
 
     @action(detail=True, methods=["post"], permission_classes=[AllowAny], url_path="view")
     def register_view(self, request, *args, **kwargs):
+        """Count one view, unless this visitor was already counted for the object."""
         obj = self.get_object()
         visitor = ViewRecord.visitor_hash_for(request)
 

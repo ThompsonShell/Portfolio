@@ -3,6 +3,8 @@ from django.core.validators import MinLengthValidator, MaxLengthValidator
 
 
 class CoffeeRequest(models.Model):
+    """A meeting request submitted through the /coffee form."""
+
     name = models.CharField(max_length=100)
     email = models.EmailField()
     preferred_datetime = models.DateTimeField()
@@ -17,4 +19,5 @@ class CoffeeRequest(models.Model):
         ordering = ["-created_at"]
 
     def __str__(self) -> str:
+        """Requester and preferred date, as shown in the admin."""
         return f"Coffee with {self.name} on {self.preferred_datetime:%Y-%m-%d}"

@@ -12,10 +12,12 @@ class QueryParamLocaleMiddleware:
     """
 
     def __init__(self, get_response):
+        """Remember the language codes that `?lang=` may select."""
         self.get_response = get_response
         self.supported = {code for code, _ in settings.LANGUAGES}
 
     def __call__(self, request):
+        """Activate the requested language and report it in Content-Language."""
         lang = request.GET.get("lang")
         if lang in self.supported:
             translation.activate(lang)

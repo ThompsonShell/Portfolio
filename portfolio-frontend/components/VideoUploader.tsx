@@ -20,12 +20,14 @@ const CATEGORIES = [
 
 // ── Login gate: exchange admin credentials for a JWT ─────────────────────────
 
+/** Exchanges admin credentials for a JWT and keeps it in localStorage. */
 function LoginForm({ onToken }: { onToken: (access: string) => void }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  /** Requests a token pair and passes the access token up. */
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
@@ -80,6 +82,7 @@ function LoginForm({ onToken }: { onToken: (access: string) => void }) {
 
 // ── Uploader ─────────────────────────────────────────────────────────────────
 
+/** Resumable video upload form for a signed-in admin. */
 function Uploader({ token, onLogout }: { token: string; onLogout: () => void }) {
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("general");
@@ -196,6 +199,7 @@ function Uploader({ token, onLogout }: { token: string; onLogout: () => void }) 
 
 // ── Public component ─────────────────────────────────────────────────────────
 
+/** Shows the login form until a token is available, then the uploader. */
 export default function VideoUploader() {
   const [token, setToken] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);

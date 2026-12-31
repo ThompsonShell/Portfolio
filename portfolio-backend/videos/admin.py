@@ -18,10 +18,12 @@ class VideoUploadAdmin(admin.ModelAdmin):
 
     @admin.display(description="Progress")
     def progress_percent(self, obj: VideoUpload) -> str:
+        """Upload progress formatted for the list column."""
         return f"{obj.progress_percent}%"
 
     @admin.action(description="Create a Lecture from the uploaded file")
     def create_lecture_from_upload(self, request, queryset):
+        """Turn each finished upload into a Lecture, skipping ones already converted."""
         created = 0
         for upload in queryset:
             if upload.status not in (VideoUpload.Status.PENDING_PROCESSING, VideoUpload.Status.COMPLETED):

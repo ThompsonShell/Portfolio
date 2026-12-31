@@ -12,6 +12,7 @@ const TYPE_TONE: Record<string, string> = {
   other: "bg-stone-200 text-stone-600",
 };
 
+/** Preview card linking to a project's case study. */
 export default function WorkCard({ work }: { work: Work }) {
   const accent = work.accent_color || "#7C3AED";
 

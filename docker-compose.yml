@@ -5,8 +5,7 @@ services:
     command: >
       sh -c "python manage.py migrate --noinput &&
              python manage.py collectstatic --noinput --clear &&
-             python manage.py seed_data 2>/dev/null; true &&
-             gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3"
+             exec gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3"
     volumes:
       - ./portfolio-backend/staticfiles:/app/staticfiles
       - ./portfolio-backend/media:/app/media
@@ -15,10 +14,14 @@ services:
     restart: unless-stopped
 
   frontend:
-    build: ./portfolio-frontend
+    build:
+      context: ./portfolio-frontend
+      args:
+        # Next.js inlines NEXT_PUBLIC_* at build time, so setting it at runtime
+        # does nothing. When empty, the build uses portfolio-frontend/.env.local.
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-}
     environment:
       NODE_ENV: production
-      NEXT_PUBLIC_API_URL: http://localhost/api
     depends_on:
       - backend
     ports:

@@ -9,6 +9,7 @@ import type { PostSummary } from "@/lib/types";
 
 const DOT_TONES = ["bg-signal-amber", "bg-signal-blue", "bg-accent"];
 
+/** The three newest blog posts. */
 export default function RecentWriting() {
   const { t, locale } = useLanguage();
   const [posts, setPosts] = useState<PostSummary[]>([]);

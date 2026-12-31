@@ -18,6 +18,7 @@ const FEATURE_TONES = [
   "bg-cyan-50 text-cyan-600",
 ];
 
+/** /works/<slug> — case study of one project. */
 export default function WorkDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const { t, locale } = useLanguage();

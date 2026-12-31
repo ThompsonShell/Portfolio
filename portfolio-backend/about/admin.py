@@ -9,6 +9,7 @@ class BioAdmin(TranslationAdmin):
     list_display = ("__str__",)
 
     def has_add_permission(self, request):
+        """Allow adding a Bio only while none exists."""
         # Prevent adding more than one Bio
         return not Bio.objects.exists()
 

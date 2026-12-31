@@ -1,108 +1,113 @@
-# Chunked (bo'lib-bo'lib) video yuklash — 1-bosqich
+# Chunked video upload — stage 1
 
-4–5 GB video darsliklarni **tus 1.0.0** protokoli orqali 10 MB'lik bo'laklarda,
-uzilib qolsa **davom ettirib** yuklash tizimi. Bu bosqichda faqat faylni to'liq va
-xavfsiz saqlaymiz (FFmpeg → HLS keyingi bosqichda).
+Uploads 4–5 GB lecture videos in 10 MB chunks over the **tus 1.0.0** protocol and
+**resumes** after a dropped connection. This stage only stores the complete file safely;
+converting it with FFmpeg to HLS is stage 2.
 
-Frontend Uppy (`@uppy/tus`) → backend tus server → `MEDIA_ROOT/videos/original/`.
-Yakunda `VideoUpload.status = pending_processing` bo'ladi.
+The Uppy frontend (`@uppy/tus`) sends the file to a tus server, which writes it to
+`MEDIA_ROOT/videos/original/`. When it is complete, `VideoUpload.status` becomes
+`pending_processing`.
 
 ---
 
-## Ikki variant
+## Two options
 
-| | **B — Django tus server (default, shu repoda)** | **A — tusd (tavsiya, katta yuk uchun)** |
+| | **B — Django tus server (default, in this repo)** | **A — tusd (recommended for heavy load)** |
 |---|---|---|
-| Yuklashni kim qabul qiladi | Django (gunicorn) | Go'dagi `tusd` (alohida process/container) |
-| Qo'shimcha servis | yo'q | tusd container kerak |
-| Django roli | har chunkni oladi | faqat **webhook** oladi |
-| Qachon | kam-o'rta yuk, oddiy deploy | ko'p parallel/juda katta yuk |
+| Who receives the upload | Django (gunicorn) | `tusd`, a separate Go process or container |
+| Extra service | none | a tusd container |
+| Django's role | receives every chunk | only receives a **webhook** |
+| When to use | light to medium load, simple deploy | many parallel or very large uploads |
 
-**Ikkalasi ham aynan bir xil Uppy frontend bilan ishlaydi** — farqi faqat Uppy
-`endpoint` qayerga ishora qilishida. Variant B allaqachon yozilgan va ishlaydi;
-xohlasangiz keyin A'ga o'tasiz.
+**Both work with the same Uppy frontend**; only its `endpoint` differs. Option B is already
+implemented, and you can switch to A later.
 
 ---
 
-## 1. Backend o'rnatish
+## 1. Backend setup
 
 ```bash
 cd portfolio-backend
 source venv/bin/activate
-pip install -r requirements.txt          # djangorestframework-simplejwt qo'shildi
-python manage.py migrate                 # videos app jadvali (0001_initial)
-python manage.py createsuperuser         # admin — faqat shu foydalanuvchi yuklay oladi
+pip install -r requirements.txt
+python manage.py migrate                 # creates the videos table
+python manage.py createsuperuser         # only admins can upload
 ```
 
-`.env` ga (ixtiyoriy) qo'shing:
+Optional `.env` settings:
 
 ```dotenv
-# Access token yuklash davomida amal qilib turishi uchun (default 12 soat)
+# The access token must stay valid for the whole upload (default: 12 hours)
 JWT_ACCESS_HOURS=12
-# Faqat Option A (tusd) uchun kerak:
-TUSD_WEBHOOK_SECRET=uzun-tasodifiy-satr
-# Next.js qaysi domendan so'rov yuborsa — shu ro'yxatda bo'lsin
+# Only needed for option A (tusd)
+TUSD_WEBHOOK_SECRET=a-long-random-string
+# Must include the domain the frontend is served from
 CORS_ALLOWED_ORIGINS=http://localhost:3000,https://asilbek.me
 ```
 
-## 2. Frontend o'rnatish
+## 2. Frontend setup
 
 ```bash
 cd portfolio-frontend
-npm install @uppy/core @uppy/dashboard @uppy/tus @uppy/react
-# yoki shunchaki: npm install   (package.json ga allaqachon qo'shildi)
+npm ci
 ```
 
 `.env.local`:
 
 ```dotenv
-NEXT_PUBLIC_API_URL=http://localhost:8000/api   # prod: https://asilbek.me/api
+# In production: https://asilbek.me/api
+NEXT_PUBLIC_API_URL=http://localhost:8000/api
 ```
 
-Yuklash sahifasi: **`/admin/upload`** (fayl: `app/admin/upload/page.tsx`).
-Birinchi marta admin login/parol so'raydi → JWT olib `localStorage` ga saqlaydi →
-Uppy Dashboard chiqadi (built-in progress bar + resumable UI).
+The upload page is **`/admin/upload`** (`app/admin/upload/page.tsx`). It asks for the admin
+username and password, stores the resulting JWT in `localStorage`, and then shows the Uppy
+Dashboard with its progress bar.
 
 ## 3. nginx
 
-`nginx-portfolio.conf` faylini serverga ko'chiring (yo'llarni to'g'rilang):
+Copy `nginx-portfolio.conf` to the server and correct the paths in it:
 
 ```bash
 sudo cp nginx-portfolio.conf /etc/nginx/conf.d/portfolio.conf
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-Muhim nuqtalar: `proxy_request_buffering off` (chunk'ni to'g'ridan-to'g'ri Django'ga
-oqizadi), uzun timeout'lar, va `client_max_body_size 100m` — **6 GB emas**, chunki
-chunked'da nginx bir vaqtda faqat bitta 10 MB chunk ko'radi.
+What matters in that file:
+
+- `proxy_request_buffering off` streams each chunk straight to Django.
+- The timeouts are long enough for a chunk on a slow connection.
+- `client_max_body_size` is `100m`, **not 6 GB**, because nginx only ever sees one 10 MB chunk.
+- `/admin/upload` has its own rule. The rest of `/admin` belongs to Django admin, which would
+  otherwise answer that URL.
 
 ---
 
-## Endpointlar (Variant B)
+## Endpoints (option B)
 
-| Metod | URL | Vazifasi |
+| Method | URL | Purpose |
 |---|---|---|
-| `POST` | `/api/upload/tus/` | Yangi yuklash yaratish ("init") → `Location` + `upload_id` |
-| `PATCH` | `/api/upload/tus/<id>/` | Bitta chunkni `Upload-Offset` da faylga yozish |
-| `HEAD` | `/api/upload/tus/<id>/` | Server qayergacha oldi (`Upload-Offset`) — davom ettirish uchun |
-| `GET` | `/api/upload/videos/` | Adminning yuklashlari + status/progress |
-| `POST` | `/api/auth/token/` | Login → JWT (`access`, `refresh`) |
+| `POST` | `/api/upload/tus/` | Create an upload; its URL is returned in `Location` |
+| `PATCH` | `/api/upload/tus/<id>/` | Append one chunk at `Upload-Offset` |
+| `HEAD` | `/api/upload/tus/<id>/` | Report how much has arrived (`Upload-Offset`), used to resume |
+| `GET` | `/api/upload/videos/` | The admin's own uploads with status and progress |
+| `GET` | `/api/upload/videos/<id>/` | Status of one upload |
+| `POST` | `/api/auth/token/` | Log in and get a JWT (`access`, `refresh`) |
 
-> Eslatma: talabda `Content-Range` bilan chizilgan sxema `@uppy/tus` bilan
-> ishlamaydi — Uppy **tus** protokolini gapiradi (`Upload-Offset`/`Upload-Length`
-> header'lari). Shuning uchun aynan tus 1.0.0 yozildi; natijada bitta frontend
-> ham Django, ham tusd bilan ishlaydi.
+> The original spec used `Content-Range`. `@uppy/tus` does not support that; it speaks the tus
+> protocol (`Upload-Offset` / `Upload-Length` headers). Implementing tus 1.0.0 is what lets the
+> same frontend work with both Django and tusd.
 
-### Resumable qanday ishlaydi
-Internet uzilsa, `@uppy/tus` qayta ulanganda saqlangan upload URL'iga **HEAD**
-yuboradi, server qaytargan `Upload-Offset` dan davom etadi. Frontendda
-qo'shimcha kod shart emas — `retryDelays` + default fingerprint yetarli.
+### How resuming works
+
+After a dropped connection, `@uppy/tus` sends **HEAD** to the saved upload URL and continues from
+the `Upload-Offset` it gets back. The frontend needs no extra code beyond `retryDelays` and the
+default fingerprint.
 
 ---
 
-## Variant A — tusd bilan ishga tushirish
+## Option A — running tusd
 
-### 1) tusd container (`docker-compose.yml` ga qo'shing)
+### 1) The tusd container (add to `docker-compose.yml`)
 
 ```yaml
   tusd:
@@ -111,11 +116,11 @@ qo'shimcha kod shart emas — `retryDelays` + default fingerprint yetarli.
       - -host=0.0.0.0
       - -port=1080
       - -base-path=/files/
-      - -upload-dir=/data/videos/original          # MEDIA_ROOT/videos/original bilan bir xil volume
+      - -upload-dir=/data/videos/original          # same volume as MEDIA_ROOT/videos/original
       - -max-size=6442450944                        # 6 GB
       - -behind-proxy
       - -hooks-http=http://backend:8000/api/upload/tusd-hook/
-      - -hooks-http-forward-headers=Authorization   # browser JWT'sini Django'ga uzatadi
+      - -hooks-http-forward-headers=Authorization   # passes the browser's JWT to Django
       - -hooks-enabled-events=pre-create,post-finish
     volumes:
       - ./portfolio-backend/media:/data
@@ -124,59 +129,66 @@ qo'shimcha kod shart emas — `retryDelays` + default fingerprint yetarli.
     restart: unless-stopped
 ```
 
-### 2) Django tomon
-Hech narsa yozish shart emas — webhook allaqachon bor:
-`POST /api/upload/tusd-hook/` (`videos/views.py` → `TusdWebhookView`).
+The backend in this repo's `docker-compose.yml` uses `network_mode: host`, so the name `backend`
+does not resolve from another container. Either run tusd with `network_mode: host` too and point
+the hook at `http://127.0.0.1:8000`, or move the backend to a normal Compose network.
 
-- **pre-create**: JWT (forward qilingan `Authorization`), fayl kengaytmasi va hajmni
-  tekshiradi; noto'g'ri bo'lsa `4xx` qaytarib tusd'ni **to'xtatadi** (bironta bayt ham
-  saqlanmaydi).
-- **post-finish**: fayl to'liq diskda; `VideoUpload(status=pending_processing)` yaratadi.
+### 2) Django
 
-Xavfsizlik: webhook'ni faqat ichki tarmoqqa oching + `.env` da `TUSD_WEBHOOK_SECRET`
-o'rnating (tusd http-hook'iga secret header qo'shsangiz) + JWT baribir tekshiriladi.
+The webhook already exists: `POST /api/upload/tusd-hook/` (`TusdWebhookView` in
+`videos/views.py`).
 
-### 3) Frontend'ni tusd'ga qaratish
-`components/VideoUploader.tsx` da faqat endpoint'ni almashtiring:
+- **pre-create** checks the forwarded JWT, the file extension and the size. A `4xx` answer makes
+  tusd **reject** the upload before any byte is stored.
+- **post-finish** runs once the file is on disk and creates the `VideoUpload` row with status
+  `pending_processing`.
+
+Keep the webhook reachable from the internal network only. If you configure tusd to send the
+`X-Tusd-Hook-Secret` header, set the same value in `TUSD_WEBHOOK_SECRET`. The JWT is checked
+either way.
+
+### 3) Point the frontend at tusd
+
+Change only the endpoint in `components/VideoUploader.tsx`:
 
 ```ts
-endpoint: "https://asilbek.me/files/"   // tusd (/api/upload/tus/ o'rniga)
+endpoint: "https://asilbek.me/files/"   // tusd, instead of /api/upload/tus/
 ```
 
-Qolgan hamma narsa (chunk size, resumable, JWT header) o'zgarmaydi.
+Chunk size, resuming and the JWT header stay the same.
 
 ---
 
-## Xavfsizlik (ikki variantda ham)
+## Security (both options)
 
-- **Auth**: faqat `is_staff` admin. JWT `Authorization: Bearer <token>` har so'rovda.
-- **Kengaytma**: faqat `.mp4`, `.mov`, `.mkv` (`VIDEO_UPLOAD_ALLOWED_EXTENSIONS`).
-- **Hajm**: 6 GB cheklov (`VIDEO_UPLOAD_MAX_SIZE`) — server tomonda `Upload-Length` bo'yicha.
-- **Egalik**: har `upload_id` faqat uni boshlagan admin'ga tegishli; boshqasi `403`.
+- **Auth:** `is_staff` admins only, with `Authorization: Bearer <token>` on every request.
+- **Extension:** only `.mp4`, `.mov` and `.mkv` (`VIDEO_UPLOAD_ALLOWED_EXTENSIONS`).
+- **Size:** 6 GB limit (`VIDEO_UPLOAD_MAX_SIZE`), enforced on the server from `Upload-Length`.
+- **Ownership (option B):** an upload belongs to the admin who started it; anyone else gets `403`.
 
 ---
 
-## Tez tekshirish (curl)
+## Quick check with curl
 
 ```bash
-# 1) token
+# 1) Get a token
 TOKEN=$(curl -s -X POST http://localhost:8000/api/auth/token/ \
   -H 'Content-Type: application/json' \
-  -d '{"username":"admin","password":"<parol>"}' | python3 -c 'import sys,json;print(json.load(sys.stdin)["access"])')
+  -d '{"username":"admin","password":"<password>"}' | python3 -c 'import sys,json;print(json.load(sys.stdin)["access"])')
 
-# 2) create (Upload-Metadata base64: filename=test.mp4)
+# 2) Create an upload (Upload-Metadata is base64: filename=test.mp4)
 curl -si -X POST http://localhost:8000/api/upload/tus/ \
   -H "Authorization: Bearer $TOKEN" \
   -H "Upload-Length: 11" \
   -H "Upload-Metadata: filename $(printf test.mp4 | base64)" | grep -i location
 
-# 3) PATCH chunk / HEAD offset — Uppy buni avtomatik qiladi
+# 3) Uppy sends the PATCH and HEAD requests automatically
 ```
 
-Yoki brauzerda `/admin/upload` ga kirib haqiqiy fayl bilan sinang.
+Or open `/admin/upload` in the browser and try a real file.
 
-## Yuklangandan keyin
-Fayl `media/videos/original/<upload_id>.<ext>` da; `VideoUpload.status =
-pending_processing`. Django admin'da **Videos → Video uploads** da ko'rinadi. Darhol
-saytda ko'rsatish uchun admin action bor: *"Create a Lecture from the uploaded file"*
-— tanlangan yuklashdan `Lecture` yasaydi. (HLS'ga o'girish — 2-bosqich.)
+## After the upload
+
+The file is at `media/videos/original/<upload_id>.<ext>` and appears in Django admin under
+**Videos → Video uploads**. To publish it right away, select it and run the action *"Create a
+Lecture from the uploaded file"*. Converting to HLS is stage 2.

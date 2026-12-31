@@ -1,4 +1,10 @@
+"""Seed sample lectures into an empty development database.
+
+Usage: python seed_lectures.py [--force]
+"""
 import os
+import sys
+
 import django
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
@@ -6,7 +12,10 @@ django.setup()
 
 from lectures.models import Lecture
 
-def seed():
+def seed(force=False):
+    """Replace all lectures with the samples; refuse if any exist unless forced."""
+    if Lecture.objects.exists() and not force:
+        sys.exit("Lectures already exist and would be deleted. Re-run with --force to replace them.")
     Lecture.objects.all().delete()
     
     lectures_data = [
@@ -58,4 +67,4 @@ def seed():
     print(f"Successfully seeded {len(lectures_data)} lectures.")
 
 if __name__ == "__main__":
-    seed()
+    seed(force="--force" in sys.argv[1:])

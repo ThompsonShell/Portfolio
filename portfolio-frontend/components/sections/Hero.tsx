@@ -65,6 +65,7 @@ function NowCard() {
   );
 }
 
+/** Opening section of the home page. */
 export default function Hero() {
   const { t } = useLanguage();
 

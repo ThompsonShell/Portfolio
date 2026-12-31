@@ -8,6 +8,7 @@ interface CalendarProps {
     selectedDateTime: string;
 }
 
+/** Two-step date and time picker. */
 export default function Calendar({ onSelect, selectedDateTime }: CalendarProps) {
     const [step, setStep] = useState<1 | 2>(1);
     const [selectedDate, setSelectedDate] = useState<Date | null>(
@@ -22,15 +23,19 @@ export default function Calendar({ onSelect, selectedDateTime }: CalendarProps) 
         "July", "August", "September", "October", "November", "December"
     ];
 
+    /** Day 0 of the next month is the last day of this one. */
     const daysInMonth = (year: number, month: number) => new Date(year, month + 1, 0).getDate();
+    /** Weekday of the 1st, 0 = Sunday. */
     const firstDayOfMonth = (year: number, month: number) => new Date(year, month, 1).getDay();
 
+    /** Stores the day and moves on to the time step. */
     const handleDateClick = (day: number) => {
         const date = new Date(viewDate.getFullYear(), viewDate.getMonth(), day);
         setSelectedDate(date);
         setStep(2);
     };
 
+    /** Combines the chosen day and time and reports it as ISO. */
     const handleTimeClick = (time: string) => {
         if (!selectedDate) return;
         const [hours, minutes] = time.split(":").map(Number);

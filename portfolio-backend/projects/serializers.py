@@ -6,6 +6,8 @@ from .models import Project
 
 
 class ProjectSerializer(serializers.ModelSerializer):
+    """Payload of the deprecated /api/projects/ endpoint."""
+
     tech_tags = serializers.SerializerMethodField()
     cover_image_url = serializers.SerializerMethodField()
 
@@ -19,9 +21,11 @@ class ProjectSerializer(serializers.ModelSerializer):
         ]
 
     def get_cover_image_url(self, obj: Project) -> str:
+        """Absolute cover URL, or "" when there is no cover."""
         return absolute_url(self, obj.cover_image)
 
     def get_tech_tags(self, obj: Project) -> list[str]:
+        """Technologies as a list instead of the stored string."""
         if not obj.tech_tags:
             return []
         # Support both old JSON format (if any remain) and new comma-separated format

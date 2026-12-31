@@ -1,0 +1,4 @@
+# .env.local is deliberately NOT ignored: the build reads NEXT_PUBLIC_API_URL from it.
+node_modules/
+.next/
+logs/

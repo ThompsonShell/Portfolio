@@ -4,6 +4,7 @@ interface BadgeProps {
   onClick?: () => void;
 }
 
+/** Small tag, optionally clickable. */
 export default function Badge({ children, active = false, onClick }: BadgeProps) {
   const base = "px-3 py-1 rounded-full text-xs font-medium transition-colors";
   const style = active

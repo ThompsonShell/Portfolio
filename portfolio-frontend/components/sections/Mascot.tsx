@@ -26,8 +26,10 @@ const SEQ: Record<Mode, number[]> = {
 };
 const FRAME_MS: Record<Mode, number> = { idle: 240, walk: 130, jump: 110 };
 
+/** Random number between a and b. */
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
+/** Runs the animation; desktop only, and still for visitors who prefer reduced motion. */
 export default function Mascot() {
   const { t } = useLanguage();
   const [visible, setVisible] = useState(false);
@@ -49,17 +51,23 @@ export default function Mascot() {
 
   // Decide on the client only: stored preference and reduced motion.
   useEffect(() => {
-    if (localStorage.getItem(HIDE_KEY) === "1") return;
+    try {
+      if (localStorage.getItem(HIDE_KEY) === "1") return;
+    } catch {
+      // Storage blocked — show the mascot; an uncaught error would take the page down.
+    }
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReduced(mq.matches);
     s.current.x = Math.max(EDGE, window.innerWidth * 0.15);
     setVisible(true);
   }, []);
 
+  /** Writes the position straight to the DOM to avoid a render per frame. */
   const place = () => {
     if (box.current) box.current.style.transform = `translateX(${s.current.x}px)`;
   };
 
+  /** Starts a jump unless one is already running. */
   const startJump = useCallback(() => {
     const st = s.current;
     if (st.mode === "jump") return;
@@ -70,6 +78,7 @@ export default function Mascot() {
 
   useEffect(() => {
     if (!visible) return;
+    /** Rightmost position that keeps the sprite on screen. */
     const maxX = () => Math.max(EDGE, window.innerWidth - W - EDGE);
 
     if (reduced) {
@@ -83,6 +92,7 @@ export default function Mascot() {
     let last = performance.now();
     s.current.idleUntil = last + rand(800, 2000);
 
+    /** Advances movement and sprite frame by one animation frame. */
     const tick = (now: number) => {
       const st = s.current;
       const dt = Math.min(64, now - last) / 1000;
@@ -138,6 +148,7 @@ export default function Mascot() {
 
     place();
     raf = requestAnimationFrame(tick);
+    /** Keeps the mascot on screen when the window shrinks. */
     const onResize = () => {
       s.current.x = Math.min(maxX(), s.current.x);
       s.current.target = Math.min(maxX(), s.current.target);
@@ -157,13 +168,19 @@ export default function Mascot() {
 
   if (!visible) return null;
 
+  /** Says hi and jumps. */
   const onClick = () => {
     setBubble(true);
     if (!reduced) startJump();
   };
 
+  /** Hides the mascot and remembers the choice. */
   const hide = () => {
-    localStorage.setItem(HIDE_KEY, "1");
+    try {
+      localStorage.setItem(HIDE_KEY, "1");
+    } catch {
+      // Storage blocked — it stays hidden until the next visit.
+    }
     setVisible(false);
   };
 

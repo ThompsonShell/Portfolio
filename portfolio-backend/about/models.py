@@ -18,20 +18,25 @@ class Bio(models.Model):
         verbose_name_plural = "Bio"
 
     def __str__(self) -> str:
+        """Fixed label, since there is only ever one Bio."""
         return "Site Bio"
 
     def save(self, *args, **kwargs):
+        """Always write to the same row so a second Bio can never exist."""
         # Enforce singleton: always use pk=1
         self.pk = 1
         super().save(*args, **kwargs)
 
     @classmethod
     def load(cls) -> "Bio":
+        """Return the Bio, creating an empty one on first use."""
         obj, _ = cls.objects.get_or_create(pk=1)
         return obj
 
 
 class Experience(models.Model):
+    """A job or role on the /about timeline."""
+
     title = models.CharField(max_length=200)
     company = models.CharField(max_length=200)
     start_date = models.DateField()
@@ -43,10 +48,13 @@ class Experience(models.Model):
         ordering = ["order", "-start_date"]
 
     def __str__(self) -> str:
+        """"Title at Company", as shown in the admin."""
         return f"{self.title} at {self.company}"
 
 
 class Skill(models.Model):
+    """A single skill returned with the Bio."""
+
     name = models.CharField(max_length=100)
     order = models.PositiveIntegerField(default=0)
 
@@ -54,4 +62,5 @@ class Skill(models.Model):
         ordering = ["order", "name"]
 
     def __str__(self) -> str:
+        """Skill name, as shown in the admin."""
         return self.name

@@ -2,6 +2,7 @@
 
 export type FilterTab = { value: string; label: string };
 
+/** Row of single-choice filter pills. */
 export default function FilterTabs({
   tabs,
   active,

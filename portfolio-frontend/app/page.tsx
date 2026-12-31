@@ -14,6 +14,7 @@ import { getSiteStats } from "@/lib/api";
 import { SOL_TOTAL, currentSol } from "@/lib/sol";
 import type { SiteStats } from "@/lib/types";
 
+/** / — hero, live totals, section cards and recent content. */
 export default function HomePage() {
   const { t, locale } = useLanguage();
   const [stats, setStats] = useState<SiteStats | null>(null);

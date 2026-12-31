@@ -5,6 +5,7 @@ import { useLanguage } from "./LanguageProvider";
 
 const LABELS: Record<Locale, string> = { uz: "UZ", en: "EN" };
 
+/** UZ / EN switch. */
 export default function LanguageToggle({ className = "" }: { className?: string }) {
   const { locale, setLocale } = useLanguage();
 

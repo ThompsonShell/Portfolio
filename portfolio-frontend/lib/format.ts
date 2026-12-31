@@ -1,7 +1,9 @@
 /** 2400 → "2.4k", 1_200_000 → "1.2M". Matches the counters in the design. */
 export function compactNumber(value: number): string {
-  if (!Number.isFinite(value) || value < 1000) return String(value ?? 0);
-  if (value < 1_000_000) {
+  if (!Number.isFinite(value)) return "0";
+  if (value < 1000) return String(value);
+  // From 999,500 up, rounding to thousands would print "1000k".
+  if (value < 999_500) {
     const k = value / 1000;
     return `${k < 10 ? k.toFixed(1).replace(/\.0$/, "") : Math.round(k)}k`;
   }

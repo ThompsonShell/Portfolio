@@ -38,6 +38,7 @@ const ORDER = [
 
 const code = "font-mono text-[14px] rounded-lg bg-canvas border border-line px-2 py-0.5 text-ink";
 
+/** /devops/poydevor — stage 1 of the course: lessons, mission and labs. */
 export default function PoydevorPage() {
   const avg = LESSONS.reduce((s, l) => s + l.progress, 0) / LESSONS.length;
 

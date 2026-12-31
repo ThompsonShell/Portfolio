@@ -15,6 +15,7 @@ import type { PostDetail, PostSummary } from "@/lib/types";
 
 const ACCENTS = ["#3B82F6", "#A855F7", "#22C55E", "#F59E0B"];
 
+/** /blog/<slug> — one article with share links and related posts. */
 export default function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
   const { t, locale } = useLanguage();
@@ -35,7 +36,8 @@ export default function BlogPostPage() {
       .then((data) => {
         if (!active) return;
         setPost(data);
-        setViews(data.views_count);
+        // The view request may already have answered with a newer total.
+        setViews((current) => Math.max(current, data.views_count));
       })
       .catch(() => active && setError(true))
       .finally(() => active && setLoading(false));
@@ -49,6 +51,7 @@ export default function BlogPostPage() {
   useEffect(() => {
     if (!slug) return;
     let active = true;
+    setViews(0);
     registerPostView(slug)
       .then((res) => active && setViews(res.views_count))
       .catch(() => {
@@ -69,6 +72,7 @@ export default function BlogPostPage() {
     };
   }, [slug, locale]);
 
+  /** Copies the article URL and briefly shows a confirmation. */
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -79,6 +83,7 @@ export default function BlogPostPage() {
     }
   };
 
+  /** Formats an ISO date in the visitor's language. */
   const formatDate = (value: string) =>
     value
       ? new Intl.DateTimeFormat(locale === "uz" ? "uz-UZ" : "en-US", {

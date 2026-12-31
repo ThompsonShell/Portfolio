@@ -4,6 +4,7 @@ import Icon, { type IconName } from "@/components/ui/Icon";
 
 type Stat = { icon: IconName; tone: string; value: string; label: string };
 
+/** Row of headline numbers. */
 export default function HomeStats({ stats }: { stats: Stat[] }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">

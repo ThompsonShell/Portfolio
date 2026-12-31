@@ -10,5 +10,6 @@ class ViewRecordAdmin(admin.ModelAdmin):
     readonly_fields = ("content_type", "object_id", "visitor_hash", "created_at")
 
     def has_add_permission(self, request):
+        """Disable manual creation of view records."""
         # Views are recorded by the API, never by hand.
         return False

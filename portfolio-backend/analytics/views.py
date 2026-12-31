@@ -23,6 +23,7 @@ class SiteStatsView(APIView):
     permission_classes = [AllowAny]
 
     def get(self, request: Request) -> Response:
+        """Return the site-wide totals. Drafts and scheduled posts are not counted."""
         recent_cutoff = timezone.now() - timedelta(days=30)
 
         # One aggregate per table rather than one per number: the five lecture
@@ -34,7 +35,7 @@ class SiteStatsView(APIView):
             views=Sum("views_count"),
             recent=Count("id", filter=Q(created_at__gte=recent_cutoff)),
         )
-        post_stats = Post.objects.filter(published_at__isnull=False).aggregate(
+        post_stats = Post.objects.published().aggregate(
             count=Count("id"),
             views=Sum("views_count"),
         )

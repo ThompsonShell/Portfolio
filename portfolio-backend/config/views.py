@@ -3,6 +3,7 @@ from django.shortcuts import render
 
 
 def custom_404(request, exception=None):
+    """Render the HTML 404 page for paths that match no URL pattern."""
     # This only fires when no URL pattern matched at all (e.g. bare "/api/",
     # a typo'd path) — real DRF 404s for valid routes (unknown object id) are
     # rendered by DRF itself as JSON and never reach this view.
@@ -15,6 +16,7 @@ def custom_404(request, exception=None):
 
 
 def custom_500(request):
+    """Return unhandled errors as JSON without leaking any detail."""
     return JsonResponse(
         {"detail": "Internal server error.", "status": 500},
         status=500,

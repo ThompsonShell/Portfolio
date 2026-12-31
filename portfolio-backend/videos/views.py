@@ -29,6 +29,7 @@ import os
 
 from django.conf import settings
 from django.http import HttpResponse, HttpResponseNotAllowed, JsonResponse
+from django.utils.crypto import constant_time_compare
 from django.utils.decorators import method_decorator
 from django.views import View
 from django.views.decorators.csrf import csrf_exempt
@@ -57,6 +58,7 @@ OCTET_STREAM = "application/offset+octet-stream"
 
 
 def _tus_response(status=204, body=b""):
+    """Empty response carrying the Tus-Resumable header the protocol requires."""
     resp = HttpResponse(body, status=status)
     resp["Tus-Resumable"] = TUS_VERSION
     return resp
@@ -119,6 +121,7 @@ class TusCreateView(View):
     """POST /api/upload/tus/ — create a new upload (the tus 'creation' extension)."""
 
     def options(self, request, *args, **kwargs):
+        """Advertise the protocol version, extensions and size limit."""
         resp = _tus_response(204)
         resp["Tus-Version"] = TUS_VERSION
         resp["Tus-Extension"] = "creation"
@@ -126,6 +129,7 @@ class TusCreateView(View):
         return resp
 
     def post(self, request, *args, **kwargs):
+        """Validate the declared file and reserve an upload for it."""
         user = authenticate_request(request)
         if not user_can_upload(user):
             return JsonResponse({"detail": "Authentication required (admin only)."}, status=401)
@@ -193,6 +197,7 @@ class TusUploadDetailView(View):
         return upload, None
 
     def options(self, request, *args, **kwargs):
+        """Advertise the protocol version, extensions and size limit."""
         resp = _tus_response(204)
         resp["Tus-Version"] = TUS_VERSION
         resp["Tus-Extension"] = "creation"
@@ -200,6 +205,7 @@ class TusUploadDetailView(View):
         return resp
 
     def head(self, request, upload_id, *args, **kwargs):
+        """Report how many bytes have arrived, so the client knows where to resume."""
         upload, error = self._get_owned_upload(request, upload_id)
         if error:
             return error
@@ -210,6 +216,7 @@ class TusUploadDetailView(View):
         return resp
 
     def patch(self, request, upload_id, *args, **kwargs):
+        """Append one chunk at Upload-Offset; finalize once every byte has arrived."""
         upload, error = self._get_owned_upload(request, upload_id)
         if error:
             return error
@@ -248,6 +255,7 @@ class TusUploadDetailView(View):
         return resp
 
     def get(self, request, *args, **kwargs):
+        """Reject downloads: this URL only accepts uploads."""
         return HttpResponseNotAllowed(["HEAD", "PATCH", "OPTIONS"])
 
 
@@ -261,6 +269,7 @@ class VideoUploadListView(generics.ListAPIView):
     permission_classes = [permissions.IsAdminUser]
 
     def get_queryset(self):
+        """Limit the list to the caller's own uploads."""
         return VideoUpload.objects.filter(owner=self.request.user)
 
 
@@ -272,6 +281,7 @@ class VideoUploadDetailView(generics.RetrieveAPIView):
     lookup_field = "upload_id"
 
     def get_queryset(self):
+        """Limit lookups to the caller's own uploads."""
         return VideoUpload.objects.filter(owner=self.request.user)
 
 
@@ -300,8 +310,11 @@ class TusdWebhookView(APIView):
     authentication_classes = []
 
     def post(self, request, *args, **kwargs):
+        """Check the shared secret and the uploader, then dispatch on the hook name."""
         secret = settings.TUSD_WEBHOOK_SECRET
-        if secret and request.headers.get("X-Tusd-Hook-Secret") != secret:
+        if secret and not constant_time_compare(
+            request.headers.get("X-Tusd-Hook-Secret", ""), secret
+        ):
             return Response({"detail": "Bad hook secret."}, status=403)
 
         payload = request.data if isinstance(request.data, dict) else {}
@@ -336,6 +349,7 @@ class TusdWebhookView(APIView):
         return Response({"status": "ignored", "hook": hook_name})
 
     def _user_from_forwarded_headers(self, http_request: dict):
+        """User behind the JWT that tusd forwarded, or None if it is not valid."""
         headers = http_request.get("Header", {}) or {}
         raw = headers.get("Authorization") or headers.get("authorization")
         if isinstance(raw, list):
@@ -350,6 +364,7 @@ class TusdWebhookView(APIView):
             return None
 
     def _record_finished(self, user, upload_info, meta, filename, size):
+        """Create or update the VideoUpload row; safe if tusd repeats the hook."""
         tusd_id = upload_info.get("ID", "")
         storage = upload_info.get("Storage", {}) or {}
         stored_path = storage.get("Path", "")

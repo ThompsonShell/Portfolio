@@ -2,6 +2,7 @@ import { SOL_LOG, SOL_STAGES, currentSol, fmt } from "@/lib/sol";
 
 /** Activity map: one row per stage, one tile per sol, darker = more study hours. */
 
+/** Tile colour for a number of study hours. */
 const tone = (h: number) =>
   h <= 0
     ? "bg-[#E7E5E4] text-[#3F3F46]"
@@ -15,6 +16,7 @@ const tone = (h: number) =>
 
 const LEGEND = [0, 1, 3, 5, 7];
 
+/** One sol; future and unlogged sols get a dashed outline. */
 function Tile({ sol, today }: { sol: number; today: number }) {
   const d = SOL_LOG[sol];
   const future = sol > today;
@@ -33,6 +35,7 @@ function Tile({ sol, today }: { sol: number; today: number }) {
   );
 }
 
+/** The whole map with its legend and summary totals. */
 export default function ActivityGrid() {
   const today = currentSol();
   const rows = [
