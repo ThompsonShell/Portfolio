@@ -68,6 +68,7 @@ class VideoUpload(models.Model):
         ordering = ["-created_at"]
 
     def __str__(self) -> str:
+        """File name and status, as shown in the admin."""
         return f"{self.original_filename} ({self.status})"
 
     # ── Filesystem paths ────────────────────────────────────────────────────
@@ -79,14 +80,17 @@ class VideoUpload(models.Model):
 
     @property
     def extension(self) -> str:
+        """Lower-case file extension including the dot, e.g. ".mp4"."""
         return os.path.splitext(self.original_filename)[1].lower()
 
     @property
     def final_path(self) -> str:
+        """Where the finished file is stored, named by upload ID to avoid clashes."""
         return os.path.join(video_media_root(), "original", f"{self.upload_id}{self.extension}")
 
     @property
     def progress_percent(self) -> int:
+        """Received share of the file, 0-100."""
         if not self.total_size:
             return 0
         return int(self.bytes_received * 100 / self.total_size)

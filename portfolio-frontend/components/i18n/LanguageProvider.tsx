@@ -26,10 +26,12 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
+/** Guards against unknown values from localStorage or the browser. */
 function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && (LOCALES as readonly string[]).includes(value);
 }
 
+/** Holds the chosen language and shares its dictionary with the tree. */
 export default function LanguageProvider({
   children,
 }: {
@@ -57,6 +59,7 @@ export default function LanguageProvider({
     document.documentElement.lang = locale;
   }, [locale]);
 
+  /** Switches the language and remembers it for the next visit. */
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
     try {
@@ -76,6 +79,7 @@ export default function LanguageProvider({
   );
 }
 
+/** Current language, its dictionary `t`, and a setter. */
 export function useLanguage(): LanguageContextValue {
   const ctx = useContext(LanguageContext);
   if (!ctx) {

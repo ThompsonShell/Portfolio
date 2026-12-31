@@ -7,8 +7,9 @@ import base64
 import os
 
 from django.conf import settings
+from rest_framework.exceptions import AuthenticationFailed
 from rest_framework_simplejwt.authentication import JWTAuthentication
-from rest_framework_simplejwt.exceptions import InvalidToken, TokenError
+from rest_framework_simplejwt.exceptions import TokenError
 
 TUS_VERSION = "1.0.0"
 
@@ -52,7 +53,10 @@ def authenticate_request(request):
     """
     try:
         result = JWTAuthentication().authenticate(request)
-    except (InvalidToken, TokenError):
+    except (AuthenticationFailed, TokenError):
+        # AuthenticationFailed also covers a valid token whose user was deleted
+        # or deactivated. These are plain Django views, so nothing else would
+        # turn it into a 401.
         return None
     if result is None:
         return None

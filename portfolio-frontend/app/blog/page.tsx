@@ -14,6 +14,7 @@ import type { PostSummary, SiteStats } from "@/lib/types";
  *  the way the design does, without needing a colour field on Post. */
 const ACCENTS = ["#3B82F6", "#A855F7", "#22C55E", "#F59E0B", "#EF4444", "#06B6D4"];
 
+/** /blog — searchable list with the newest post featured on top. */
 export default function BlogPage() {
   const { t, locale } = useLanguage();
   const [posts, setPosts] = useState<PostSummary[]>([]);
@@ -43,6 +44,7 @@ export default function BlogPage() {
     };
   }, [locale]);
 
+  /** Formats an ISO date in the visitor's language. */
   const formatDate = (value: string) =>
     value
       ? new Intl.DateTimeFormat(locale === "uz" ? "uz-UZ" : "en-US", {

@@ -26,6 +26,7 @@ declare global {
     }
 }
 
+/** One set of controls over a YouTube embed or an uploaded video file. */
 export default function VideoPlayer({ youtubeId, videoUrl, duration = "12:30" }: VideoPlayerProps) {
     const isNative = !youtubeId && !!videoUrl;
 
@@ -48,9 +49,12 @@ export default function VideoPlayer({ youtubeId, videoUrl, duration = "12:30" }:
     // YouTube player setup
     useEffect(() => {
         if (isNative) return;
+        // The API script may finish loading after this lesson was closed.
+        let cancelled = false;
 
+        /** Creates the YouTube player once its API script is available. */
         function initPlayer() {
-            if (!window.YT || !window.YT.Player) return;
+            if (cancelled || !window.YT || !window.YT.Player) return;
             ytPlayerRef.current = new window.YT.Player(playerContainerId, {
                 height: "100%",
                 width: "100%",
@@ -90,14 +94,19 @@ export default function VideoPlayer({ youtubeId, videoUrl, duration = "12:30" }:
         if (window.YT && window.YT.Player) {
             initPlayer();
         } else {
-            const tag = document.createElement("script");
-            tag.src = "https://www.youtube.com/iframe_api";
-            document.head.appendChild(tag);
             window.onYouTubeIframeAPIReady = initPlayer;
+            const src = "https://www.youtube.com/iframe_api";
+            if (!document.querySelector(`script[src="${src}"]`)) {
+                const tag = document.createElement("script");
+                tag.src = src;
+                document.head.appendChild(tag);
+            }
         }
 
         return () => {
-            ytPlayerRef.current?.destroy();
+            cancelled = true;
+            ytPlayerRef.current?.destroy?.();
+            ytPlayerRef.current = null;
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [youtubeId, isNative]);
@@ -152,30 +161,35 @@ export default function VideoPlayer({ youtubeId, videoUrl, duration = "12:30" }:
         return () => clearInterval(interval);
     }, [playerReady, isSeeking]);
 
+    /** Seconds as "m:ss". */
     const formatTime = (seconds: number): string => {
         const mins = Math.floor(seconds / 60);
         const secs = Math.floor(seconds % 60);
         return `${mins}:${secs.toString().padStart(2, "0")}`;
     };
 
+    /** Plays or pauses; ignored until the player is ready. */
     const togglePlay = () => {
         if (!playerReady || !controlsRef.current) return;
         if (isPlaying) controlsRef.current.pause();
         else controlsRef.current.play();
     };
 
+    /** Jumps back 10 seconds. */
     const rewind = () => {
         if (!playerReady || !controlsRef.current) return;
         const ct = controlsRef.current.getCurrentTime();
         controlsRef.current.seekTo(Math.max(ct - 10, 0));
     };
 
+    /** Jumps ahead 10 seconds. */
     const forward = () => {
         if (!playerReady || !controlsRef.current) return;
         const ct = controlsRef.current.getCurrentTime();
         controlsRef.current.seekTo(ct + 10);
     };
 
+    /** Cycles through the playback speeds. */
     const changeSpeed = () => {
         const nextIdx = (speedIdx + 1) % SPEEDS.length;
         setSpeedIdx(nextIdx);
@@ -184,6 +198,7 @@ export default function VideoPlayer({ youtubeId, videoUrl, duration = "12:30" }:
         }
     };
 
+    /** Seeks to the point of the progress bar under the pointer. */
     const handleSeek = useCallback((clientX: number) => {
         if (!progressRef.current || !controlsRef.current) return;
         const dur = controlsRef.current.getDuration();
@@ -198,10 +213,12 @@ export default function VideoPlayer({ youtubeId, videoUrl, duration = "12:30" }:
         controlsRef.current.seekTo(seekTime);
     }, []);
 
+    /** Seeks on a plain click. */
     const handleProgressClick = (e: React.MouseEvent) => {
         handleSeek(e.clientX);
     };
 
+    /** Follows the pointer until the button is released, even outside the bar. */
     const handleProgressMouseDown = (e: React.MouseEvent) => {
         setIsSeeking(true);
         handleSeek(e.clientX);
@@ -215,6 +232,7 @@ export default function VideoPlayer({ youtubeId, videoUrl, duration = "12:30" }:
         window.addEventListener("mouseup", onUp);
     };
 
+    /** Enters or leaves fullscreen, keeping the custom controls visible. */
     const toggleFullscreen = () => {
         if (!containerRef.current) return;
         if (document.fullscreenElement) {
@@ -224,6 +242,7 @@ export default function VideoPlayer({ youtubeId, videoUrl, duration = "12:30" }:
         }
     };
 
+    /** Turns YouTube captions on or off, preferring Uzbek. */
     const toggleCC = () => {
         if (isNative || !ytPlayerRef.current) return;
         try {

@@ -6,6 +6,8 @@ from .models import Mentor
 
 
 class MentorSerializer(serializers.ModelSerializer):
+    """A mentor card."""
+
     photo_url = serializers.SerializerMethodField()
     tags = serializers.SerializerMethodField()
 
@@ -18,7 +20,9 @@ class MentorSerializer(serializers.ModelSerializer):
         ]
 
     def get_photo_url(self, obj: Mentor) -> str:
+        """Absolute photo URL, or "" when there is no photo."""
         return absolute_url(self, obj.photo)
 
     def get_tags(self, obj: Mentor) -> list[str]:
+        """Tags as a list instead of the stored string."""
         return obj.tag_list

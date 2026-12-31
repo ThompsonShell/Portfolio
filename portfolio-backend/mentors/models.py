@@ -35,9 +35,11 @@ class Mentor(models.Model):
         verbose_name_plural = "Ustozlar"
 
     def __str__(self) -> str:
+        """Mentor's name, as shown in the admin."""
         return self.name
 
     def save(self, *args, **kwargs):
+        """Derive the initials from the first two words of the name when blank."""
         if not self.initials and self.name:
             parts = [p for p in self.name.split() if p]
             self.initials = "".join(p[0] for p in parts[:2]).upper()
@@ -45,4 +47,5 @@ class Mentor(models.Model):
 
     @property
     def tag_list(self) -> list[str]:
+        """The comma-separated tags as a clean list."""
         return [t.strip() for t in self.tags.split(",") if t.strip()]

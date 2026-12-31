@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   description: "2 oylik DevOps kursidagi 60 kunlik yo'l: kunlik hisobotlar va tana holati.",
 };
 
+/** /devops — overview of the 60 SOL challenge. */
 export default function DevOpsPage() {
   const today = currentSol();
   const last = latestReportSol();

@@ -1,3 +1,4 @@
+/** Centres content at the site's maximum width. */
 export default function Container({
   className = "",
   children,

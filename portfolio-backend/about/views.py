@@ -8,9 +8,12 @@ from .serializers import BioSerializer
 
 
 class AboutView(APIView):
+    """GET /api/about/ — everything the About page and the footer need."""
+
     permission_classes = [AllowAny]
 
     def get(self, request: Request) -> Response:
+        """Return the Bio together with all experiences and skills."""
         serializer = BioSerializer(
             Bio.load(),
             context={

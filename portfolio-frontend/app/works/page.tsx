@@ -20,6 +20,7 @@ const TYPES: { value: WorkType | "all"; labelUz: string; labelEn: string }[] = [
   { value: "open_source", labelUz: "Open Source", labelEn: "Open Source" },
 ];
 
+/** /works — project cards filtered by type. */
 export default function WorksPage() {
   const { t, locale } = useLanguage();
   const [works, setWorks] = useState<Work[]>([]);

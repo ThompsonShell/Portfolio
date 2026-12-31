@@ -1,5 +1,7 @@
 import hashlib
+import hmac
 
+from django.conf import settings
 from django.db import models
 
 
@@ -29,11 +31,19 @@ class ViewRecord(models.Model):
         verbose_name_plural = "Ko'rishlar"
 
     def __str__(self) -> str:
+        """"type#id" of the viewed object."""
         return f"{self.content_type}#{self.object_id}"
 
     @staticmethod
     def visitor_hash_for(request) -> str:
+        """Anonymous, stable identifier for the visitor behind `request`.
+
+        Keyed with SECRET_KEY: a plain hash of an IP can be reversed by trying
+        every address, a keyed one cannot.
+        """
         forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")
         ip = forwarded.split(",")[0].strip() or request.META.get("REMOTE_ADDR", "")
         agent = request.META.get("HTTP_USER_AGENT", "")
-        return hashlib.sha256(f"{ip}|{agent}".encode()).hexdigest()
+        return hmac.new(
+            settings.SECRET_KEY.encode(), f"{ip}|{agent}".encode(), hashlib.sha256
+        ).hexdigest()

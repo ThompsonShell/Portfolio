@@ -1,5 +1,5 @@
-from django.core.management.base import BaseCommand
-from django.utils.text import slugify
+from django.core.management.base import BaseCommand, CommandError
+from django.db import transaction
 from django.utils import timezone
 from blog.models import Post
 from projects.models import Project
@@ -7,9 +7,37 @@ from lectures.models import Lecture
 from about.models import Bio, Experience
 
 class Command(BaseCommand):
-    help = 'Seeds the database with sample data for the portfolio'
+    """Fill an empty development database with sample content.
 
+    Seeding deletes every existing post, project, lecture and experience, so the
+    command refuses to run on a database that already has content unless
+    `--force` is given. Never call it from a deploy or container start-up script.
+    """
+
+    help = 'Seeds an empty database with sample data (use --force to overwrite existing content)'
+
+    def add_arguments(self, parser):
+        """Register the `--force` flag that allows existing content to be replaced."""
+        parser.add_argument(
+            '--force',
+            action='store_true',
+            help='Delete existing posts, projects, lectures and experiences before seeding.',
+        )
+
+    @transaction.atomic
     def handle(self, *args, **options):
+        """Replace all content with sample rows, or abort if real content exists."""
+        # Bio.load() creates an empty row on the first /api/about/ call, so only a
+        # Bio with text counts as content.
+        has_content = Bio.objects.filter(bio_text__gt='').exists() or any(
+            model.objects.exists() for model in (Experience, Project, Post, Lecture)
+        )
+        if has_content and not options['force']:
+            raise CommandError(
+                'The database already has content and seeding would delete it. '
+                'Re-run with --force only if you really want to replace it.'
+            )
+
         self.stdout.write('Seeding data...')
 
         # 1. Bio

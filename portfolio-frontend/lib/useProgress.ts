@@ -6,6 +6,7 @@ const STORAGE_KEY = "asilbek.progress";
 
 type ProgressMap = Record<string, number[]>;
 
+/** Loads the saved progress; empty if missing or unreadable. */
 function read(): ProgressMap {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -15,6 +16,7 @@ function read(): ProgressMap {
   }
 }
 
+/** Saves the progress map. */
 function write(map: ProgressMap) {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
@@ -35,6 +37,7 @@ export function useProgress() {
     setReady(true);
   }, []);
 
+  /** Adds a lesson to the course's watched list, once. */
   const markWatched = useCallback((courseSlug: string, lectureId: number) => {
     if (!courseSlug) return;
     setMap((prev) => {
@@ -67,6 +70,7 @@ export function useProgress() {
     [map]
   );
 
+  /** Forgets all progress in one course. */
   const resetCourse = useCallback((courseSlug: string) => {
     setMap((prev) => {
       const next = { ...prev };

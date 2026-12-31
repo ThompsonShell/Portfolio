@@ -17,6 +17,7 @@ const PANELS: Panel[] = [
   { title: "O'qish", unit: "soat, 0–10", max: 10, color: "#D97706", value: (s) => SOL_LOG[s].hours, suffix: " soat" },
 ];
 
+/** One bar chart of the health log: a single metric, one bar per sol. */
 function SmallMultiple({ p, sols }: { p: Panel; sols: number[] }) {
   return (
     <figure className="m-0 rounded-2xl border border-line p-4 flex flex-col gap-3">
@@ -58,9 +59,11 @@ function SmallMultiple({ p, sols }: { p: Panel; sols: number[] }) {
   );
 }
 
+/** Tells "not entered" apart from "no pain". */
 const painText = (pain?: string[]) =>
   pain === undefined ? <span className="text-[#5F5F67]">Kiritilmagan</span> : pain.length === 0 ? "Yo'q" : pain.join(", ");
 
+/** /devops/holat — sleep, energy and study hours compared side by side. */
 export default function HolatPage() {
   const sols = loggedSols();
   const last = latestReportSol();

@@ -78,9 +78,11 @@ class Work(models.Model):
         verbose_name_plural = "Ishlar"
 
     def __str__(self) -> str:
+        """Work title, as shown in the admin."""
         return self.title
 
     def save(self, *args, **kwargs):
+        """Generate a unique slug from the title when none was given."""
         if not self.slug:
             base = slugify(self.title) or "work"
             slug, i = base, 2
@@ -92,6 +94,7 @@ class Work(models.Model):
 
     @property
     def tech_tag_list(self) -> list[str]:
+        """The comma-separated technologies as a clean list."""
         return [t.strip() for t in self.tech_tags.split(",") if t.strip()]
 
 
@@ -109,6 +112,7 @@ class WorkStat(models.Model):
         verbose_name_plural = "Raqamlar"
 
     def __str__(self) -> str:
+        """Value and label, e.g. "5k+ Users"."""
         return f"{self.value} {self.label}"
 
 
@@ -130,6 +134,7 @@ class WorkFeature(models.Model):
         verbose_name_plural = "Funksiyalar"
 
     def __str__(self) -> str:
+        """Feature title, as shown in the admin."""
         return self.title
 
 
@@ -148,4 +153,5 @@ class WorkChallenge(models.Model):
         verbose_name_plural = "Muammolar va yechimlar"
 
     def __str__(self) -> str:
+        """Problem title, as shown in the admin."""
         return self.problem_title

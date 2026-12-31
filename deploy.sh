@@ -50,10 +50,6 @@ deploy_backend() {
   log "Collecting static files..."
   python manage.py collectstatic --noinput --clear
 
-  # --- Seed data (optional, safe to re-run) ---
-  log "Seeding sample data..."
-  python manage.py seed_data 2>/dev/null || true
-
   deactivate
   ok "Backend ready."
 }
@@ -75,7 +71,8 @@ deploy_frontend() {
 
   # --- Install dependencies ---
   log "Installing Node.js dependencies..."
-  npm ci --omit=dev
+  # Dev dependencies (Tailwind, TypeScript, PostCSS) are needed by the build.
+  npm ci
 
   # --- Build ---
   log "Building Next.js application..."
@@ -192,7 +189,8 @@ docker_down() {
 
 docker_logs() {
   log "=== Docker: Tailing logs ==="
-  docker compose logs -f "${2:-}"
+  # An optional service name narrows the output, e.g. `deploy.sh docker-logs backend`.
+  docker compose logs -f ${2:+"$2"}
 }
 
 docker_status() {

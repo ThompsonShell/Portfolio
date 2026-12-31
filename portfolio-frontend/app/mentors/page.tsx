@@ -8,6 +8,7 @@ import Skeleton from "@/components/ui/Skeleton";
 import { getMentors } from "@/lib/api";
 import type { Mentor } from "@/lib/types";
 
+/** Card for one mentor; shows initials when there is no photo. */
 function MentorCard({
   mentor,
   profileLabel,
@@ -87,6 +88,7 @@ function MentorCard({
   );
 }
 
+/** /mentors — everyone who taught or guided the author. */
 export default function MentorsPage() {
   const { t, locale } = useLanguage();
   const [mentors, setMentors] = useState<Mentor[]>([]);

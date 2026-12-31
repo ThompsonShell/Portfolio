@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import Container from "@/components/ui/Container";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import { createCoffeeRequest } from "@/lib/api";
 
+const TOPIC_MIN = 20; // limits enforced by the API
+const TOPIC_MAX = 600;
 const TIMES = ["10:00", "14:00", "16:00", "18:00"];
 
 /** The next three weekdays, offered as quick-pick chips. */
@@ -21,10 +23,15 @@ function upcomingDates(count = 3) {
   return dates;
 }
 
+/** /coffee — booking form for a meeting. */
 export default function CoffeePage() {
   const { t, locale } = useLanguage();
 
-  const dates = useMemo(() => upcomingDates(), []);
+  // Filled after mount: this page is prerendered, so dates computed during
+  // render would be those of the build day and fail to hydrate.
+  const [dates, setDates] = useState<Date[]>([]);
+  useEffect(() => setDates(upcomingDates()), []);
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [dateIndex, setDateIndex] = useState(1);
@@ -35,6 +42,7 @@ export default function CoffeePage() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
 
+  /** Short weekday and date for a quick-pick chip. */
   const formatChipDate = (date: Date) =>
     new Intl.DateTimeFormat(locale === "uz" ? "uz-UZ" : "en-US", {
       weekday: "short",
@@ -42,21 +50,24 @@ export default function CoffeePage() {
       month: "short",
     }).format(date);
 
+  /** Combines the chosen day and time and sends the request. */
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError("");
 
     const date = dates[dateIndex];
+    if (!date) return;
     const [hours, minutes] = time.split(":").map(Number);
     const when = new Date(date);
     when.setHours(hours, minutes, 0, 0);
 
     // The API requires a topic of at least 20 characters, so fall back to a
     // sensible default rather than rejecting an otherwise complete booking.
+    const typed = topic.trim();
     const body =
-      topic.trim().length >= 20
-        ? topic.trim()
-        : `${topic.trim()} — ${t.coffee.subtitle}`.trim();
+      typed.length >= TOPIC_MIN
+        ? typed
+        : [typed, t.coffee.subtitle].filter(Boolean).join(" — ");
 
     setSubmitting(true);
     try {
@@ -183,6 +194,7 @@ export default function CoffeePage() {
               <input
                 id="name"
                 required
+                maxLength={100}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t.coffee.namePlaceholder}
@@ -209,7 +221,7 @@ export default function CoffeePage() {
               <legend className="block text-[13px] font-bold text-ink mb-2">
                 {t.coffee.date}
               </legend>
-              <div className="grid grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-3 gap-2.5 min-h-[46px]">
                 {dates.map((date, i) => (
                   <button
                     key={date.toISOString()}
@@ -284,6 +296,7 @@ export default function CoffeePage() {
               <textarea
                 id="topic"
                 rows={4}
+                maxLength={TOPIC_MAX}
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
                 placeholder={t.coffee.topicPlaceholder}
@@ -299,7 +312,7 @@ export default function CoffeePage() {
 
             <button
               type="submit"
-              disabled={submitting}
+              disabled={submitting || dates.length === 0}
               className="w-full py-4 rounded-xl bg-accent text-white text-[15px] font-semibold hover:bg-[#6D28D9] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
             >
               {submitting ? t.coffee.submitting : `${t.coffee.submit} →`}

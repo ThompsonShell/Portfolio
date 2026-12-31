@@ -27,6 +27,7 @@ const COMMANDS: Record<string, (args: string[]) => string> = {
     clear: () => "__CLEAR__",
 };
 
+/** Decorative terminal that answers a few built-in commands. */
 export default function TerminalUI() {
     const [history, setHistory] = useState<HistoryLine[]>([
         { type: "comment", text: "# Lecture bilan birga amaliyot" },
@@ -44,6 +45,7 @@ export default function TerminalUI() {
         }
     }, [history]);
 
+    /** Runs one typed command and appends its output. */
     const executeCommand = (cmd: string) => {
         const trimmed = cmd.trim();
         if (!trimmed) return;
@@ -79,6 +81,7 @@ export default function TerminalUI() {
         setInput("");
     };
 
+    /** Enter runs the command, the arrows walk the history, Ctrl+L clears. */
     const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
         if (e.key === "Enter") {
             executeCommand(input);

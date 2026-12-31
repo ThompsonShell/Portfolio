@@ -8,6 +8,7 @@ interface CardProps {
   hover?: boolean;
 }
 
+/** Surface panel with an optional lift on hover. */
 export default function Card({ children, className = "", hover = true }: CardProps) {
   return (
     <motion.div

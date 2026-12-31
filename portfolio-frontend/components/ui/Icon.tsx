@@ -66,6 +66,7 @@ const PATHS: Record<IconName, React.ReactNode> = {
   ),
 };
 
+/** Renders an icon by name; unknown names fall back to "code". */
 export default function Icon({
   name,
   size = 18,

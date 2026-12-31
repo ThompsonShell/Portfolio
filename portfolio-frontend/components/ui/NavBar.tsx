@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import LanguageToggle from "@/components/i18n/LanguageToggle";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 
+/** Fixed top navigation with a collapsible mobile menu. */
 export default function NavBar() {
   const pathname = usePathname();
   const { t } = useLanguage();
@@ -25,6 +26,7 @@ export default function NavBar() {
     { href: "/devops", label: t.nav.devops },
   ];
 
+  /** Highlights a section on its subpages too; home only on "/". */
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 

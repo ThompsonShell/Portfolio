@@ -21,6 +21,9 @@ const config: Config = {
         "accent-soft": "#EDE9FE",
         "accent-ink": "#5B21B6",
 
+        // Amber accent of the dark surfaces: the video player and /about.
+        "accent-primary": "#F59E0B",
+
         // The deep indigo used by the hero and the CTA bands.
         night: "#1E1B4B",
         "night-deep": "#0F0D2E",

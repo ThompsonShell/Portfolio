@@ -12,7 +12,8 @@ def extract_youtube_video_id(value: str) -> str:
     if re.fullmatch(r"[A-Za-z0-9_-]{11}", value):
         return value
 
-    parsed = urlparse(value)
+    # A link pasted without its scheme has no netloc, so give it one to parse.
+    parsed = urlparse(value if "://" in value else f"https://{value}")
     if parsed.netloc.endswith("youtu.be"):
         return parsed.path.lstrip("/").split("/")[0]
     if "youtube.com" in parsed.netloc:
@@ -20,12 +21,14 @@ def extract_youtube_video_id(value: str) -> str:
         if query_id:
             return query_id[0]
         parts = parsed.path.strip("/").split("/")
-        if len(parts) >= 2 and parts[0] in ("embed", "shorts", "v"):
+        if len(parts) >= 2 and parts[0] in ("embed", "shorts", "live", "v"):
             return parts[1]
     return value
 
 
 class Lecture(models.Model):
+    """A video lesson, hosted on YouTube or uploaded as a file."""
+
     CATEGORY_CHOICES = [
         ("database", "Database"),
         ("networking", "Networking"),
@@ -57,14 +60,17 @@ class Lecture(models.Model):
         ordering = ["order", "-created_at"]
 
     def __str__(self) -> str:
+        """Lecture title, as shown in the admin."""
         return self.title
 
     def save(self, *args, **kwargs):
+        """Reduce a pasted YouTube URL to its bare video ID before saving."""
         if self.youtube_video_id:
             self.youtube_video_id = extract_youtube_video_id(self.youtube_video_id)
         super().save(*args, **kwargs)
 
     def clean(self):
+        """Require a video source: a YouTube ID or an uploaded file."""
         super().clean()
         if not self.youtube_video_id and not self.lecture_video:
             raise ValidationError("Either youtube_video_id or lecture_video must be provided.")
@@ -96,9 +102,11 @@ class Course(models.Model):
         verbose_name_plural = "Kurslar"
 
     def __str__(self) -> str:
+        """Course title, as shown in the admin."""
         return self.title
 
     def save(self, *args, **kwargs):
+        """Generate a unique slug from the title when none was given."""
         if not self.slug:
             base = slugify(self.title) or "course"
             slug, i = base, 2
@@ -110,8 +118,10 @@ class Course(models.Model):
 
     @property
     def lesson_count(self) -> int:
+        """Number of lessons in the course. Runs a query; used by the admin."""
         return self.lectures.count()
 
     @property
     def total_seconds(self) -> int:
+        """Combined duration of all lessons, in seconds."""
         return sum(l.duration_seconds for l in self.lectures.all())

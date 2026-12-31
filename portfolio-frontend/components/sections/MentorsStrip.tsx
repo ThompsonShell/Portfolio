@@ -7,6 +7,7 @@ import Skeleton from "@/components/ui/Skeleton";
 import { getMentors } from "@/lib/api";
 import type { Mentor } from "@/lib/types";
 
+/** First three mentors; renders nothing when there are none. */
 export default function MentorsStrip() {
   const { t, locale } = useLanguage();
   const [mentors, setMentors] = useState<Mentor[]>([]);
@@ -43,7 +44,9 @@ export default function MentorsStrip() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
         {loading
           ? [0, 1, 2].map((i) => <Skeleton key={i} className="h-[104px] rounded-2xl" />)
-          : mentors.map((mentor) => (
+          : mentors.map((mentor) => {
+              const accent = mentor.accent_color || "#7C3AED";
+              return (
               <Link
                 key={mentor.id}
                 href="/mentors"
@@ -52,8 +55,8 @@ export default function MentorsStrip() {
                 <span
                   className="w-14 h-14 rounded-2xl grid place-items-center text-[16px] font-extrabold shrink-0"
                   style={{
-                    backgroundColor: `${mentor.accent_color}1F`,
-                    color: mentor.accent_color,
+                    backgroundColor: `${accent}1F`,
+                    color: accent,
                   }}
                 >
                   {mentor.initials}
@@ -67,7 +70,8 @@ export default function MentorsStrip() {
                   </div>
                 </div>
               </Link>
-            ))}
+              );
+            })}
       </div>
     </section>
   );

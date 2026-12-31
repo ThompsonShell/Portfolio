@@ -33,6 +33,7 @@ const variantStyles: Record<ButtonVariant, string> = {
 
 import { motion } from "framer-motion";
 
+/** Shared button; see ButtonProps for its variants. */
 export default function Button(props: ButtonProps) {
   const { variant = "primary", children, className = "" } = props;
   const base = `px-6 py-3 rounded-2xl font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors ${variantStyles[variant]} ${className}`;

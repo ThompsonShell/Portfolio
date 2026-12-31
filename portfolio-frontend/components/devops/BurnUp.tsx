@@ -8,9 +8,12 @@ import { SOL_STAGES, SOL_TOTAL, TOTAL_LESSONS, currentSol, lessonsDone, plannedL
 
 const W = 600;
 const H = 310;
+/** Horizontal chart position of a sol. */
 const X = (s: number) => ((s / SOL_TOTAL) * W).toFixed(1);
+/** Vertical chart position of a lesson count; SVG y grows downwards. */
 const Y = (l: number) => (H - (l / TOTAL_LESSONS) * H).toFixed(1);
 
+/** Projects the finish date from the pace chosen with the slider. */
 export default function BurnUp() {
   const today = currentSol();
   const done = lessonsDone();

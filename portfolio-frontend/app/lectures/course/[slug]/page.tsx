@@ -11,6 +11,7 @@ import { compactNumber, formatDuration, formatHours } from "@/lib/format";
 import { useProgress } from "@/lib/useProgress";
 import type { CourseDetail } from "@/lib/types";
 
+/** /lectures/course/<slug> — lesson list and the visitor's progress. */
 export default function CoursePage() {
   const { slug } = useParams<{ slug: string }>();
   const { t, locale } = useLanguage();

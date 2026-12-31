@@ -62,15 +62,19 @@ export const currentSol = () => Math.max(0, ...loggedSols());
 export const latestReportSol = () =>
   [...loggedSols()].reverse().find((s) => SOL_LOG[s].pain !== undefined) ?? 0;
 
+/** Calendar date (YYYY-MM-DD) of a sol. */
 export const dateOf = (sol: number) =>
   new Date(Date.parse(SOL_START) + sol * 86400000).toISOString().slice(0, 10);
 
+/** Study hours logged so far. */
 export const totalHours = () =>
   Object.values(SOL_LOG).reduce((s, d) => s + d.hours, 0);
 
+/** Number of stages with every lesson finished. */
 export const stagesDone = () =>
   SOL_STAGES.filter((st) => st.done >= st.lessons).length;
 
+/** Lessons finished across all stages. */
 export const lessonsDone = () => SOL_STAGES.reduce((s, st) => s + st.done, 0);
 
 /** Share of a stage the plan expects to be finished on a given sol (0–1). */
@@ -81,4 +85,5 @@ export const plannedFraction = (st: SolStage, sol: number) =>
 export const plannedLessons = (sol: number) =>
   SOL_STAGES.reduce((s, st) => s + st.lessons * plannedFraction(st, sol), 0);
 
+/** Rounds to two decimals and drops trailing zeros. */
 export const fmt = (n: number) => String(Math.round(n * 100) / 100);

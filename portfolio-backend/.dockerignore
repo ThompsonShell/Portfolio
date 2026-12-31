@@ -1,0 +1,12 @@
+# Keep secrets, uploads and local state out of the image.
+# docker-compose supplies .env through env_file and mounts media/.
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+__pycache__/
+*.pyc
+media/
+staticfiles/
+logs/

@@ -8,6 +8,7 @@ import Skeleton from "@/components/ui/Skeleton";
 import { getAbout } from "@/lib/api";
 import type { About } from "@/lib/types";
 
+/** /about — introduction, experience timeline and stack. */
 export default function AboutPage() {
   const [about, setAbout] = useState<About | null>(null);
   const [loading, setLoading] = useState(true);
@@ -138,9 +139,9 @@ export default function AboutPage() {
                   { label: "GitHub", icon: "devicon-github-original", url: about.github_url },
                   { label: "LinkedIn", icon: "devicon-linkedin-plain", url: about.linkedin_url },
                   { label: "Telegram", icon: "devicon-telegram-plain", url: about.telegram_url },
-                  { label: "Email", icon: "ri-mail-line", url: `mailto:${about.email}` },
-                  { label: "Resume ↓", icon: "ri-download-line", url: about.resume_url || "#" },
-                ].map((btn) => (
+                  { label: "Email", icon: "ri-mail-line", url: about.email && `mailto:${about.email}` },
+                  { label: "Resume ↓", icon: "ri-download-line", url: about.resume_url },
+                ].filter((btn) => btn.url).map((btn) => (
                   <a
                     key={btn.label}
                     href={btn.url}
@@ -226,9 +227,11 @@ export default function AboutPage() {
                       <h3 className="text-2xl font-bold text-white group-hover:text-accent-primary transition-colors">{exp.title}</h3>
                       <p className="text-accent-primary/60 text-sm font-semibold mt-1">{exp.company}</p>
                     </div>
-                    <p className="text-white/40 text-sm leading-relaxed max-w-3xl">
-                      {exp.description || "Leading the core platform team, optimizing microservices, and implementing event-driven architecture using Django and Celery."}
-                    </p>
+                    {exp.description && (
+                      <p className="text-white/40 text-sm leading-relaxed max-w-3xl">
+                        {exp.description}
+                      </p>
+                    )}
                   </div>
                 </motion.div>
               ))}

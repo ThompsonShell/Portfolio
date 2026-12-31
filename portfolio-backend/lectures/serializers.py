@@ -6,6 +6,8 @@ from .models import Course, Lecture
 
 
 class LectureSerializer(serializers.ModelSerializer):
+    """A lesson plus its place in the course and its neighbours."""
+
     thumbnail_url = serializers.SerializerMethodField()
     prev_id = serializers.SerializerMethodField()
     next_id = serializers.SerializerMethodField()
@@ -25,6 +27,7 @@ class LectureSerializer(serializers.ModelSerializer):
         read_only_fields = ["views_count"]
 
     def get_thumbnail_url(self, obj: Lecture) -> str | None:
+        """YouTube thumbnail, or None for an uploaded video."""
         if not obj.youtube_video_id:
             return None
         return f"https://img.youtube.com/vi/{obj.youtube_video_id}/hqdefault.jpg"
@@ -54,19 +57,23 @@ class LectureSerializer(serializers.ModelSerializer):
         return ids.index(obj.id) if obj.id in ids else -1
 
     def get_position(self, obj: Lecture) -> int:
+        """1-based position among the sibling lessons."""
         index = self._index(obj)
         return index + 1 if index >= 0 else 1
 
     def get_course_lesson_count(self, obj: Lecture) -> int:
+        """Total number of sibling lessons, this one included."""
         return len(self._sibling_ids(obj))
 
     def get_prev_id(self, obj: Lecture) -> int | None:
+        """ID of the previous lesson, or None for the first one."""
         index = self._index(obj)
         if index <= 0:
             return None
         return self._sibling_ids(obj)[index - 1]
 
     def get_next_id(self, obj: Lecture) -> int | None:
+        """ID of the next lesson, or None for the last one."""
         index = self._index(obj)
         ids = self._sibling_ids(obj)
         if index < 0 or index >= len(ids) - 1:
@@ -74,6 +81,7 @@ class LectureSerializer(serializers.ModelSerializer):
         return ids[index + 1]
 
     def validate(self, attrs):
+        """Require a video source, taking existing values into account on PATCH."""
         youtube_video_id = attrs.get("youtube_video_id", getattr(self.instance, "youtube_video_id", None))
         lecture_video = attrs.get("lecture_video", getattr(self.instance, "lecture_video", None))
         if not youtube_video_id and not lecture_video:
@@ -84,6 +92,8 @@ class LectureSerializer(serializers.ModelSerializer):
 
 
 class CourseSerializer(serializers.ModelSerializer):
+    """Course card: metadata and totals, without the lessons themselves."""
+
     cover_image_url = serializers.SerializerMethodField()
     lesson_count = serializers.SerializerMethodField()
     total_seconds = serializers.SerializerMethodField()
@@ -98,6 +108,7 @@ class CourseSerializer(serializers.ModelSerializer):
         ]
 
     def get_cover_image_url(self, obj: Course) -> str:
+        """Absolute cover URL, or "" when there is no cover."""
         return absolute_url(self, obj.cover_image)
 
     # The view prefetches `lectures`, so these three read the already-loaded
@@ -105,16 +116,21 @@ class CourseSerializer(serializers.ModelSerializer):
     # properties would call .count()/.all() on the manager and re-query per
     # course instead.
     def get_lesson_count(self, obj: Course) -> int:
+        """Number of lessons, from the prefetched rows."""
         return len(obj.lectures.all())
 
     def get_total_seconds(self, obj: Course) -> int:
+        """Combined lesson duration in seconds."""
         return sum(lecture.duration_seconds for lecture in obj.lectures.all())
 
     def get_total_views(self, obj: Course) -> int:
+        """Combined view count of all lessons."""
         return sum(lecture.views_count for lecture in obj.lectures.all())
 
 
 class CourseDetailSerializer(CourseSerializer):
+    """A course with all of its lessons in player order."""
+
     lectures = LectureSerializer(many=True, read_only=True)
 
     class Meta(CourseSerializer.Meta):

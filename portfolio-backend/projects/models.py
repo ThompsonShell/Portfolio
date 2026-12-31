@@ -3,6 +3,8 @@ from cloudinary.models import CloudinaryField
 
 
 class Project(models.Model):
+    """Deprecated: superseded by `works.Work`, kept for the old API."""
+
     CATEGORY_CHOICES = [
         ("backend", "Backend"),
         ("frontend", "Frontend"),
@@ -33,4 +35,5 @@ class Project(models.Model):
         ordering = ["order", "-created_at"]
 
     def __str__(self) -> str:
+        """Project title, as shown in the admin."""
         return self.title

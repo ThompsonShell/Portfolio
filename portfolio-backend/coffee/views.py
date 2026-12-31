@@ -1,9 +1,14 @@
+import logging
+
 from django.core.mail import send_mail
 from django.conf import settings
+from django.utils import timezone
 from rest_framework import mixins, viewsets
 from rest_framework.permissions import AllowAny
 from .models import CoffeeRequest
 from .serializers import CoffeeRequestSerializer
+
+logger = logging.getLogger(__name__)
 
 
 class CoffeeRequestViewSet(mixins.CreateModelMixin, viewsets.GenericViewSet):
@@ -13,18 +18,29 @@ class CoffeeRequestViewSet(mixins.CreateModelMixin, viewsets.GenericViewSet):
     permission_classes = [AllowAny]
 
     def perform_create(self, serializer):
-        instance = serializer.save()
-        
-        # Send notification email
-        subject = f"☕ New Coffee Request from {instance.name}"
+        """Save the request, then notify the site owner."""
+        self._notify_owner(serializer.save())
+
+    def _notify_owner(self, instance: CoffeeRequest) -> None:
+        """Email the request to ADMIN_NOTIFICATION_EMAIL.
+
+        The request is already saved, so a mail failure is logged rather than
+        shown to the visitor.
+        """
+        if not settings.ADMIN_NOTIFICATION_EMAIL:
+            return
+
+        # Mail headers may not contain line breaks, but a submitted name can.
+        name = " ".join(instance.name.split())
+        when = timezone.localtime(instance.preferred_datetime)
         message = f"""
 You have a new coffee meeting request!
 
 Details:
 --------
-Name: {instance.name}
+Name: {name}
 Email: {instance.email}
-Date/Time: {instance.preferred_datetime:%Y-%m-%d %H:%M}
+Date/Time: {when:%Y-%m-%d %H:%M} ({settings.TIME_ZONE})
 Location: {instance.location}
 
 Topic:
@@ -35,12 +51,10 @@ Sent from ThompsonShell Portfolio
 """
         try:
             send_mail(
-                subject,
+                f"☕ New Coffee Request from {name}",
                 message,
                 settings.DEFAULT_FROM_EMAIL,
                 [settings.ADMIN_NOTIFICATION_EMAIL],
-                fail_silently=True,
             )
         except Exception:
-            # We don't want to fail the request if email fails (e.g. SMTP not configured)
-            pass
+            logger.exception("Could not send the notification for coffee request %s", instance.pk)

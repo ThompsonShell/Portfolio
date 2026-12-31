@@ -16,6 +16,7 @@ const VideoPlayer = dynamic(() => import("@/components/lectures/VideoPlayer"), {
   ssr: false,
 });
 
+/** /lectures/<id> — video player with the course playlist. */
 export default function LectureDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { t, locale } = useLanguage();
@@ -35,7 +36,8 @@ export default function LectureDetailPage() {
       .then((data) => {
         if (!active) return;
         setLecture(data);
-        setViews(data.views_count);
+        // The view request may already have answered with a newer total.
+        setViews((current) => Math.max(current, data.views_count));
       })
       .catch(() => active && setLecture(null))
       .finally(() => active && setLoading(false));
@@ -49,6 +51,7 @@ export default function LectureDetailPage() {
   useEffect(() => {
     if (!id) return;
     let active = true;
+    setViews(0);
     registerLectureView(id)
       .then((res) => active && setViews(res.views_count))
       .catch(() => {

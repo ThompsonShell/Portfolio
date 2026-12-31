@@ -1,3 +1,4 @@
+/** Placeholder shown while content loads. */
 export default function Skeleton({ className = "" }: { className?: string }) {
   return (
     <div

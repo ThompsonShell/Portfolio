@@ -31,6 +31,7 @@ class VideoUploadSerializer(serializers.ModelSerializer):
         read_only_fields = fields
 
     def get_file_url(self, obj: VideoUpload) -> str | None:
+        """URL of the finished file, or None while it is still uploading."""
         if not obj.storage_path:
             return None
         request = self.context.get("request")

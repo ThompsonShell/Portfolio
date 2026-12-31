@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   },
 };
 
+/** Shell shared by every page: language context, navigation and footer. */
 export default function RootLayout({
   children,
 }: {

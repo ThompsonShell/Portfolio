@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 
+/** Site-wide 404 page. */
 export default function NotFound() {
   const { t } = useLanguage();
 

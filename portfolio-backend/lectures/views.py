@@ -9,15 +9,19 @@ from .serializers import CourseDetailSerializer, CourseSerializer, LectureSerial
 
 
 class LectureViewSet(ViewCountMixin, viewsets.ModelViewSet):
+    """/api/lectures/ — public to read, admin-only to change."""
+
     serializer_class = LectureSerializer
     view_content_type = "lecture"
 
     def get_permissions(self):
+        """Let anyone read and register views; everything else needs an admin."""
         if self.action in ("list", "retrieve", "register_view"):
             return [AllowAny()]
         return [IsAdminUser()]
 
     def get_queryset(self):
+        """Apply the `?category=`, `?course=` and `?search=` filters."""
         qs = Lecture.objects.select_related("course")
         params = self.request.query_params
 
@@ -37,10 +41,13 @@ class LectureViewSet(ViewCountMixin, viewsets.ModelViewSet):
 
 
 class CourseViewSet(viewsets.ReadOnlyModelViewSet):
+    """/api/courses/ — read-only list and detail by slug."""
+
     permission_classes = [AllowAny]
     lookup_field = "slug"
 
     def get_queryset(self):
+        """Apply `?category=` and `?featured`, prefetching only the lesson data needed."""
         # The list serializer only ever reads duration/views off each lesson, so
         # the card view prefetches just those columns. The detail view serializes
         # the lessons in full, so it prefetches whole rows in player order.
@@ -68,4 +75,5 @@ class CourseViewSet(viewsets.ReadOnlyModelViewSet):
         return qs
 
     def get_serializer_class(self):
+        """Include the lessons only on the detail endpoint."""
         return CourseDetailSerializer if self.action == "retrieve" else CourseSerializer
