@@ -11,8 +11,8 @@ Live canvas: https://claude.ai/artifact/WF2o8xZo5oZyqHM4PfyRnP (page "Kurslar va
 | `Kurslar-Zona.dc.html` | 51-zona list, desktop |
 | `Kurslar-Zona-Ichi.dc.html` | Challenge page, desktop |
 | `Kurslar-*mobil.dc.html` | 390 px mobile views of the pages above |
-| `media/` | Images and videos used by the prototype |
-| `media/assets.json` | Maps each `/_blob/...` address in `Kurslar.dc.html` to its file in `media/` |
+| `assets/` | Images and videos used by the prototype |
+| `assets/map.json` | Maps each `/_blob/...` address in `Kurslar.dc.html` to its file in `assets/` |
 
 All pages live in `Kurslar.dc.html`; the other files only open it in a given state and width.
 
