@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Darslar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;600;800&amp;display=swap">
+<style>
+body{margin:0;background:#F5F5F4}
+a{color:#0A0A0A}a:hover{color:#57534E}
+button{font:inherit}
+h1,h2,h3{letter-spacing:-0.03em}
+.pg{container-type:inline-size}
+.navlink:hover{color:#0A0A0A !important;background:#EAE8E6}
+.btn-dark:hover{background:#27272A !important;color:#FFFFFF !important}
+.menu{display:none}.menu summary{list-style:none}.menu summary::-webkit-details-marker{display:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #7C3AED;outline-offset:3px}
+@container (max-width:860px){.nav-links{display:none !important}.menu{display:block}}
+.pg{color:#0A0A0A;background:#F5F5F4}.navlink:hover{color:#0A0A0A !important;background:#E7E5E4}
+.h1{margin:0;font-size:clamp(60px,9cqi,132px);line-height:.92;font-weight:800;letter-spacing:-.065em}
+.h2{margin:0;font-size:clamp(38px,4.6cqi,68px);line-height:1.04;font-weight:800;letter-spacing:-.05em;text-align:center;text-wrap:balance}
+.h3{margin:0 0 10px;font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.03em}
+.ld{margin:0;font-size:19px;line-height:1.55;max-width:500px;text-wrap:pretty}.sub{margin:14px auto 0;max-width:560px;font-size:18px;line-height:1.55;color:#57534E;text-align:center;text-wrap:balance}.pp{margin:0;font-size:18px;line-height:1.6;max-width:560px;text-wrap:pretty}
+.lh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 60px;padding:44px 0 36px}
+.cn{display:flex;justify-content:space-between;align-items:center;gap:20px 40px;padding:24px 24px 24px 28px;border-radius:12px;background:#0A0A0A;color:#FFFFFF;margin-bottom:28px}.cnt{margin:2px 0 0;font-size:26px;line-height:1.25;font-weight:700;letter-spacing:-.03em}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;padding:0 24px;border:0;border-radius:8px;background:#0A0A0A;color:#FFFFFF;font-size:17px;font-weight:600;cursor:pointer;transition:background .2s}.btn:hover{background:#34302C}.wt{width:auto;flex:none;background:#FFFFFF;color:#0A0A0A}.wt:hover{background:#E7E5E4}.big{width:auto;display:inline-flex;min-height:62px;padding:0 34px;font-size:19px;background:#FFFFFF;color:#0A0A0A}.big:hover{background:#E7E5E4}
+.chs,.tabs{display:flex;flex-wrap:wrap;gap:8px}.chs{margin-bottom:22px}.tabs{justify-content:center;margin:26px 0 30px}
+.chp{min-height:46px;padding:0 20px;border:1px solid #CFCAC5;border-radius:999px;background:transparent;color:#0A0A0A;font-size:16px;font-weight:500;cursor:pointer}.chp:hover{border-color:#0A0A0A}.chp[aria-pressed="true"]{background:#0A0A0A;border-color:#0A0A0A;color:#FFFFFF}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-bottom:88px}
+.cd{flex-direction:column;border-radius:12px;overflow:hidden;background:#FFFFFF;border:1px solid #E4E1DD}
+.cv{position:relative;aspect-ratio:16/10;overflow:hidden}.sv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 50%}
+.cv .sv{filter:blur(9px);transform:scale(1.09);transition:filter .7s ease,transform .9s ease}.cv.foc .sv,.cd:focus-within .sv{filter:blur(0);transform:scale(1)}
+.cv.dr .sv{inset:auto;left:-2%;bottom:-14%;width:152%;height:152%;object-position:50% 50%}
+.ct{position:absolute;left:22px;top:20px;margin:0;max-width:58%;font-size:clamp(27px,2.5cqi,36px);line-height:1.06;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
+.cb{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}.cs{margin:0;font-size:18px;line-height:1.45;font-weight:500;text-wrap:pretty}.cm{margin:6px 0 18px;font-size:16px;color:#57534E}.cb .btn{margin-top:auto}
+.pr{height:6px;border-radius:3px;background:#E7E5E4;margin:-6px 0 18px;overflow:hidden}.pr i{display:block;height:100%;background:#7C3AED}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px 60px;padding-bottom:88px}
+.hero{position:relative;overflow:hidden}.hm{position:absolute;inset:0;filter:blur(0);animation:foc 1.5s cubic-bezier(.3,0,.2,1) both}@keyframes foc{from{filter:blur(26px);transform:scale(1.07)}to{filter:blur(0);transform:scale(1)}}
+.hm .sv,.he{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 72%}.he{opacity:0;transition:opacity .5s}.he.on{opacity:1}.hm.dr .sv{inset:auto;left:0;bottom:-12%;width:140%;height:128%;object-position:50% 70%}
+.hi{position:relative;min-height:730px;padding-top:26px;padding-bottom:56px;display:flex;flex-direction:column;align-items:flex-start}
+.bk{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 0;border:0;background:none;color:inherit;font-size:16px;font-weight:600;cursor:pointer}.bk:hover{text-decoration:underline;text-underline-offset:4px}
+.ht{margin:auto 0 0;padding-top:24px;max-width:680px;font-size:clamp(50px,7.2cqi,106px);line-height:.95;font-weight:800;letter-spacing:-.06em;text-wrap:balance}.hs2{margin:22px 0 0;max-width:470px;font-size:22px;line-height:1.4;font-weight:500;text-wrap:balance}.hmeta{margin:6px 0 26px;font-size:17px}
+.fm{width:100%;max-width:430px;box-sizing:border-box;padding:22px;border-radius:12px;background:#FFFFFF;color:#0A0A0A}.lb{display:block;margin-bottom:6px;font-size:16px;font-weight:600}.fw{display:flex;align-items:center;gap:4px;height:54px;padding:0 14px;border:1.5px solid;border-radius:8px;margin-bottom:16px;background:#FFFFFF}.fw input{flex:1;min-width:0;height:100%;border:0;background:none;font:inherit;font-size:18px;color:#0A0A0A;outline:none}.fw:focus-within{outline:2px solid #7C3AED;outline-offset:2px}.er{margin:-10px 0 14px;font-size:15px;line-height:1.4;color:#B42318}
+.sec{padding-top:100px;padding-bottom:100px}.ba{display:grid;grid-template-columns:1fr 1fr;gap:20px}.bc{position:relative;min-height:440px;border-radius:12px;overflow:hidden;padding:30px 32px;box-sizing:border-box}.bm{position:absolute;inset:0}.bl{filter:blur(16px);transform:scale(1.14)}.bi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 100%}.bi.dr{inset:auto;left:12%;bottom:0;width:118%;height:100%;object-position:50% 100%;left:-4%;width:150%}
+.bh{position:relative;margin:0 0 10px;font-size:40px;line-height:1.05;font-weight:800;letter-spacing:-.05em}.bp{position:relative;margin:0;max-width:330px;font-size:20px;line-height:1.45;font-weight:500;text-wrap:pretty}
+.dk{background:#0A0A0A;color:#FFFFFF;padding:96px 0 104px;overflow:hidden}.dk .sub{color:#C9C4BF}
+.stg{position:relative;width:340px;height:604px;margin:44px auto 0;--u:1px}.cl{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#1C1917;transition:transform .55s cubic-bezier(.3,0,.1,1),opacity .4s}.ci{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .6s,transform 7s linear}.cl::after{content:"";position:absolute;inset:0 0 auto;height:170px;background:linear-gradient(#0A0A0AB3,#0A0A0A00);pointer-events:none}
+.ch{position:absolute;z-index:2;left:16px;right:96px;top:30px;display:flex;align-items:center;gap:10px;font-size:17px;line-height:1.25;font-weight:600}.av{flex:none;width:36px;height:36px;border-radius:50%;background:#7C3AED;display:grid;place-items:center;font-weight:800;font-size:15px}.ck{position:absolute;inset:0;z-index:3;border:0;background:none;cursor:pointer}
+.top{position:absolute;z-index:20;inset:0 0 auto;pointer-events:none}.bars{display:flex;gap:5px;padding:12px 14px 0}.bars span{flex:1;height:3px;border-radius:2px;background:#FFFFFF59;overflow:hidden}.pb{display:block;height:100%;width:100%;background:#FFFFFF;transform:scaleX(0);transform-origin:0 50%}.ctl{display:flex;justify-content:flex-end;padding:11px 6px}.ctl button{pointer-events:auto;width:44px;height:44px;border:0;background:none;color:#FFFFFF;display:grid;place-items:center;cursor:pointer}
+.acc{max-width:940px;margin:40px auto 0;display:flex;flex-direction:column;gap:12px;padding:0 20px}.mo{border:1px solid #D6D3D1;border-radius:12px;background:#FFFFFF;overflow:hidden}.mh,.lr{display:flex;align-items:center;gap:16px;width:100%;border:0;background:none;color:#0A0A0A;text-align:left;cursor:pointer}.mh{min-height:72px;padding:0 24px;font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.02em}.mh:hover{background:#FAFAF9}.mc{margin-left:auto;font-size:16px;font-weight:400;letter-spacing:0;color:#57534E;white-space:nowrap}.chv{flex:none;transition:transform .25s}
+.ls{flex-direction:column;border-top:1px solid #E7E5E4;padding:8px 0}.lr{min-height:64px;padding:8px 24px;font-size:18px;line-height:1.35;font-weight:500}.lr:hover{background:#FAFAF9}.li{flex:none;width:44px;height:44px;border-radius:8px;display:grid;place-items:center}
+.pv{position:relative;margin:8px 24px 18px;aspect-ratio:16/9;border-radius:10px;overflow:hidden}.pv img{width:100%;height:100%;object-fit:cover;display:block}.pvb{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:8px;min-height:50px;padding:0 18px;border-radius:8px;background:#FFFFFF;color:#0A0A0A;font-weight:600}
+.dg{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:4px 24px 24px}.dt{display:flex;align-items:center;justify-content:center;gap:7px;min-height:54px;border-radius:8px;background:#F0EEEC;color:#57534E;font-size:16px;font-weight:600}
+.prg{border-top:0}.au{display:grid;grid-template-columns:1.5fr 1fr;border-radius:14px;overflow:hidden;background:#0A0A0A;color:#FFFFFF}.at{padding:60px 56px}.ar{margin:14px 0 30px;max-width:500px;font-size:20px;line-height:1.5;color:#D6D3D1;text-wrap:pretty}.at ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}.at li{display:grid;gap:1px;font-size:17px;color:#C9C4BF}.at a{justify-self:start;font-size:20px;font-weight:700;color:#FFFFFF;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.at a:hover{color:#C4B5FD}.ai{position:relative;min-height:320px;overflow:hidden}.ai img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:57% 50%}
+.nt{margin:28px auto 0;max-width:720px;font-size:17px;line-height:1.6;text-align:center;color:#57534E;text-wrap:balance}
+.zn{color:#F6F1EC;background:#14100D}.zn header{background:#14100D !important;border-color:#2E2621 !important}.zn .navlink{color:#C4BAB1 !important}.zn .navlink:hover{color:#FFFFFF !important;background:#2A221D}.zn .navlink[aria-current]{background:#31234F !important;color:#D6C8FF !important}.zn header [role=group]{background:#1F1814 !important;border-color:#3A302A !important}.zn header [role=group] button[aria-pressed=false]{color:#C4BAB1 !important}.zn .btn-dark{background:#F6F1EC !important;color:#14100D !important}.zn .menu summary{color:#F6F1EC !important;border-color:#4A3F38 !important}.zn .menu div{background:#1F1814 !important;border-color:#3A302A !important}.zn footer{border-color:#2E2621 !important}.zn footer div{color:#B3A89F !important}
+.zn .cd{background:#1F1814;border-color:#332A24}.zn .cm,.zn .sub,.zn .mc,.zn .nt{color:#B9AEA5}.zn .btn{background:#F6F1EC;color:#14100D}.zn .btn:hover{background:#FFFFFF}.zn .fm .btn{background:#14100D;color:#FFFFFF}.zn .fm .btn:hover{background:#3A302A}
+.zn .chp{color:#F6F1EC;border-color:#5A4D45}.zn .chp:hover{border-color:#F6F1EC}.zn .chp[aria-pressed="true"]{background:#F6F1EC;border-color:#F6F1EC;color:#14100D}
+.zn .dk{background:#0B0807}.zn .mo{background:#1F1814;border-color:#332A24}.zn .mh{color:#F6F1EC}.zn .mh:hover{background:#271F1A}.zn .dt{background:#2B231E;color:#CFC4BB}.zn .au{background:#1F1814}
+.hal{position:relative;overflow:hidden;margin-bottom:36px}.hx{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:20px 60px;padding-top:44px;pointer-events:none}.hx .ld{padding-top:12px;color:#DDD3CA}
+.hsc{position:relative;margin-top:-5.5cqi}.hsi{position:relative;aspect-ratio:18/7;transform-origin:var(--x,50%) 60%;transition:transform .75s cubic-bezier(.6,0,.3,1),opacity .6s .15s}.hsi.zo{transform:scale(3.4);opacity:0}
+.yv,.ye{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(#0000,#000 26%,#000 90%,#0000);mask-image:linear-gradient(#0000,#000 26%,#000 90%,#0000)}.ye{opacity:0;transition:opacity .5s}.ye.on{opacity:1}
+.dim{position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none;background:linear-gradient(90deg,#14100DD9 calc(var(--x,50%) - 9%),#14100D00 calc(var(--x,50%) - 6%),#14100D00 calc(var(--x,50%) + 6%),#14100DD9 calc(var(--x,50%) + 9%));-webkit-mask-image:linear-gradient(#0000 18%,#000 34%);mask-image:linear-gradient(#0000 18%,#000 34%)}.dim.on{opacity:1}
+.dh{position:absolute;top:31%;height:52.5%;width:11.4%;transform:translateX(-50%);border:0;border-radius:4px;background:none;color:#FFFFFF;cursor:pointer}.dh span{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,6px);width:210px;font-size:20px;line-height:1.15;font-weight:700;letter-spacing:-.03em;opacity:0;transition:opacity .25s,transform .25s;text-wrap:balance;pointer-events:none;text-shadow:0 0 16px #14100D,0 0 6px #14100D}.dh b{display:block;margin-top:3px;font-size:16px;font-weight:500;letter-spacing:0;color:#DDD3CA}.dh:hover span,.dh:focus-visible span{opacity:1;transform:translate(-50%,0)}
+.stp{padding-bottom:100px;max-width:1100px;margin:0 auto}.stp ol{list-style:none;counter-reset:s;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 44px}.stp li{counter-increment:s;padding-top:20px;border-top:1px solid #4A3F38}.stp .h3::before{content:counter(s) ". "}.stp p{margin:0;font-size:18px;line-height:1.55;color:#CFC4BB;text-wrap:pretty}
+@container (max-width:1100px){.gr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:760px){.hal{margin-bottom:26px}.hx{display:block;padding-top:26px}.hx .ld{padding-top:0}.hsc{margin-top:-34px;overflow-x:auto;scrollbar-width:none}.hsc::-webkit-scrollbar{display:none}.hsi{height:390px;width:1003px}.dh span{opacity:1;transform:translate(-50%,0);width:150px;font-size:18px}.stp{padding-bottom:64px}.stp ol{grid-template-columns:1fr;margin-top:28px}.lh{display:block;padding:26px 0 24px}.ld{margin-top:14px;font-size:18px}.cn{display:block;padding:20px}.cn .btn{width:100%;margin-top:16px}.cnt{font-size:22px}.chs{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 20px;padding:2px 20px;scrollbar-width:none}.chp{flex:none}.gr{grid-template-columns:1fr;gap:18px;padding-bottom:56px}.ct{font-size:33px}.two{grid-template-columns:1fr;padding-bottom:56px}
+.hi{min-height:740px;box-sizing:border-box;padding-top:12px;padding-bottom:24px}.ht{margin:10px 0 0;padding:0}.hs2{font-size:19px;margin-top:14px;max-width:300px}.hmeta{margin-bottom:20px}.big{width:100%}.hm .sv,.he{inset:auto;left:0;bottom:0;height:46%;object-position:90% 100%;-webkit-mask-image:linear-gradient(#0000,#000 24%);mask-image:linear-gradient(#0000,#000 24%)}.hm.dr .sv{inset:auto;left:0;bottom:0;width:100%;height:46%;object-position:50% 100%}.fm{margin-top:12px}
+.sec{padding-top:64px;padding-bottom:64px}.ba{grid-template-columns:1fr;gap:14px}.bc{min-height:430px;padding:22px}.bi{inset:auto;left:0;bottom:0;height:68%;object-position:88% 100%;-webkit-mask-image:linear-gradient(#0000,#000 24%);mask-image:linear-gradient(#0000,#000 24%)}.bi.dr{left:0;width:100%;height:72%;object-position:52% 100%}.bh{font-size:34px}.bp{font-size:18px;max-width:300px}.tabs{margin:22px 0}.sub{padding:0 20px}.dk{padding:64px 0 72px}.stg{width:288px;height:512px;margin-top:32px}.ch{left:14px;font-size:16px;gap:8px}.av{width:32px;height:32px}
+.acc{margin-top:28px}.mh{min-height:66px;padding:0 16px;font-size:19px;gap:10px}.lr{padding:8px 16px;gap:12px;font-size:17px}.pv{margin:8px 16px 16px}.pvb{left:10px;bottom:10px;font-size:15px}.dg{grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 16px 16px}.au{grid-template-columns:1fr}.at{padding:32px 22px 36px}.ai{min-height:300px}}
+@media (prefers-reduced-motion:reduce){.hsi,.ye,.dim,.dh span{transition:none}.hm{animation:none}.cl,.ci,.cv .sv{transition:none}}
+</style>
+</helmet>
+<div class="pg {{zn}}" style="font-family: 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.6; position: relative">
+<sc-if value="{{isK}}" hint-placeholder-val="{{ true }}">
+<header style="position: relative; z-index: 10; background: #F5F5F4; border-bottom: 1px solid #E7E5E4">
+<nav aria-label="Asosiy menyu" style="max-width: 1400px; margin: 0 auto; padding: 8px 20px; box-sizing: border-box; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 8px 16px">
+<a href="https://asilbek.me/" aria-label="asilbek, bosh sahifa" style="width: 36px; height: 36px; border-radius: 10px; background: #7C3AED; color: #FFFFFF; display: grid; place-items: center; font-weight: 800; font-size: 15px; text-decoration: none">A</a>
+<div class="nav-links" style="display: flex; align-items: center; gap: 4px">
+<a class="navlink" href="https://asilbek.me/" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Bosh sahifa</a>
+<a class="navlink" href="https://asilbek.me/blog" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Blog</a>
+<a class="navlink" href="Kurslar.dc.html" onClick="{{goK}}" aria-current="page" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; background: #EDE9FE; color: #6D28D9">Darslar</a>
+<a class="navlink" href="https://asilbek.me/works" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Ishlar</a>
+<a class="navlink" href="https://asilbek.me/mentors" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Ustozlar</a>
+<a class="navlink" href="https://asilbek.me/devops" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">DevOps</a>
+<a class="navlink" href="Kurslar.dc.html" onClick="{{goZ}}" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">51-zona</a>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<div role="group" aria-label="Til" style="display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid #E7E5E4; background: #FFFFFF">
+<button type="button" aria-pressed="true" style="min-height: 38px; min-width: 42px; padding: 0 10px; border: 0; border-radius: 999px; background: #7C3AED; color: #FFFFFF; font-size: 12px; font-weight: 800; cursor: pointer">UZ</button>
+<button type="button" aria-pressed="false" style="min-height: 38px; min-width: 42px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: #5F5F67; font-size: 12px; font-weight: 800; cursor: pointer">EN</button>
+</div>
+<a class="btn-dark" href="https://asilbek.me/coffee" style="min-height: 44px; padding: 0 18px; border-radius: 12px; background: #0A0A0A; color: #FFFFFF; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none">Qahva</a>
+<details class="menu" style="position: relative">
+<summary aria-label="Menyu" style="width: 44px; height: 44px; box-sizing: border-box; border: 1px solid #D6D3D1; border-radius: 12px; display: grid; place-items: center; cursor: pointer; color: #0A0A0A"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></summary>
+<div style="position: absolute; right: 0; top: 52px; width: 220px; padding: 8px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E7E5E4; box-shadow: 0 12px 32px rgba(10,10,10,.14)">
+<a class="navlink" href="https://asilbek.me/" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Bosh sahifa</a>
+<a class="navlink" href="https://asilbek.me/blog" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Blog</a>
+<a class="navlink" href="Kurslar.dc.html" onClick="{{goK}}" aria-current="page" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; background: #EDE9FE; color: #6D28D9">Darslar</a>
+<a class="navlink" href="https://asilbek.me/works" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Ishlar</a>
+<a class="navlink" href="https://asilbek.me/mentors" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Ustozlar</a>
+<a class="navlink" href="https://asilbek.me/devops" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">DevOps</a>
+<a class="navlink" href="Kurslar.dc.html" onClick="{{goZ}}" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">51-zona</a>
+</div>
+</details>
+</div>
+</nav>
+</header>
+</sc-if><sc-if value="{{isZ}}" hint-placeholder-val="{{ false }}">
+<header style="position: relative; z-index: 10; background: #F5F5F4; border-bottom: 1px solid #E7E5E4">
+<nav aria-label="Asosiy menyu" style="max-width: 1400px; margin: 0 auto; padding: 8px 20px; box-sizing: border-box; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 8px 16px">
+<a href="https://asilbek.me/" aria-label="asilbek, bosh sahifa" style="width: 36px; height: 36px; border-radius: 10px; background: #7C3AED; color: #FFFFFF; display: grid; place-items: center; font-weight: 800; font-size: 15px; text-decoration: none">A</a>
+<div class="nav-links" style="display: flex; align-items: center; gap: 4px">
+<a class="navlink" href="https://asilbek.me/" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Bosh sahifa</a>
+<a class="navlink" href="https://asilbek.me/blog" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Blog</a>
+<a class="navlink" href="Kurslar.dc.html" onClick="{{goK}}" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Darslar</a>
+<a class="navlink" href="https://asilbek.me/works" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Ishlar</a>
+<a class="navlink" href="https://asilbek.me/mentors" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Ustozlar</a>
+<a class="navlink" href="https://asilbek.me/devops" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">DevOps</a>
+<a class="navlink" href="Kurslar.dc.html" onClick="{{goZ}}" aria-current="page" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; background: #EDE9FE; color: #6D28D9">51-zona</a>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<div role="group" aria-label="Til" style="display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid #E7E5E4; background: #FFFFFF">
+<button type="button" aria-pressed="true" style="min-height: 38px; min-width: 42px; padding: 0 10px; border: 0; border-radius: 999px; background: #7C3AED; color: #FFFFFF; font-size: 12px; font-weight: 800; cursor: pointer">UZ</button>
+<button type="button" aria-pressed="false" style="min-height: 38px; min-width: 42px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: #5F5F67; font-size: 12px; font-weight: 800; cursor: pointer">EN</button>
+</div>
+<a class="btn-dark" href="https://asilbek.me/coffee" style="min-height: 44px; padding: 0 18px; border-radius: 12px; background: #0A0A0A; color: #FFFFFF; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none">Qahva</a>
+<details class="menu" style="position: relative">
+<summary aria-label="Menyu" style="width: 44px; height: 44px; box-sizing: border-box; border: 1px solid #D6D3D1; border-radius: 12px; display: grid; place-items: center; cursor: pointer; color: #0A0A0A"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></summary>
+<div style="position: absolute; right: 0; top: 52px; width: 220px; padding: 8px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E7E5E4; box-shadow: 0 12px 32px rgba(10,10,10,.14)">
+<a class="navlink" href="https://asilbek.me/" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Bosh sahifa</a>
+<a class="navlink" href="https://asilbek.me/blog" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Blog</a>
+<a class="navlink" href="Kurslar.dc.html" onClick="{{goK}}" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Darslar</a>
+<a class="navlink" href="https://asilbek.me/works" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Ishlar</a>
+<a class="navlink" href="https://asilbek.me/mentors" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">Ustozlar</a>
+<a class="navlink" href="https://asilbek.me/devops" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #5F5F67">DevOps</a>
+<a class="navlink" href="Kurslar.dc.html" onClick="{{goZ}}" aria-current="page" style="min-height: 44px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; background: #EDE9FE; color: #6D28D9">51-zona</a>
+</div>
+</details>
+</div>
+</nav>
+</header>
+</sc-if>
+<main><sc-if value="{{listK}}" hint-placeholder-val="{{ true }}">
+<div style="max-width: 1360px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box"><header class="lh"><h1 class="h1">Darslar</h1><p class="ld">Noldan boshlab, o'z loyihangizgacha. Hamma darslar ochiq. Birinchi marta kelgan bo'lsangiz, Python'dan boshlang.</p></header><section class="cn" aria-label="To'xtagan joyingiz"><div><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #D6D3D1">To'xtagan joyingiz: Ma'lumotlar bazasi</p><p class="cnt">4-dars. Shartlar bilan qidirish</p></div><button type="button" class="btn wt" onClick="{{k1}}">Davom ettirish</button></section><div class="chs" role="group" aria-label="Yo'nalish"><button type="button" class="chp" aria-pressed="{{f0p}}" onClick="{{f0}}">Hammasi</button><button type="button" class="chp" aria-pressed="{{f1p}}" onClick="{{f1}}">Backend</button><button type="button" class="chp" aria-pressed="{{f2p}}" onClick="{{f2}}">Frontend</button><button type="button" class="chp" aria-pressed="{{f3p}}" onClick="{{f3}}">Database</button><button type="button" class="chp" aria-pressed="{{f4p}}" onClick="{{f4}}">DevOps</button><button type="button" class="chp" aria-pressed="{{f5p}}" onClick="{{f5}}">Algoritmlar</button></div>
+<div class="gr"><article class="cd" style="display: {{k0d}}" onMouseEnter="{{over}}" onMouseLeave="{{out}}"><div class="cv" style="background: #0F3A6B; color: #FFFFFF"><video class="sv " preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/2335aae0bf1ddbd9498e2829622f41e6" src="/_blob/8cbc9e640eab2df29c224b1727dbe03e"></video><h3 class="ct">Python noldan</h3></div>
+<div class="cb"><p class="cs">Birinchi dasturingizni o'zingiz yozasiz.</p><p class="cm">9 ta dars</p><button type="button" class="btn" onClick="{{k0}}" aria-label="Python noldan: Kursga o'tish">Kursga o'tish</button></div></article><article class="cd" style="display: {{k1d}}" onMouseEnter="{{over}}" onMouseLeave="{{out}}"><div class="cv" style="background: #3B2448; color: #FFFFFF"><video class="sv " preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/844c362168db024546c55159369f201d" src="/_blob/610b6d0a0861bd76ceb059e09a89d364"></video><h3 class="ct">Ma'lumotlar bazasi</h3></div>
+<div class="cb"><p class="cs">Jadval tuzib, kerakli ma'lumotni SQL bilan topasiz.</p><p class="cm">8 ta dars, 3 tasi ko'rildi</p><div class="pr" role="img" aria-label="8 darsdan 3 tasi ko'rilgan"><i style="width: 38%"></i></div><button type="button" class="btn" onClick="{{k1}}" aria-label="Ma'lumotlar bazasi: Davom ettirish">Davom ettirish</button></div></article><article class="cd" style="display: {{k2d}}" onMouseEnter="{{over}}" onMouseLeave="{{out}}"><div class="cv" style="background: #A8331A; color: #FFFFFF"><video class="sv " preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/163dfd3bce6ad2d0524aeef6bf30da4f" src="/_blob/1b121c41819ddb5a5f40187be9b58f26"></video><h3 class="ct">HTML va CSS</h3></div>
+<div class="cb"><p class="cs">Telefonda ham yaxshi ko'rinadigan sahifa yig'asiz.</p><p class="cm">6 ta dars</p><button type="button" class="btn" onClick="{{k2}}" aria-label="HTML va CSS: Kursga o'tish">Kursga o'tish</button></div></article><article class="cd" style="display: {{k3d}}" onMouseEnter="{{over}}" onMouseLeave="{{out}}"><div class="cv" style="background: #10382B; color: #FFFFFF"><video class="sv " preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/6569cce72116fcbe872a5ff11fba2716" src="/_blob/5fb2c838ea7806c5280ba0ee91bf3cbb"></video><h3 class="ct">Django REST API</h3></div>
+<div class="cb"><p class="cs">Ilovangiz uchun o'z API'ingizni yozasiz.</p><p class="cm">9 ta dars</p><button type="button" class="btn" onClick="{{k3}}" aria-label="Django REST API: Kursga o'tish">Kursga o'tish</button></div></article><article class="cd" style="display: {{k4d}}" onMouseEnter="{{over}}" onMouseLeave="{{out}}"><div class="cv" style="background: #6C9CB4; color: #0A0A0A"><video class="sv " preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/72054605b995c772feb975957cc8772e" src="/_blob/fc8f1600ab323da92474749c536424f4"></video><h3 class="ct">Docker amaliyotda</h3></div>
+<div class="cb"><p class="cs">Loyihangiz istalgan serverda bir xil ishga tushadi.</p><p class="cm">7 ta dars</p><button type="button" class="btn" onClick="{{k4}}" aria-label="Docker amaliyotda: Kursga o'tish">Kursga o'tish</button></div></article><article class="cd" style="display: {{k5d}}" onMouseEnter="{{over}}" onMouseLeave="{{out}}"><div class="cv" style="background: #C48A2A; color: #0A0A0A"><video class="sv " preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/23f3d0bac766f9e3440d0d8af788d709" src="/_blob/530cb010106346c95100f55a16e31279"></video><h3 class="ct">Algoritmlarga kirish</h3></div>
+<div class="cb"><p class="cs">Yechim tezligini baholab, tezrog'ini tanlaysiz.</p><p class="cm">7 ta dars</p><button type="button" class="btn" onClick="{{k5}}" aria-label="Algoritmlarga kirish: Kursga o'tish">Kursga o'tish</button></div></article></div></div>
+</sc-if><sc-if value="{{listZ}}" hint-placeholder-val="{{ false }}">
+<section class="hal" aria-label="Olti eshik, har birining ortida bitta challenge"><div class="hx" style="max-width: 1360px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box"><h1 class="h1">51-zona</h1><p class="ld">Har eshik ortida bitta yopiq challenge: kunlik vazifalar va mening videolarim. Ichini faqat men ruxsat bergan odam ko'radi.</p></div>
+<div class="hsc"><div class="hsi"><video class="yv" preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/3c4cac023e7f1235df82ff9bd50631b4" src="/_blob/eb741554d180267c7ce50985835e1132"></video><img class="ye" src="/_blob/a9f8b171cab6f75fd211d7980c7eec1f" alt=""><i class="dim"></i><button type="button" class="dh" data-i="0" style="left: 8.2%" onClick="{{e0}}" onMouseEnter="{{din}}" onMouseLeave="{{dout}}" onFocus="{{din}}" onBlur="{{dout}}" aria-label="Qayta oyoqqa turish, Ruhiy holat, 30 kun"><span>Qayta oyoqqa turish<b>30 kun</b></span></button><button type="button" class="dh" data-i="1" style="left: 24.9%" onClick="{{e1}}" onMouseEnter="{{din}}" onMouseLeave="{{dout}}" onFocus="{{din}}" onBlur="{{dout}}" aria-label="Tinch uyqu, Ruhiy holat, 21 kun"><span>Tinch uyqu<b>21 kun</b></span></button><button type="button" class="dh" data-i="2" style="left: 41.7%" onClick="{{e2}}" onMouseEnter="{{din}}" onMouseLeave="{{dout}}" onFocus="{{din}}" onBlur="{{dout}}" aria-label="Xavotirsiz tonglar, Ruhiy holat, 14 kun"><span>Xavotirsiz tonglar<b>14 kun</b></span></button><button type="button" class="dh" data-i="3" style="left: 58.3%" onClick="{{e3}}" onMouseEnter="{{din}}" onMouseLeave="{{dout}}" onFocus="{{din}}" onBlur="{{dout}}" aria-label="Ingliz tilida erkin gapirish, Yangi skill, 90 kun"><span>Ingliz tilida erkin gapirish<b>90 kun</b></span></button><button type="button" class="dh" data-i="4" style="left: 75%" onClick="{{e4}}" onMouseEnter="{{din}}" onMouseLeave="{{dout}}" onFocus="{{din}}" onBlur="{{dout}}" aria-label="Go tilini noldan, Yangi skill, 60 kun"><span>Go tilini noldan<b>60 kun</b></span></button><button type="button" class="dh" data-i="5" style="left: 91.7%" onClick="{{e5}}" onMouseEnter="{{din}}" onMouseLeave="{{dout}}" onFocus="{{din}}" onBlur="{{dout}}" aria-label="Kosmosni tushunish, Yangi skill, 45 kun"><span>Kosmosni tushunish<b>45 kun</b></span></button></div></div></section><div style="max-width: 1360px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box"><div class="chs zch" role="group" aria-label="Challenge turi"><button type="button" class="chp" aria-pressed="{{g0p}}" onClick="{{g0}}">Hammasi</button><button type="button" class="chp" aria-pressed="{{g1p}}" onClick="{{g1}}">Ruhiy holat</button><button type="button" class="chp" aria-pressed="{{g2p}}" onClick="{{g2}}">Yangi skill</button></div><div class="gr"><article class="cd" style="display: {{z0d}}" onMouseEnter="{{over}}" onMouseLeave="{{out}}"><div class="cv dr" style="background: #8E2A0A; color: #FFFFFF"><video class="sv " preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/976b147c517379c1633bba0cbb96a2cb" src="/_blob/cf0721512b91a09c5546bbeadfdd1d8a"></video><h3 class="ct">Qayta oyoqqa turish</h3></div>
+<div class="cb"><p class="cs">Har kuni bitta kichik qadam. Shoshilmasdan.</p><p class="cm">Ruhiy holat, 30 kun</p><button type="button" class="btn" onClick="{{z0}}" aria-label="Qayta oyoqqa turish: Ruxsat so'rash">Ruxsat so'rash</button></div></article><article class="cd" style="display: {{z1d}}" onMouseEnter="{{over}}" onMouseLeave="{{out}}"><div class="cv dr" style="background: #06123A; color: #FFFFFF"><video class="sv " preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/bb655f0470122068485d25a40658ff53" src="/_blob/58b99a2475f1f10a92156fb80a999536"></video><h3 class="ct">Tinch uyqu</h3></div>
+<div class="cb"><p class="cs">Tunni telefondan qaytarib olamiz.</p><p class="cm">Ruhiy holat, 21 kun</p><button type="button" class="btn" onClick="{{z1}}" aria-label="Tinch uyqu: Ruxsat so'rash">Ruxsat so'rash</button></div></article><article class="cd" style="display: {{z2d}}" onMouseEnter="{{over}}" onMouseLeave="{{out}}"><div class="cv dr" style="background: #D2A04A; color: #0A0A0A"><video class="sv " preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/18217c19efca2aa9448a86fc16b40c62" src="/_blob/627e256c4eab17f663beb6cd1a98c78d"></video><h3 class="ct">Xavotirsiz tonglar</h3></div>
+<div class="cb"><p class="cs">Kunni yugurishdan emas, tinchlikdan boshlaymiz.</p><p class="cm">Ruhiy holat, 14 kun</p><button type="button" class="btn" onClick="{{z2}}" aria-label="Xavotirsiz tonglar: Ruxsat so'rash">Ruxsat so'rash</button></div></article><article class="cd" style="display: {{z3d}}" onMouseEnter="{{over}}" onMouseLeave="{{out}}"><div class="cv dr" style="background: #0E3D2B; color: #FFFFFF"><video class="sv " preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/3522ba65e7c5ce0a3598c3491e135c9a" src="/_blob/7b10cc0faaaeeeecd244dd08f34c2557"></video><h3 class="ct">Ingliz tilida erkin gapirish</h3></div>
+<div class="cb"><p class="cs">Har kuni ovoz chiqarib gapiramiz.</p><p class="cm">Yangi skill, 90 kun</p><button type="button" class="btn" onClick="{{z3}}" aria-label="Ingliz tilida erkin gapirish: Ruxsat so'rash">Ruxsat so'rash</button></div></article><article class="cd" style="display: {{z4d}}" onMouseEnter="{{over}}" onMouseLeave="{{out}}"><div class="cv dr" style="background: #86B7BF; color: #0A0A0A"><video class="sv " preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/7b0e33fd7b888cec8fe649c0b404ffb3" src="/_blob/f9b458076ccd2ad740e73f9abee38198"></video><h3 class="ct">Go tilini noldan</h3></div>
+<div class="cb"><p class="cs">Har kuni kichik kod, oxirida o'z serveringiz.</p><p class="cm">Yangi skill, 60 kun</p><button type="button" class="btn" onClick="{{z4}}" aria-label="Go tilini noldan: Ruxsat so'rash">Ruxsat so'rash</button></div></article><article class="cd" style="display: {{z5d}}" onMouseEnter="{{over}}" onMouseLeave="{{out}}"><div class="cv dr" style="background: #1B1922; color: #FFFFFF"><video class="sv " preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/d936e94c309876eae884caaa566c8f90" src="/_blob/d231ede48747e10f677effaae86fed96"></video><h3 class="ct">Kosmosni tushunish</h3></div>
+<div class="cb"><p class="cs">Tungi osmonga qarab, nimani ko'rayotganingizni bilasiz.</p><p class="cm">Yangi skill, 45 kun</p><button type="button" class="btn" onClick="{{z5}}" aria-label="Kosmosni tushunish: Ruxsat so'rash">Ruxsat so'rash</button></div></article></div></div><section style="max-width: 1360px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box"><div class="two"><div><h2 class="h3">Qanday kiriladi</h2><p class="pp">Challengeni tanlab, ismingiz va Telegram username'ingizni yozasiz. Men o'qib, Telegramda javob beraman. Ruxsat bo'lsa, faqat sizga tegishli havola yuboraman.</p></div><div><h2 class="h3">Hozir og'ir bo'lsa</h2><p class="pp">Ruhiy challengelar psixolog yoki shifokor yordamining o'rnini bosmaydi. Hozir juda og'ir bo'lsa, avval yaqin insoningizga yoki mutaxassisga ayting.</p></div></div></section>
+</sc-if><sc-if value="{{inside}}" hint-placeholder-val="{{ false }}">
+<section class="hero" style="background: {{d.b}}; color: {{d.t}}"><sc-if value="{{h_python}}" hint-placeholder-val="{{ true }}">
+<div class="hm"><video class="sv hv" preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/2335aae0bf1ddbd9498e2829622f41e6" src="/_blob/8cbc9e640eab2df29c224b1727dbe03e"></video><img class="he" src="/_blob/39ca67f51aeaf2e4199607a745260d34" alt=""></div>
+</sc-if><sc-if value="{{h_baza}}" hint-placeholder-val="{{ false }}">
+<div class="hm"><video class="sv hv" preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/844c362168db024546c55159369f201d" src="/_blob/610b6d0a0861bd76ceb059e09a89d364"></video><img class="he" src="/_blob/7614f79632da7e0b3aa4b2c4a06aa24f" alt=""></div>
+</sc-if><sc-if value="{{h_sahifa}}" hint-placeholder-val="{{ false }}">
+<div class="hm"><video class="sv hv" preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/163dfd3bce6ad2d0524aeef6bf30da4f" src="/_blob/1b121c41819ddb5a5f40187be9b58f26"></video><img class="he" src="/_blob/5eeb8686ca8d892fe87096ba8cf9bd4a" alt=""></div>
+</sc-if><sc-if value="{{h_api}}" hint-placeholder-val="{{ false }}">
+<div class="hm"><video class="sv hv" preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/6569cce72116fcbe872a5ff11fba2716" src="/_blob/5fb2c838ea7806c5280ba0ee91bf3cbb"></video><img class="he" src="/_blob/17972466357231af485567c04ba2b850" alt=""></div>
+</sc-if><sc-if value="{{h_docker}}" hint-placeholder-val="{{ false }}">
+<div class="hm"><video class="sv hv" preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/72054605b995c772feb975957cc8772e" src="/_blob/fc8f1600ab323da92474749c536424f4"></video><img class="he" src="/_blob/782fcb5cc8700623f60849468a097858" alt=""></div>
+</sc-if><sc-if value="{{h_algo}}" hint-placeholder-val="{{ false }}">
+<div class="hm"><video class="sv hv" preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/23f3d0bac766f9e3440d0d8af788d709" src="/_blob/530cb010106346c95100f55a16e31279"></video><img class="he" src="/_blob/4cddd09d3ff1277e2644762c37811d97" alt=""></div>
+</sc-if><sc-if value="{{h_turish}}" hint-placeholder-val="{{ false }}">
+<div class="hm dr"><video class="sv hv" preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/976b147c517379c1633bba0cbb96a2cb" src="/_blob/cf0721512b91a09c5546bbeadfdd1d8a"></video></div>
+</sc-if><sc-if value="{{h_uyqu}}" hint-placeholder-val="{{ false }}">
+<div class="hm dr"><video class="sv hv" preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/bb655f0470122068485d25a40658ff53" src="/_blob/58b99a2475f1f10a92156fb80a999536"></video></div>
+</sc-if><sc-if value="{{h_tong}}" hint-placeholder-val="{{ false }}">
+<div class="hm dr"><video class="sv hv" preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/18217c19efca2aa9448a86fc16b40c62" src="/_blob/627e256c4eab17f663beb6cd1a98c78d"></video></div>
+</sc-if><sc-if value="{{h_ingliz}}" hint-placeholder-val="{{ false }}">
+<div class="hm dr"><video class="sv hv" preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/3522ba65e7c5ce0a3598c3491e135c9a" src="/_blob/7b10cc0faaaeeeecd244dd08f34c2557"></video></div>
+</sc-if><sc-if value="{{h_go}}" hint-placeholder-val="{{ false }}">
+<div class="hm dr"><video class="sv hv" preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/7b0e33fd7b888cec8fe649c0b404ffb3" src="/_blob/f9b458076ccd2ad740e73f9abee38198"></video></div>
+</sc-if><sc-if value="{{h_kosmos}}" hint-placeholder-val="{{ false }}">
+<div class="hm dr"><video class="sv hv" preload="auto" muted="{{yes}}" playsInline="{{yes}}" poster="/_blob/d936e94c309876eae884caaa566c8f90" src="/_blob/d231ede48747e10f677effaae86fed96"></video></div>
+</sc-if>
+<div class="hi" style="max-width: 1360px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box"><button type="button" class="bk" onClick="{{back}}"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 5l-6 6 6 6"></path></svg>{{backT}}</button>
+<h1 class="ht">{{d.n}}</h1><p class="hs2">{{d.s}}</p><p class="hmeta">{{meta}}</p>
+<sc-if value="{{cta}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="btn big" onClick="{{start}}">{{ctaT}}</button>
+</sc-if><sc-if value="{{asking}}" hint-placeholder-val="{{ false }}">
+<form class="fm" onSubmit="{{send}}" noValidate="{{yes}}"><label class="lb" for="ism">Ismingiz</label><div class="fw" style="border-color: {{eNamec}}"><input id="ism" name="ism" type="text" value="{{name}}" onChange="{{onName}}" aria-invalid="{{eName}}" autoComplete="given-name"></div><sc-if value="{{eName}}" hint-placeholder-val="{{ false }}">
+<p class="er" id="ism-e" role="alert">Ismingizni yozing, sizga qanday murojaat qilishni bilay.</p>
+</sc-if><label class="lb" for="tg">Telegram username</label><div class="fw" style="border-color: {{eTgc}}"><span aria-hidden="true" style="color: #57534E">@</span><input id="tg" name="tg" type="text" value="{{tg}}" onChange="{{onTg}}" aria-invalid="{{eTg}}" autoComplete="off" autoCapitalize="none" spellCheck="false"></div><sc-if value="{{eTg}}" hint-placeholder-val="{{ false }}">
+<p class="er" id="tg-e" role="alert">Bu username to'liq emasga o'xshaydi. Uni Telegram sozlamalaridan ko'chirib oling.</p>
+</sc-if><button type="submit" class="btn">Ruxsat so'rash</button></form>
+</sc-if><sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div class="fm" role="status"><h2 class="h3" style="margin: 0 0 6px">So'rovingiz yetib keldi</h2><p style="margin: 0; font-size: 17px; line-height: 1.55">Asilbek Telegramda javob beradi.</p></div>
+</sc-if>
+</div></section>
+<section class="sec" style="max-width: 1360px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box"><h2 class="h2">Bu siz uchunmi?</h2>
+<div class="tabs" role="group" aria-label="Kim uchun"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" class="chp" aria-pressed="{{t.on}}" onClick="{{t.go}}">{{t.n}}</button></sc-for></div>
+<div class="ba"><div class="bc" style="background: {{d.b}}; color: {{d.t}}"><div class="bm bl"><sc-if value="{{h_python}}" hint-placeholder-val="{{ true }}">
+<img class="bi" src="/_blob/2335aae0bf1ddbd9498e2829622f41e6" alt="">
+</sc-if><sc-if value="{{h_baza}}" hint-placeholder-val="{{ false }}">
+<img class="bi" src="/_blob/844c362168db024546c55159369f201d" alt="">
+</sc-if><sc-if value="{{h_sahifa}}" hint-placeholder-val="{{ false }}">
+<img class="bi" src="/_blob/163dfd3bce6ad2d0524aeef6bf30da4f" alt="">
+</sc-if><sc-if value="{{h_api}}" hint-placeholder-val="{{ false }}">
+<img class="bi" src="/_blob/6569cce72116fcbe872a5ff11fba2716" alt="">
+</sc-if><sc-if value="{{h_docker}}" hint-placeholder-val="{{ false }}">
+<img class="bi" src="/_blob/72054605b995c772feb975957cc8772e" alt="">
+</sc-if><sc-if value="{{h_algo}}" hint-placeholder-val="{{ false }}">
+<img class="bi" src="/_blob/23f3d0bac766f9e3440d0d8af788d709" alt="">
+</sc-if><sc-if value="{{h_turish}}" hint-placeholder-val="{{ false }}">
+<img class="bi dr" src="/_blob/976b147c517379c1633bba0cbb96a2cb" alt="">
+</sc-if><sc-if value="{{h_uyqu}}" hint-placeholder-val="{{ false }}">
+<img class="bi dr" src="/_blob/bb655f0470122068485d25a40658ff53" alt="">
+</sc-if><sc-if value="{{h_tong}}" hint-placeholder-val="{{ false }}">
+<img class="bi dr" src="/_blob/18217c19efca2aa9448a86fc16b40c62" alt="">
+</sc-if><sc-if value="{{h_ingliz}}" hint-placeholder-val="{{ false }}">
+<img class="bi dr" src="/_blob/3522ba65e7c5ce0a3598c3491e135c9a" alt="">
+</sc-if><sc-if value="{{h_go}}" hint-placeholder-val="{{ false }}">
+<img class="bi dr" src="/_blob/7b0e33fd7b888cec8fe649c0b404ffb3" alt="">
+</sc-if><sc-if value="{{h_kosmos}}" hint-placeholder-val="{{ false }}">
+<img class="bi dr" src="/_blob/d936e94c309876eae884caaa566c8f90" alt="">
+</sc-if></div><h3 class="bh">Hozir</h3><p class="bp">{{was}}</p></div><div class="bc" style="background: {{d.b}}; color: {{d.t}}"><div class="bm"><sc-if value="{{h_python}}" hint-placeholder-val="{{ true }}">
+<img class="bi" src="/_blob/39ca67f51aeaf2e4199607a745260d34" alt="">
+</sc-if><sc-if value="{{h_baza}}" hint-placeholder-val="{{ false }}">
+<img class="bi" src="/_blob/7614f79632da7e0b3aa4b2c4a06aa24f" alt="">
+</sc-if><sc-if value="{{h_sahifa}}" hint-placeholder-val="{{ false }}">
+<img class="bi" src="/_blob/5eeb8686ca8d892fe87096ba8cf9bd4a" alt="">
+</sc-if><sc-if value="{{h_api}}" hint-placeholder-val="{{ false }}">
+<img class="bi" src="/_blob/17972466357231af485567c04ba2b850" alt="">
+</sc-if><sc-if value="{{h_docker}}" hint-placeholder-val="{{ false }}">
+<img class="bi" src="/_blob/782fcb5cc8700623f60849468a097858" alt="">
+</sc-if><sc-if value="{{h_algo}}" hint-placeholder-val="{{ false }}">
+<img class="bi" src="/_blob/4cddd09d3ff1277e2644762c37811d97" alt="">
+</sc-if><sc-if value="{{h_turish}}" hint-placeholder-val="{{ false }}">
+<img class="bi dr" src="/_blob/09a344eee6902429163375c88450d796" alt="">
+</sc-if><sc-if value="{{h_uyqu}}" hint-placeholder-val="{{ false }}">
+<img class="bi dr" src="/_blob/5702299a144c87c98a3651abc2231e21" alt="">
+</sc-if><sc-if value="{{h_tong}}" hint-placeholder-val="{{ false }}">
+<img class="bi dr" src="/_blob/179c0b67f5e78e807789e5c1303c2445" alt="">
+</sc-if><sc-if value="{{h_ingliz}}" hint-placeholder-val="{{ false }}">
+<img class="bi dr" src="/_blob/edfeae3bbc93037c7c94d8abc9876704" alt="">
+</sc-if><sc-if value="{{h_go}}" hint-placeholder-val="{{ false }}">
+<img class="bi dr" src="/_blob/288e06700db04377f6b97126fb074906" alt="">
+</sc-if><sc-if value="{{h_kosmos}}" hint-placeholder-val="{{ false }}">
+<img class="bi dr" src="/_blob/6118f91dabc412b1ac392467d563381f" alt="">
+</sc-if></div><h3 class="bh">Keyin</h3><p class="bp">{{now}}</p></div></div></section>
+<section class="dk" aria-labelledby="pq"><h2 class="h2" id="pq">Videolarimdan parchalar</h2><p class="sub">Uzun videolardan qisqa, eng kerakli joylari.</p>
+<div class="stg" onTouchStart="{{ts}}" onTouchEnd="{{te}}"><sc-for list="{{clips}}" as="c" hint-placeholder-count="5"><div class="cl" data-i="{{c.i}}" aria-hidden="{{c.hid}}" style="transform: translateX({{c.x}}) scale({{c.s}}); z-index: {{c.z}}; opacity: {{c.o}}"><img class="ci" src="{{c.p}}" alt="" style="filter: {{c.f}}; object-position: {{c.op}}; transform: {{c.tr}}">
+<div class="ch"><span class="av">A</span><span>{{c.n}}</span></div><button type="button" class="ck" tabIndex="{{c.tb}}" aria-label="Parchani ochish: {{c.n}}" onClick="{{c.go}}" style="display: {{c.bd}}"></button></div></sc-for>
+<div class="top"><div class="bars"><span><i class="pb" data-p="0"></i></span><span><i class="pb" data-p="1"></i></span><span><i class="pb" data-p="2"></i></span><span><i class="pb" data-p="3"></i></span><span><i class="pb" data-p="4"></i></span></div><div class="ctl"><button type="button" onClick="{{pause}}" aria-label="{{pauseL}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z" style="display: {{dRun}}"></path><path d="M7 4.5v15l12-7.5z" style="display: {{dStop}}"></path></svg></button><button type="button" onClick="{{mute}}" aria-label="{{muteL}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"></path><path d="M16 9.5l5 5M21 9.5l-5 5" style="display: {{dMute}}"></path><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" style="display: {{dLoud}}"></path></svg></button></div></div></div></section>
+<section class="sec prg" id="dastur"><h2 class="h2">{{progT}}</h2><p class="sub">{{progS}}</p>
+<div class="acc"><sc-for list="{{mods}}" as="m" hint-placeholder-count="3"><div class="mo"><button type="button" class="mh" aria-expanded="{{m.ex}}" onClick="{{m.go}}"><span>{{m.n}}</span><span class="mc">{{m.c}}</span><svg class="chv" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{m.r}})"><path d="M5 8.5l6 6 6-6"></path></svg></button>
+<div style="display: {{m.ds}}"><div class="ls" style="display: {{kd}}"><sc-for list="{{m.l}}" as="l" hint-placeholder-count="3"><div><button type="button" class="lr" aria-expanded="{{l.ex}}" onClick="{{l.go}}"><span class="li" style="background: {{l.bg}}; color: {{l.fg}}"><svg width="18" height="18" viewBox="0 0 30 30" fill="currentColor" aria-hidden="true"><path d="M8 4.5v21l17.5-10.5z"></path></svg></span><span>{{l.n}}</span><span class="mc">{{l.st}}</span></button><div class="pv" style="display: {{l.ds}}; background: {{d.b}}"><img src="{{d.e}}" alt=""><span class="pvb"><svg width="18" height="18" viewBox="0 0 30 30" fill="currentColor" aria-hidden="true"><path d="M8 4.5v21l17.5-10.5z"></path></svg><span>Dars videosi shu yerda ochiladi</span></span></div></div></sc-for></div>
+<div class="dg" style="display: {{zd}}"><sc-for list="{{m.l}}" as="l" hint-placeholder-count="7"><span class="dt"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="7" width="10.4" height="7" rx="1.6"></rect><path d="M5 7V4.8a3 3 0 0 1 6 0V7"></path></svg>{{l.n}}</span></sc-for></div></div></div></sc-for></div></section>
+<sc-if value="{{isZ}}" hint-placeholder-val="{{ false }}">
+<section style="max-width: 1360px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box"><div class="stp"><h2 class="h2">Ruxsatdan keyin</h2><ol><li><h3 class="h3">Havola keladi</h3><p>Telegramda yozaman va faqat sizga tegishli havola yuboraman.</p></li><li><h3 class="h3">Kun ochiladi</h3><p>Har kuni bitta kun: qisqa videom va o'sha kunning vazifalari.</p></li><li><h3 class="h3">Ertangi kunga o'tasiz</h3><p>Vazifani bajarib belgilaysiz. To'xtab qolsangiz, o'sha joydan davom etasiz.</p></li></ol></div></section>
+</sc-if><section style="max-width: 1360px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; padding-bottom: 96px"><div class="au"><div class="at"><h2 class="h2" style="text-align: left; color: #FFFFFF">Asilbek</h2><p class="ar">Developer va engineer. Kechalari yulduzlarni kuzataman, kunduzlari kod yozaman.</p>
+<ul><li><a href="https://asilbek.me/devops">60 SOL kundaligi</a><span>DevOps kursi davomidagi har kungi hisobotlarim.</span></li><li><a href="https://asilbek.me/works">Ishlarim</a><span>Web, mobil va API loyihalarim.</span></li><li><a href="https://asilbek.me/coffee">Qahva suhbati</a><span>Savolingiz bo'lsa, online yoki offline uchrashamiz.</span></li></ul></div><div class="ai"><img class="foc" src="/_blob/6118f91dabc412b1ac392467d563381f" alt=""></div></div><sc-if value="{{ruh}}" hint-placeholder-val="{{ false }}">
+<p class="nt">Bu challenge psixolog yoki shifokor yordamining o'rnini bosmaydi. Hozir juda og'ir bo'lsa, avval yaqin insoningizga yoki mutaxassisga ayting.</p>
+</sc-if></section>
+</sc-if></main>
+<footer style="border-top: 1px solid #D6D3D1"><div style="max-width: 1360px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; padding-top: 26px; padding-bottom: 26px; font-size: 14px; color: #57534E">© asilbek.me</div></footer></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tur": {"editor": "enum", "default": "kurs", "options": ["kurs", "challenge"], "section": "Bo&#39;lim"}, "holat": {"editor": "enum", "default": "royxat", "options": ["royxat", "ichi"], "section": "Ekran"}, "$preview": {"width": 1440, "height": 1596}}'>
+const K = [{"k": "python", "n": "Python noldan", "s": "Birinchi dasturingizni o'zingiz yozasiz.", "c": "Backend", "t": "#FFFFFF", "b": "#0F3A6B", "p": [["Endi boshlayotganlar", "Dasturlashni o'rganmoqchisiz, lekin qaysi tildan va qayerdan boshlashni bilmaysiz.", "Bo'sh fayldan boshlab, ishlaydigan dasturni oxirigacha o'zingiz yozasiz."], ["Tashlab ketganlar", "Bir necha marta boshlagansiz, lekin sikllarga yetganda chalkashib, to'xtagansiz.", "Sikl va funksiyani o'z misolingizda ishlatasiz, xatoni o'zingiz topasiz."]], "e": "/_blob/39ca67f51aeaf2e4199607a745260d34", "m": [["Birinchi qatorlar", ["Python o'rnatish va birinchi dastur", "O'zgaruvchilar: kod qanday eslab qoladi", "Foydalanuvchidan javob olish"]], ["Kod qaror qiladi", ["Shartlar: if va else", "Ro'yxatlar va sikllar", "Funksiya yozish"]], ["Kichik loyiha", ["Fayl bilan ishlash", "Xatolarni ushlash", "Hammasini bitta dasturga yig'ish"]]], "w": 0, "cnt": 9}, {"k": "baza", "n": "Ma'lumotlar bazasi", "s": "Jadval tuzib, kerakli ma'lumotni SQL bilan topasiz.", "c": "Database", "t": "#FFFFFF", "b": "#3B2448", "p": [["Kod yozib ko'rganlar", "Ma'lumotni faylga yozasiz, u ko'paygan sari qidirish va o'zgartirish qiyinlashadi.", "Jadvallarni to'g'ri tuzasiz va kerakli javobni bitta so'rov bilan olasiz."], ["Backend o'rganayotganlar", "Framework siz uchun hamma so'rovni yozadi, ichida nima bo'lishini bilmaysiz.", "Har bir so'rovni o'qiysiz va sekin ishlaganini o'zingiz tuzatasiz."]], "e": "/_blob/7614f79632da7e0b3aa4b2c4a06aa24f", "m": [["Jadvallar", ["Baza nima va nega kerak", "Jadvallar, qatorlar va ustunlar", "Birinchi SELECT"]], ["Qidirish", ["Shartlar bilan qidirish", "Tartiblash va sanash", "Ikki jadvalni bog'lash"]], ["Tartib", ["Ma'lumot qo'shish va o'zgartirish", "Bazani to'g'ri loyihalash"]]], "w": 3, "cnt": 8}, {"k": "sahifa", "n": "HTML va CSS", "s": "Telefonda ham yaxshi ko'rinadigan sahifa yig'asiz.", "c": "Frontend", "t": "#FFFFFF", "b": "#A8331A", "p": [["Endi boshlayotganlar", "Chiroyli saytlarni ko'rasiz, ular nimadan yig'ilganini tasavvur qila olmaysiz.", "Istalgan sahifani bo'laklarga ajratib, o'zingiz qayta yig'asiz."], ["O'z sahifasini xohlaganlar", "Tayyor shablon olasiz, lekin bitta joyini o'zgartirsangiz hammasi buziladi.", "Sahifangizning har bir qismini bilasiz va bemalol o'zgartirasiz."]], "e": "/_blob/5eeb8686ca8d892fe87096ba8cf9bd4a", "m": [["Sahifa skeleti", ["Birinchi HTML sahifa", "Matn, rasm va havolalar"]], ["Ko'rinish", ["Rang, shrift va masofa", "Flexbox bilan joylashtirish"]], ["Telefon uchun", ["Har xil ekranga moslash", "Sahifani internetga joylash"]]], "w": 0, "cnt": 6}, {"k": "api", "n": "Django REST API", "s": "Ilovangiz uchun o'z API'ingizni yozasiz.", "c": "Backend", "t": "#FFFFFF", "b": "#10382B", "p": [["Python bilganlar", "Python'da kichik dasturlar yozasiz, ularni sayt yoki ilovaga ulay olmaysiz.", "Telefon ilovasi ham, sayt ham sizning API'ingiz bilan ishlaydi."], ["Frontend yozadiganlar", "Har bir ma'lumot uchun backendchini kutasiz.", "Kichik loyihangizning serverini o'zingiz yozasiz."]], "e": "/_blob/17972466357231af485567c04ba2b850", "m": [["Birinchi javob", ["API nima va kim u bilan gaplashadi", "Django loyihasini ochish", "Birinchi so'rovga javob berish"]], ["Ma'lumot bilan", ["Model va jadval", "Serializer nima qiladi", "Ro'yxat va bitta yozuv"]], ["Kirish va himoya", ["Foydalanuvchi va token", "Kimga nima ruxsat", "API'ni hujjatlash"]]], "w": 0, "cnt": 9}, {"k": "docker", "n": "Docker amaliyotda", "s": "Loyihangiz istalgan serverda bir xil ishga tushadi.", "c": "DevOps", "t": "#0A0A0A", "b": "#6C9CB4", "p": [["Dasturchilar", "Kod sizda ishlaydi, serverda yoki do'stingizda ishlamaydi.", "Loyihani bitta buyruq bilan istalgan kompyuterda ishga tushirasiz."], ["DevOps'ga kirayotganlar", "Serverda hamma narsani qo'lda o'rnatasiz va nima qo'yganingizni unutasiz.", "Butun muhit bitta faylda yozilgan, uni qayta yig'ish oson."]], "e": "/_blob/782fcb5cc8700623f60849468a097858", "m": [["Konteyner", ["Konteyner nima va nega kerak", "Tayyor image'ni ishga tushirish", "Birinchi image'ni yig'ish"]], ["Bir nechta xizmat", ["Compose bilan birga ishlatish", "Ma'lumotni saqlab qolish"]], ["Serverga", ["Image'ni yuborish", "Yangi versiyani to'xtatmasdan qo'yish"]]], "w": 0, "cnt": 7}, {"k": "algo", "n": "Algoritmlarga kirish", "s": "Yechim tezligini baholab, tezrog'ini tanlaysiz.", "c": "Algoritmlar", "t": "#0A0A0A", "b": "#C48A2A", "p": [["Kod yozadiganlar", "Kodingiz kichik misolda ishlaydi, ma'lumot ko'payganda qotib qoladi.", "Kodni yozishdan oldin u qancha vaqt olishini aytib bera olasiz."], ["Suhbatga tayyorlanayotganlar", "Masalani ko'rib, qaysi usuldan boshlashni topa olmaysiz.", "Masalani qismlarga bo'lasiz va tanlovingizni tushuntirasiz."]], "e": "/_blob/4cddd09d3ff1277e2644762c37811d97", "m": [["Tezlik", ["Nega bir kod tez, boshqasi sekin", "Qadamlarni sanash"]], ["Qidirish va tartiblash", ["Ikkiga bo'lib qidirish", "Oddiy tartiblash", "Tez tartiblash"]], ["Tuzilmalar", ["Navbat va stek", "Lug'at qanday ishlaydi"]]], "w": 0, "cnt": 7}];
+const Z = [{"k": "turish", "n": "Qayta oyoqqa turish", "s": "Har kuni bitta kichik qadam. Shoshilmasdan.", "c": "Ruhiy holat", "t": "#FFFFFF", "b": "#8E2A0A", "p": [["Hech narsaga kuchi qolmaganlar", "Oddiy ishlar ham og'ir tuyuladi, kunlar bir-biriga o'xshab o'tyapti.", "Har kuni bajariladigan kichik ishingiz bor va uni qila olishingizni bilasiz."], ["Qayta boshlayotganlar", "Bir marta to'xtab qolgansiz va yana boshlashga ishonch yetmayapti.", "To'xtab qolsangiz ham, ertasiga qaysi qadamdan davom etishni bilasiz."]], "e": "/_blob/09a344eee6902429163375c88450d796", "d": 30}, {"k": "uyqu", "n": "Tinch uyqu", "s": "Tunni telefondan qaytarib olamiz.", "c": "Ruhiy holat", "t": "#FFFFFF", "b": "#06123A", "p": [["Kech uxlaydiganlar", "Yarim tungacha telefon ko'rasiz, ertalab zo'rg'a turasiz.", "Kechqurun qachon va qanday to'xtashni bilasiz, uyqu vaqtingiz barqaror."], ["Xayoli tinchimaydiganlar", "Yotganingizda bosh ichida suhbat boshlanadi.", "Fikrlarni qog'ozga qoldirib, yotishga tayyorlanish odatingiz bor."]], "e": "/_blob/5702299a144c87c98a3651abc2231e21", "d": 21}, {"k": "tong", "n": "Xavotirsiz tonglar", "s": "Kunni yugurishdan emas, tinchlikdan boshlaymiz.", "c": "Ruhiy holat", "t": "#0A0A0A", "b": "#D2A04A", "p": [["Tongni xavotir bilan boshlaydiganlar", "Ko'z ochishingiz bilan qilinmagan ishlar esga tushadi.", "Kunning birinchi yarim soati qanday o'tishini o'zingiz belgilaysiz."], ["Doim shoshadiganlar", "Har tong kech qolasiz va kun shu kayfiyatda o'tadi.", "Ertalabki ishlaringiz kam va ketma-ketligi aniq."]], "e": "/_blob/179c0b67f5e78e807789e5c1303c2445", "d": 14}, {"k": "ingliz", "n": "Ingliz tilida erkin gapirish", "s": "Har kuni ovoz chiqarib gapiramiz.", "c": "Yangi skill", "t": "#FFFFFF", "b": "#0E3D2B", "p": [["Tushunib, gapira olmaydiganlar", "Filmni tushunasiz, lekin savol berishsa jim qolasiz.", "Tayyorlanmasdan ham o'zingiz va ishingiz haqida gapirib berasiz."], ["Xatodan uyaladiganlar", "Gapni boshingizda tuzib, aytguncha mavzu o'tib ketadi.", "Xato bilan bo'lsa ham gapirasiz va yo'l-yo'lakay tuzatasiz."]], "e": "/_blob/edfeae3bbc93037c7c94d8abc9876704", "d": 90}, {"k": "go", "n": "Go tilini noldan", "s": "Har kuni kichik kod, oxirida o'z serveringiz.", "c": "Yangi skill", "t": "#0A0A0A", "b": "#86B7BF", "p": [["Boshqa tilda yozadiganlar", "Go haqida ko'p eshitgansiz, lekin boshlashga vaqt ajratmagansiz.", "Go'da kichik server yozasiz va uni ishga tushirasiz."], ["Odat qilmoqchi bo'lganlar", "Ikki kun qattiq o'qiysiz, keyin bir hafta tashlab qo'yasiz.", "Har kuni oz bo'lsa ham kod yozish odatingizga aylangan."]], "e": "/_blob/288e06700db04377f6b97126fb074906", "d": 60}, {"k": "kosmos", "n": "Kosmosni tushunish", "s": "Tungi osmonga qarab, nimani ko'rayotganingizni bilasiz.", "c": "Yangi skill", "t": "#FFFFFF", "b": "#1B1922", "p": [["Osmonga qiziqadiganlar", "Yulduzlarni yaxshi ko'rasiz, lekin qaysi biri nima ekanini ajrata olmaysiz.", "Osmondan sayyora va yulduz turkumlarini o'zingiz topasiz."], ["Savoli ko'plar", "Qora tuynuk, Mars, yorug'lik yili haqida bo'lak-bo'lak bilasiz.", "Bularning barini bitta tartibli rasmda ko'rasiz."]], "e": "/_blob/6118f91dabc412b1ac392467d563381f", "d": 45}];
+const PIC = {"python": "/_blob/39ca67f51aeaf2e4199607a745260d34", "baza": "/_blob/7614f79632da7e0b3aa4b2c4a06aa24f", "sahifa": "/_blob/5eeb8686ca8d892fe87096ba8cf9bd4a", "api": "/_blob/17972466357231af485567c04ba2b850", "docker": "/_blob/782fcb5cc8700623f60849468a097858", "algo": "/_blob/4cddd09d3ff1277e2644762c37811d97", "turish": "/_blob/09a344eee6902429163375c88450d796", "uyqu": "/_blob/5702299a144c87c98a3651abc2231e21", "tong": "/_blob/179c0b67f5e78e807789e5c1303c2445", "ingliz": "/_blob/edfeae3bbc93037c7c94d8abc9876704", "go": "/_blob/288e06700db04377f6b97126fb074906", "kosmos": "/_blob/6118f91dabc412b1ac392467d563381f"};
+const CATS = ["Hammasi", "Backend", "Frontend", "Database", "DevOps", "Algoritmlar"];
+// Parchalar: [rasm, sarlavha]. Haqiqiy videolar tayyor bo'lganda shu yerga qo'yiladi
+const CK = [['go', 'Qaysi noutbuk kerak?'], ['ingliz', 'Ingliz tili shartmi?'], ['uyqu', "Tunda o'qish shartmi?"], ['turish', 'Xato chiqsa nima qilaman?']];
+const CZ = [['turish', 'Eng og\'ir birinchi kun'], ['uyqu', 'Uyqu nega muhim?'], ['tong', 'Ertalabki besh daqiqa'], ['ingliz', 'Ovoz chiqarib aytish'], ['kosmos', "To'xtab qolsam-chi?"]];
+const ZC = ["Hammasi", "Ruhiy holat", "Yangi skill"];
+const DX = [8.2, 24.9, 41.7, 58.3, 75, 91.7];
+const SEC = 7;
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = this.start(p); }
+  start(p) {
+    return { z: p.tur === 'challenge', open: p.holat === 'ichi', i: 0, cat: 0, zcat: 0, tab: 0, clip: 0, paused: false, muted: true, mod: 0, les: '', ask: false, sent: false, name: '', tg: '', eName: false, eTg: false };
+  }
+  componentDidMount() {
+    this.calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.touch = window.matchMedia('(hover: none)').matches;
+    this.timers = []; this.t = 0; this.enter(true);
+    let last = performance.now();
+    const loop = (now) => {
+      const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      if (this.state.open && !this.state.paused && !this.calm && this.seen) {
+        this.t += dt;
+        if (this.t >= SEC) { this.t = 0; this.setState((s) => ({ clip: (s.clip + 1) % 5 })); }
+      }
+      document.querySelectorAll('.pb').forEach((e, i) => { const c = this.state.clip; e.style.transform = 'scaleX(' + (i < c ? 1 : i > c ? 0 : this.calm ? 1 : this.t / SEC) + ')'; });
+      this.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); this.timers.forEach(clearTimeout); if (this.io) this.io.disconnect(); }
+  // Videoning birinchi yarmi harakat, ikkinchi yarmi orqaga qaytish
+  focus(el, on) {
+    if (!el || el.classList.contains('foc') === on) return;
+    el.classList.toggle('foc', on);
+    this.move(el.querySelector('video'), on);
+  }
+  move(v, open, end) {
+    if (!v || this.calm) return;
+    v.want = open; v.muted = true;
+    const go = () => {
+      if (v.want !== open) return;
+      const T = v.duration, mid = T / 2, seek = v.seekable.length > 0 && v.seekable.end(v.seekable.length - 1) > mid;
+      if (open && v.currentTime >= mid) v.currentTime = seek ? Math.max(0, T - v.currentTime) : 0;
+      if (!open && v.currentTime < mid - 0.1 && seek) v.currentTime = Math.min(T - 0.05, T - v.currentTime);
+      const p = v.play(); if (p) p.catch(() => {});
+      const tick = () => {
+        if (v.want !== open || !v.isConnected) return;
+        if (open && v.currentTime >= mid - 0.03) { v.pause(); if (end) end(); return; }
+        if (!open && (v.ended || v.currentTime >= T - 0.05)) { v.pause(); v.currentTime = 0; return; }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    if (v.duration) go(); else { v.onloadedmetadata = go; }
+  }
+  // Yo'lak: eshiklar birin-ketin ochiladi, telefonda ko'rinish ular bilan birga suriladi
+  hall(later) {
+    const v = document.querySelector('.yv'), e = document.querySelector('.ye'), sc = document.querySelector('.hsc'); if (!v) return;
+    const done = () => e.classList.add('on');
+    if (this.calm) { done(); return; }
+    v.muted = true; v.onended = done; v.onerror = done;
+    later(() => {
+      const p = v.play(); if (p) p.catch(done);
+      const w = sc.scrollWidth - sc.clientWidth; if (w < 20) return;
+      let stop = false; const t0 = performance.now(), halt = () => { stop = true; };
+      sc.addEventListener('touchstart', halt, { passive: true, once: true }); sc.addEventListener('wheel', halt, { passive: true, once: true });
+      const pan = (n) => { const q = Math.min(1, (n - t0) / 3200), k = q < 0.5 ? 2 * q * q : 1 - 2 * (1 - q) * (1 - q); if (stop || !sc.isConnected) return; sc.scrollLeft = w * k; if (q < 1) requestAnimationFrame(pan); };
+      requestAnimationFrame(pan);
+    }, 700);
+    later(done, 6500);
+  }
+  enter(first) {
+    document.body.style.background = this.state.z ? '#14100D' : '#F5F5F4';
+    this.timers.forEach(clearTimeout); this.timers = [];
+    if (this.io) this.io.disconnect();
+    const later = (f, t) => this.timers.push(setTimeout(f, t));
+    if (this.state.open) {
+      this.t = 0; this.seen = false;
+      const v = document.querySelector('.hv'), e = document.querySelector('.he');
+      if (e && this.calm) e.classList.add('on');
+      if (v && e) later(() => this.move(v, true, () => e.classList.add('on')), 500);
+      this.io = new IntersectionObserver((es) => es.forEach((x) => { this.seen = x.isIntersecting; }), { threshold: 0.35 });
+      const st = document.querySelector('.stg'); if (st) this.io.observe(st);
+      return;
+    }
+    if (this.state.z) this.hall(later);
+    const cs = [...document.querySelectorAll('.cv')];
+    if (this.touch) {
+      this.io = new IntersectionObserver((es) => es.forEach((x) => this.focus(x.target, x.isIntersecting)), { rootMargin: '-22% 0px -22% 0px', threshold: 0.7 });
+      cs.forEach((c) => this.io.observe(c));
+    } else if (first && !this.calm && !this.state.z) cs.forEach((c, i) => {
+      later(() => this.focus(c, true), 500 + i * 160);
+      later(() => { if (!c.closest('.cd').matches(':hover')) this.focus(c, false); }, 2700 + i * 160);
+    });
+  }
+  componentDidUpdate(prev) {
+    if (prev.holat !== this.props.holat || prev.tur !== this.props.tur) { this.setState(this.start(this.props)); return; }
+    const s = this.state, key = (s.open ? 'o' : 'l') + s.z + (s.open ? s.i : '');
+    if (key !== (this.key || (this.props.holat === 'ichi' ? 'o' : 'l') + (this.props.tur === 'challenge') + (this.props.holat === 'ichi' ? 0 : ''))) {
+      const was = this.key; this.key = key;
+      window.scrollTo(0, s.open ? 0 : this.y || 0);
+      this.enter(false);
+    }
+    if (s.sent && !this.did) { this.did = true; this.move(document.querySelector('.hv'), true); }
+  }
+  renderVals() {
+    const s = this.state, d = (s.z ? Z : K)[s.i], o = {}, set = (x) => () => this.setState(x);
+    const go = (z, i) => () => { this.y = window.scrollY; this.did = false; this.setState({ open: true, z, i, tab: 0, clip: 0, mod: 0, les: '', ask: false, sent: false }); };
+    K.forEach((x, i) => { o['k' + i] = go(false, i); o['k' + i + 'd'] = s.cat === 0 || CATS[s.cat] === x.c ? 'flex' : 'none'; });
+    Z.forEach((x, i) => { o['z' + i] = go(true, i); o['z' + i + 'd'] = s.zcat === 0 || ZC[s.zcat] === x.c ? 'flex' : 'none';
+      o['e' + i] = () => {
+        const h = document.querySelector('.hsi'); if (!h || this.calm) { go(true, i)(); return; }
+        h.style.setProperty('--x', DX[i] + '%'); h.classList.add('zo'); this.timers.push(setTimeout(go(true, i), 620));
+      }; });
+    ZC.forEach((c, i) => { o['g' + i] = set({ zcat: i }); o['g' + i + 'p'] = s.zcat === i ? 'true' : 'false'; });
+    const sec = (z) => (e) => { e.preventDefault(); this.y = 0; this.setState({ open: false, z, cat: 0, zcat: 0 }); };
+    o.goK = sec(false); o.goZ = sec(true); o.zn = s.z ? 'zn' : '';
+    o.din = (e) => { const m = document.querySelector('.dim'); m.style.setProperty('--x', DX[e.currentTarget.dataset.i] + '%'); if (!this.touch) m.classList.add('on'); };
+    o.dout = () => { const m = document.querySelector('.dim'); if (m) m.classList.remove('on'); };
+    CATS.forEach((c, i) => { o['f' + i] = set({ cat: i }); o['f' + i + 'p'] = s.cat === i ? 'true' : 'false'; });
+    [...K, ...Z].forEach((x) => { o['h_' + x.k] = s.open && x.k === d.k; });
+    const cl = [[d.k, s.z ? 'Buni nega boshladim?' : 'Bu kurs nimani beradi?'], ...(s.z ? CZ : CK).filter((c) => c[0] !== d.k).slice(0, 4)];
+    const jump = (i) => () => { this.t = 0; this.setState({ clip: (i + 5) % 5 }); };
+    const clips = cl.map((c, i) => {
+      let q = i - s.clip; if (q > 2) q -= 5; if (q < -2) q += 5;
+      const a = Math.abs(q), k6 = K.some((x) => x.k === c[0]);
+      return { i, n: c[1], p: PIC[c[0]], op: k6 ? '82% 50%' : c[0] === 'kosmos' ? '58% 50%' : '53% 50%', x: Math.sign(q) * [0, 91, 159][a] + '%', s: [1, 0.72, 0.56][a], z: 10 - a, o: [1, 0.8, 0.45][a], f: q ? 'blur(7px)' : 'blur(0)', tr: q || this.calm ? 'scale(1)' : 'scale(1.12)', hid: q ? 'true' : 'false', tb: q ? '-1' : '0', bd: 'block', go: q ? jump(i) : jump(i + 1) };
+    });
+    let mods, n = 0;
+    if (s.z) {
+      const g = d.d > 45 ? 30 : 7, name = g === 7 ? '-hafta' : '-oy'; mods = [];
+      for (let a = 0; a < d.d; a += g) mods.push({ n: mods.length + 1 + name, c: Math.min(g, d.d - a) + ' kun', l: Array.from({ length: Math.min(g, d.d - a) }, (_, j) => ({ n: '' + (a + j + 1) })) });
+    } else mods = d.m.map(([t, l]) => ({ n: t, c: l.length + ' ta dars', l: l.map((x) => {
+      const id = 'l' + n, w = n < d.w, cur = n === d.w; n++;
+      return { n: x, st: w ? "Ko'rildi" : '', bg: cur ? '#0A0A0A' : '#E7E5E4', fg: cur ? '#FFFFFF' : '#0A0A0A', ex: s.les === id ? 'true' : 'false', ds: s.les === id ? 'block' : 'none', go: set({ les: s.les === id ? '' : id }) };
+    }) }));
+    mods = mods.map((m, i) => ({ ...m, ex: s.mod === i ? 'true' : 'false', ds: s.mod === i ? 'block' : 'none', r: s.mod === i ? '180deg' : '0deg', go: set({ mod: s.mod === i ? -1 : i }) }));
+    const at = s.z ? 0 : d.w;
+    return { ...o, yes: true, d, mods, clips, isK: !s.z, isZ: s.z, listK: !s.open && !s.z, listZ: !s.open && s.z, inside: s.open,
+      over: (e) => { if (!this.touch) this.focus(e.currentTarget.querySelector('.cv'), true); },
+      out: (e) => { if (!this.touch) this.focus(e.currentTarget.querySelector('.cv'), false); },
+      back: set({ open: false }), backT: s.z ? 'Barcha challengelar' : 'Barcha kurslar', meta: s.z ? d.c + ', ' + d.d + ' kun' : d.cnt + ' ta dars',
+      cta: !s.ask && !s.sent, asking: s.ask && !s.sent, sent: s.sent, ruh: s.z && d.c === 'Ruhiy holat',
+      ctaT: s.z ? "Ruxsat so'rash" : at ? at + 1 + '-darsdan davom etish' : '1-darsdan boshlash',
+      start: () => {
+        if (s.z) { this.setState({ ask: true }); return; }
+        let a = 0, m = 0; while (a + d.m[m][1].length <= at) { a += d.m[m][1].length; m++; }
+        this.setState({ mod: m, les: 'l' + at });
+        setTimeout(() => { const e = document.querySelectorAll('.mo')[m]; window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - 90, behavior: this.calm ? 'auto' : 'smooth' }); }, 60);
+      },
+      tabs: d.p.map((p, i) => ({ n: p[0], on: s.tab === i ? 'true' : 'false', go: set({ tab: i }) })), was: d.p[s.tab][1], now: d.p[s.tab][2],
+      ts: (e) => { this.sx = e.touches[0].clientX; }, te: (e) => { const q = e.changedTouches[0].clientX - this.sx; if (Math.abs(q) > 45) jump(s.clip + (q < 0 ? 1 : -1))(); },
+      pause: set({ paused: !s.paused }), pauseL: s.paused ? 'Davom ettirish' : "To'xtatib turish", dRun: s.paused ? 'none' : 'block', dStop: s.paused ? 'block' : 'none', dMute: s.muted ? 'block' : 'none', dLoud: s.muted ? 'none' : 'block',
+      mute: set({ muted: !s.muted }), muteL: s.muted ? 'Ovozni yoqish' : "Ovozni o'chirish",
+      progT: s.z ? 'Challenge dasturi' : 'Kurs dasturi', progS: s.z ? "Har kuni bitta kun ochiladi: video va vazifalar. Ichini faqat ruxsat olganlar ko'radi." : 'Hamma darslar ochiq. Istalganidan boshlashingiz mumkin.',
+      kd: s.z ? 'none' : 'flex', zd: s.z ? 'grid' : 'none',
+      name: s.name, tg: s.tg, eName: s.eName, eTg: s.eTg, eNamec: s.eName ? '#B42318' : '#8A8580', eTgc: s.eTg ? '#B42318' : '#8A8580',
+      onName: (e) => this.setState({ name: e.target.value, eName: false }), onTg: (e) => this.setState({ tg: e.target.value.replace(/^@/, ''), eTg: false }),
+      send: (e) => {
+        e.preventDefault();
+        const eName = !s.name.trim(), eTg = !/^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(s.tg.trim());
+        this.setState(eName || eTg ? { eName, eTg } : { sent: true, eName: false, eTg: false });
+      } };
+  }
+}
+</script>
+</body>
+</html>
